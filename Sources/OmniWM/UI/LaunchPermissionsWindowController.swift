@@ -245,12 +245,20 @@ struct LaunchPermissionsView: View {
             HStack(spacing: 12) {
                 Button("Quit", action: onQuit)
                 Spacer()
-                Button("Check Again", action: model.refresh)
-                Button("Continue", action: onStart)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(!model.snapshot.allGranted)
+                if model.snapshot.allGranted {
+                    Button("Check Again", action: model.refresh)
+                    Button("Continue", action: onStart)
+                        .buttonStyle(.glassProminent)
+                        .keyboardShortcut(.defaultAction)
+                } else {
+                    Button("Check Again", action: model.refresh)
+                        .buttonStyle(.glassProminent)
+                        .keyboardShortcut(.defaultAction)
+                    Button("Continue", action: onStart)
+                        .disabled(true)
+                }
             }
-            .buttonStyle(.glassProminent)
+            .buttonStyle(.glass)
             .padding(.top, 16)
         }
         .padding(20)
@@ -324,7 +332,8 @@ private struct LaunchPermissionRow: View {
             }
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 14)
+        .padding(.top, kind == .accessibility ? 11 : 14)
+        .padding(.bottom, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
     }
