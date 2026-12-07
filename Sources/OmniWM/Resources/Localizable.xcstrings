@@ -43,7 +43,7 @@
     "The downloaded update could not be unpacked (ditto exited with %d)." : {
 
     },
-    "The downloaded update does not contain TinyVM.app." : {
+    "The downloaded update does not contain tinyvm.app." : {
 
     },
     "The downloaded update does not match the checksum GitHub published for it." : {

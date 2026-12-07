@@ -1,0 +1,34 @@
+{
+  "fill": {
+    "solid": "srgb:0.02500,0.02900,0.03500,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "Canvas.svg",
+          "name": "Canvas",
+          "glass": true
+        }
+      ],
+      "name": "Canvas",
+      "specular": true
+    },
+    {
+      "layers": [
+        {
+          "image-name": "Stack.svg",
+          "name": "Stack",
+          "glass": true
+        }
+      ],
+      "name": "Stack",
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

@@ -4,17 +4,19 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>TinyVM</string>
+	<string>tinyvm</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
 	<string>TinyVM</string>
 	<key>CFBundleIconFile</key>
-	<string>AppIcon</string>
+	<string>tinyvm</string>
+	<key>CFBundleIconName</key>
+	<string>tinyvm</string>
 	<key>CFBundleIdentifier</key>
 	<string>io.uygur.tiny-vm</string>
 	<key>CFBundleName</key>
-	<string>TinyVM</string>
+	<string>tinyvm</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

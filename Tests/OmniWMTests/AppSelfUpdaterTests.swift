@@ -202,7 +202,7 @@ final class AppSelfUpdaterTests: XCTestCase {
         let opened = root.appendingPathComponent("opened")
         try "#!/bin/sh\necho \"$1\" > \"\(opened.path)\"\n".write(to: opener, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: opener.path)
-        let app = root.appendingPathComponent("TinyVM.app")
+        let app = root.appendingPathComponent("tinyvm.app")
         let target = Process()
         target.executableURL = URL(fileURLWithPath: "/bin/cat")
         target.standardInput = Pipe()
@@ -264,7 +264,7 @@ final class AppSelfUpdaterTests: XCTestCase {
     }
 
     private func makeApp(in directory: String, tag: String) throws -> URL {
-        let app = root.appendingPathComponent(directory).appendingPathComponent("TinyVM.app")
+        let app = root.appendingPathComponent(directory).appendingPathComponent("tinyvm.app")
         let macOS = app.appendingPathComponent("Contents/MacOS")
         try FileManager.default.createDirectory(at: macOS, withIntermediateDirectories: true)
         try FileManager.default.copyItem(atPath: "/usr/bin/true", toPath: macOS.appendingPathComponent("OmniWM").path)

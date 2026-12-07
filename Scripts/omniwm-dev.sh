@@ -7,7 +7,7 @@ DEV_APP_NAME="${OMNIWM_DEV_APP_NAME:-TinyVM Dev}"
 DEV_BUNDLE_ID="io.uygur.tiny-vm.dev"
 DEV_IDENTITY="${OMNIWM_SIGNING_IDENTITY:-TinyVM Dev}"
 INSTALL_DIR="${OMNIWM_DEV_INSTALL_DIR:-$HOME/Applications}"
-RELEASE_APP="${OMNIWM_RELEASE_APP:-/Applications/TinyVM.app}"
+RELEASE_APP="${OMNIWM_RELEASE_APP:-/Applications/tinyvm.app}"
 RELEASE_BUNDLE_ID="io.uygur.tiny-vm"
 DEV_APP="$INSTALL_DIR/$DEV_APP_NAME.app"
 

@@ -5,7 +5,7 @@ set -euo pipefail
 CONFIG="${1:-release}"
 SIGN_AND_NOTARIZE="${2:-dev}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_NAME="${OMNIWM_APP_NAME:-TinyVM}"
+APP_NAME="${OMNIWM_APP_NAME:-tinyvm}"
 BUNDLE_ID="${OMNIWM_BUNDLE_ID:-io.uygur.tiny-vm}"
 CANARY_TAG="${OMNIWM_CANARY_TAG:-}"
 if [[ -n "$CANARY_TAG" && ! "$CANARY_TAG" =~ ^canary-[0-9]{8}-[0-9]{4}-[0-9]+-[0-9]+$ ]]; then
@@ -55,13 +55,16 @@ if command -v plutil >/dev/null 2>&1; then
   if [[ -n "$CANARY_TAG" ]]; then
     plutil -replace OMNIWMCanaryTag -string "$CANARY_TAG" "$APP_DIR/Contents/Info.plist"
   fi
-  if [ "$APP_NAME" != "TinyVM" ] || [ "$BUNDLE_ID" != "io.uygur.tiny-vm" ]; then
+  if [ "$APP_NAME" != "tinyvm" ] || [ "$BUNDLE_ID" != "io.uygur.tiny-vm" ]; then
     plutil -replace CFBundleIdentifier -string "$BUNDLE_ID" "$APP_DIR/Contents/Info.plist"
     plutil -replace CFBundleName -string "$APP_NAME" "$APP_DIR/Contents/Info.plist"
     plutil -replace CFBundleDisplayName -string "$APP_NAME" "$APP_DIR/Contents/Info.plist"
   fi
 fi
-cp "$ROOT_DIR/Resources/AppIcon.icns" "$APP_DIR/Contents/Resources/AppIcon.icns"
+xcrun actool "$ROOT_DIR/Resources/tinyvm.icon" \
+  --compile "$APP_DIR/Contents/Resources" --platform macosx --target-device mac \
+  --minimum-deployment-target 26.0 --app-icon tinyvm \
+  --output-partial-info-plist "$BUILD_DIR/tinyvm-icon-info.plist"
 mkdir -p "$APP_DIR/Contents/Resources/Licenses"
 cp "$ROOT_DIR/Sources/OmniWMLuau/LICENSE.txt" "$APP_DIR/Contents/Resources/Licenses/Luau-LICENSE.txt"
 cp "$ROOT_DIR/Sources/OmniWMLuau/lua_LICENSE.txt" "$APP_DIR/Contents/Resources/Licenses/Lua-LICENSE.txt"

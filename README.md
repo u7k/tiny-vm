@@ -13,7 +13,7 @@ Install the prerequisites and pinned Swift toolchain in the [contributor guide](
 ```sh
 make setup
 ./Scripts/package-app.sh release dev
-open dist/TinyVM.app
+open dist/tinyvm.app
 ```
 
 Quit other running window managers before starting TinyVM. Grant Accessibility, Input Monitoring, and Screen Recording in System Settings, then click Continue in the permissions window. TinyVM has its own macOS permission grants and stores configuration under `~/.config/tiny-vm` and state under `~/.local/state/tiny-vm` by default.

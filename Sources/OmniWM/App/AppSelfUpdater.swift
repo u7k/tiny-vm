@@ -55,7 +55,7 @@ enum AppSelfUpdateError: LocalizedError {
         case let .extractionFailed(status):
             return String(localized: "The downloaded update could not be unpacked (ditto exited with \(status)).")
         case .missingApp:
-            return String(localized: "The downloaded update does not contain TinyVM.app.")
+            return String(localized: "The downloaded update does not contain tinyvm.app.")
         case let .versionMismatch(version):
             return String(
                 localized: "The downloaded update contains version \(version), not the release that was offered."
@@ -215,7 +215,7 @@ final class AppSelfUpdater: AppUpdateInstalling {
         }
         try Task.checkCancellation()
         guard status == 0 else { throw AppSelfUpdateError.extractionFailed(status) }
-        let app = destination.appendingPathComponent("TinyVM.app")
+        let app = destination.appendingPathComponent("tinyvm.app")
         guard FileManager.default.fileExists(atPath: app.appendingPathComponent("Contents/Info.plist").path) else {
             throw AppSelfUpdateError.missingApp
         }
