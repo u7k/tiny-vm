@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import Foundation
 @testable import OmniWM
@@ -62,7 +63,7 @@ final class GitHubReleaseServiceTests: XCTestCase, @unchecked Sendable {
     func testReleaseArchiveComesOnlyFromItsOwnDigestedAppAsset() async throws {
         let service = service()
         defer { service.session.invalidateAndCancel() }
-        let download = "https://github.com/OmniNull/OmniWM/releases/download/v0.7.7/"
+        let download = "https://github.com/u7k/tiny-vm/releases/download/v0.7.7/"
         var json = payload("v0.7.7")
         json["assets"] = [
             [
@@ -71,8 +72,8 @@ final class GitHubReleaseServiceTests: XCTestCase, @unchecked Sendable {
                 "digest": "sha256:" + String(repeating: "b", count: 64)
             ],
             [
-                "name": "OmniWM-v0.7.7.zip",
-                "browser_download_url": download + "OmniWM-v0.7.7.zip",
+                "name": "TinyVM-v0.7.7.zip",
+                "browser_download_url": download + "TinyVM-v0.7.7.zip",
                 "digest": "sha256:" + String(repeating: "A", count: 64)
             ]
         ]
@@ -80,7 +81,7 @@ final class GitHubReleaseServiceTests: XCTestCase, @unchecked Sendable {
 
         let release = try await service.fetchLatestRelease(forCanary: false)
 
-        XCTAssertEqual(release?.archive?.url.absoluteString, download + "OmniWM-v0.7.7.zip")
+        XCTAssertEqual(release?.archive?.url.absoluteString, download + "TinyVM-v0.7.7.zip")
         XCTAssertEqual(release?.archive?.sha256, String(repeating: "a", count: 64))
     }
 
@@ -195,7 +196,7 @@ final class GitHubReleaseServiceTests: XCTestCase, @unchecked Sendable {
     private func payload(_ tag: String, prerelease: Bool? = nil) -> [String: Any] {
         [
             "tag_name": tag, "name": tag, "body": "Release notes",
-            "html_url": "https://github.com/OmniNull/OmniWM/releases/tag/\(tag)",
+            "html_url": "https://github.com/u7k/tiny-vm/releases/tag/\(tag)",
             "published_at": "2026-10-25T04:37:16Z", "draft": false,
             "prerelease": prerelease ?? tag.hasPrefix("canary-")
         ]

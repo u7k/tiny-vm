@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import SwiftUI
@@ -37,7 +38,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         }
 
         presenter.present(
-            title: String(localized: "OmniWM Settings"),
+            title: String(localized: "TinyVM Settings"),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             contentSize: NSSize(width: 1040, height: 760),
             minSize: NSSize(width: 760, height: 560),

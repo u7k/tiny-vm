@@ -1,3 +1,4 @@
+# Modified by TinyVM on 2026-12-07.
 import os
 from pathlib import Path
 import plistlib
@@ -32,7 +33,7 @@ class PackageUpdateChannelTests(unittest.TestCase):
                      'done\n')
         self.command(tools / "ditto", 'for output in "$@"; do :; done\ntouch "$output"\n')
         self.command(tools / "codesign", 'if [[ -n "${OMNIWM_CANARY_TAG:-}" ]]; then\n'
-                     '  plutil -extract OMNIWMCanaryTag raw "$OMNIWM_TEST_ROOT/dist/OmniWM.app/Contents/Info.plist" '
+                     '  plutil -extract OMNIWMCanaryTag raw "$OMNIWM_TEST_ROOT/dist/TinyVM.app/Contents/Info.plist" '
                      '>> "$OMNIWM_TEST_ROOT/signed-tags"\nfi\n')
         build = self.root / "build"
         build.mkdir()
@@ -68,7 +69,7 @@ class PackageUpdateChannelTests(unittest.TestCase):
         )
 
     def packaged_info(self):
-        with (self.root / "dist/OmniWM.app/Contents/Info.plist").open("rb") as handle:
+        with (self.root / "dist/TinyVM.app/Contents/Info.plist").open("rb") as handle:
             return plistlib.load(handle)
 
     def test_canary_identity_is_embedded_before_signing_without_changing_stable_version(self):

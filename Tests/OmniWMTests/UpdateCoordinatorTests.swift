@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import Foundation
 @testable import OmniWM
@@ -13,7 +14,7 @@ private func makeRelease(_ tag: String, published: Double, draft: Bool = false) 
         tagName: tag,
         name: tag,
         body: "Release notes",
-        releasePageURL: URL(string: "https://github.com/OmniNull/OmniWM/releases/tag/\(tag)")!,
+        releasePageURL: URL(string: "https://github.com/u7k/tiny-vm/releases/tag/\(tag)")!,
         publishedAt: Date(timeIntervalSince1970: published),
         isPrerelease: tag.hasPrefix("canary-") || tag.hasPrefix("beta-"),
         isDraft: draft
@@ -21,7 +22,7 @@ private func makeRelease(_ tag: String, published: Double, draft: Bool = false) 
 }
 
 private func canaryArchive() -> ReleaseArchive? {
-    let url = URL(string: ReleaseArchive.downloadPrefix + "\(nextCanaryTag)/OmniWM-canary-\(nextCanaryTag).zip")!
+    let url = URL(string: ReleaseArchive.downloadPrefix + "\(nextCanaryTag)/TinyVM-canary-\(nextCanaryTag).zip")!
     return ReleaseArchive(
         name: url.lastPathComponent, url: url, digest: "sha256:" + String(repeating: "a", count: 64), tag: nextCanaryTag
     )

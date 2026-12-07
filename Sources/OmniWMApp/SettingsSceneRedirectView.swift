@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import Observation
@@ -15,7 +16,7 @@ struct SettingsSceneRedirectView: View {
     var body: some View {
         VStack(spacing: 8) {
             ProgressView()
-            Text(didRedirect ? String(localized: "Opening OmniWM Settings…") : String(localized: "Starting OmniWM…"))
+            Text(didRedirect ? String(localized: "Opening TinyVM Settings…") : String(localized: "Starting TinyVM…"))
                 .foregroundColor(.secondary)
         }
         .frame(width: 1, height: 1)

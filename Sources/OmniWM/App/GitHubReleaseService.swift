@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import Foundation
 
 struct GitHubReleaseService: GitHubReleaseFetching, Sendable {
     var session: URLSession = .shared
-    var repositoryURL = URL(string: "https://api.github.com/repos/OmniNull/OmniWM")!
+    var repositoryURL = URL(string: "https://api.github.com/repos/u7k/tiny-vm")!
     var userAgent = "OmniWM"
 
     func fetchLatestRelease(forCanary: Bool) async throws -> GitHubRelease? {

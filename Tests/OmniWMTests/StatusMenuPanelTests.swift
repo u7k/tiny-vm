@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 @testable import OmniWM
@@ -7,6 +8,32 @@ import XCTest
 
 @MainActor
 final class StatusMenuPanelTests: XCTestCase {
+    func testQuickMenuReflectsAndChangesSettings() {
+        let fixture = makeFixture()
+        defer { fixture.cleanup() }
+        let model = fixture.model
+        let status = StatusBarController(
+            settings: model.settings,
+            controller: fixture.controller,
+            hiddenBarController: HiddenBarController(settings: model.settings)
+        )
+        let menu = status.makeQuickMenu(model: model)
+        XCTAssertEqual(menu.items.count, 13)
+        XCTAssertTrue(menu.items[9].isSeparatorItem)
+        XCTAssertEqual(menu.items.suffix(3).map(\.title), [
+            StatusMenuItem.settings.title + "…", StatusMenuItem.appRules.title + "…", String(localized: "Quit TinyVM")
+        ])
+        for row in menu.items.prefix(9) {
+            XCTAssertNil(row.image)
+            XCTAssertFalse(row.toolTip?.isEmpty ?? true)
+        }
+        let initial = model.settings.borders.enabled
+        XCTAssertEqual(menu.items[0].state, initial ? .on : .off)
+        menu.performActionForItem(at: 0)
+        XCTAssertEqual(model.settings.borders.enabled, !initial)
+        XCTAssertEqual(status.makeQuickMenu(model: model).items[0].state, initial ? .off : .on)
+    }
+
     func testQuitLeavesMenuActionTaskBeforeEnteringAppKitTermination() async {
         let fixture = makeFixture()
         defer { fixture.cleanup() }

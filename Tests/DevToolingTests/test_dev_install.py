@@ -1,3 +1,4 @@
+# Modified by TinyVM on 2026-12-07.
 import os
 from pathlib import Path
 import shutil
@@ -28,10 +29,10 @@ class DevInstallTests(unittest.TestCase):
         self.write_command(tools / "sleep", "exit 0\n")
         self.write_command(tools / "open", 'touch "$OMNIWM_TEST_ROOT/opened"\n')
         self.config = self.root / "config"
-        self.release_config = self.config / "omniwm"
+        self.release_config = self.config / "tiny-vm"
         self.release_config.mkdir(parents=True)
-        self.dev_config = self.config / "omniwm-dev"
-        self.dev_app = self.root / "Applications" / "OmniWM Dev.app"
+        self.dev_config = self.config / "tiny-vm-dev"
+        self.dev_app = self.root / "Applications" / "TinyVM Dev.app"
         self.environment = {
             **os.environ,
             "PATH": f"{tools}:{os.environ['PATH']}",

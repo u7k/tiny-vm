@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Open Full Controls and Commands…" : {
+
+    },
     "Dialog open" : {
 
     },
@@ -25,7 +28,7 @@
     "The downloaded update could not be unpacked (ditto exited with %d)." : {
 
     },
-    "The downloaded update does not contain OmniWM.app." : {
+    "The downloaded update does not contain TinyVM.app." : {
 
     },
     "The downloaded update does not match the checksum GitHub published for it." : {
@@ -92742,126 +92745,126 @@
         }
       }
     },
-    "OmniWM Settings" : {
+    "TinyVM Settings" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 設定"
+            "value" : "TinyVM 設定"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM Einstellungen"
+            "value" : "TinyVM Einstellungen"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-innstillinger"
+            "value" : "TinyVM-innstillinger"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-inställningar"
+            "value" : "TinyVM-inställningar"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuración de OmniWM"
+            "value" : "Configuración de TinyVM"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 设置"
+            "value" : "TinyVM 设置"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM सेटिंग्स"
+            "value" : "TinyVM सेटिंग्स"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إعدادات OmniWM"
+            "value" : "إعدادات TinyVM"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM podešavanja"
+            "value" : "TinyVM podešavanja"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ρυθμίσεις OmniWM"
+            "value" : "Ρυθμίσεις TinyVM"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הגדרות OmniWM"
+            "value" : "הגדרות TinyVM"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Настройки OmniWM"
+            "value" : "Настройки TinyVM"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ustawienia OmniWM"
+            "value" : "Ustawienia TinyVM"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Налаштування OmniWM"
+            "value" : "Налаштування TinyVM"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paramètres OmniWM"
+            "value" : "Paramètres TinyVM"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-instellingen"
+            "value" : "TinyVM-instellingen"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impostazioni OmniWM"
+            "value" : "Impostazioni TinyVM"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-asetukset"
+            "value" : "TinyVM-asetukset"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-indstillinger"
+            "value" : "TinyVM-indstillinger"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 설정"
+            "value" : "TinyVM 설정"
           }
         }
       }
@@ -98733,126 +98736,126 @@
         }
       }
     },
-    "Opening OmniWM Settings…" : {
+    "Opening TinyVM Settings…" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM設定を開いています…"
+            "value" : "TinyVM設定を開いています…"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-Einstellungen werden geöffnet…"
+            "value" : "TinyVM-Einstellungen werden geöffnet…"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpner OmniWM-innstillinger…"
+            "value" : "Åpner TinyVM-innstillinger…"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppnar OmniWM-inställningar…"
+            "value" : "Öppnar TinyVM-inställningar…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abriendo la configuración de OmniWM…"
+            "value" : "Abriendo la configuración de TinyVM…"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在打开 OmniWM 设置…"
+            "value" : "正在打开 TinyVM 设置…"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM सेटिंग्स खोलना…"
+            "value" : "TinyVM सेटिंग्स खोलना…"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جارٍ فتح إعدادات OmniWM…"
+            "value" : "جارٍ فتح إعدادات TinyVM…"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otvaranje OmniWM podešavanja…"
+            "value" : "Otvaranje TinyVM podešavanja…"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άνοιγμα ρυθμίσεων OmniWM…"
+            "value" : "Άνοιγμα ρυθμίσεων TinyVM…"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פותח את הגדרות OmniWM…"
+            "value" : "פותח את הגדרות TinyVM…"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открытие настроек OmniWM…"
+            "value" : "Открытие настроек TinyVM…"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwieranie ustawień OmniWM…"
+            "value" : "Otwieranie ustawień TinyVM…"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Відкриваємо налаштування OmniWM…"
+            "value" : "Відкриваємо налаштування TinyVM…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouverture des paramètres OmniWM..."
+            "value" : "Ouverture des paramètres TinyVM..."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-instellingen worden geopend…"
+            "value" : "TinyVM-instellingen worden geopend…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apertura delle impostazioni di OmniWM…"
+            "value" : "Apertura delle impostazioni di TinyVM…"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avataan OmniWM-asetukset…"
+            "value" : "Avataan TinyVM-asetukset…"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbner OmniWM-indstillinger…"
+            "value" : "Åbner TinyVM-indstillinger…"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 설정 여는 중..."
+            "value" : "TinyVM 설정 여는 중..."
           }
         }
       }
@@ -106309,126 +106312,126 @@
         }
       }
     },
-    "Quit OmniWM" : {
+    "Quit TinyVM" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWMを終了"
+            "value" : "TinyVMを終了"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM beenden"
+            "value" : "TinyVM beenden"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avslutt OmniWM"
+            "value" : "Avslutt TinyVM"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avsluta OmniWM"
+            "value" : "Avsluta TinyVM"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salir de OmniWM"
+            "value" : "Salir de TinyVM"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出OmniWM"
+            "value" : "退出TinyVM"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM से बाहर निकलें"
+            "value" : "TinyVM से बाहर निकलें"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إنهاء OmniWM"
+            "value" : "إنهاء TinyVM"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izađi iz OmniWM-a"
+            "value" : "Izađi iz TinyVM-a"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Έξοδος από το OmniWM"
+            "value" : "Έξοδος από το TinyVM"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "צא מ-OmniWM"
+            "value" : "צא מ-TinyVM"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Завершить OmniWM"
+            "value" : "Завершить TinyVM"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zakończ OmniWM"
+            "value" : "Zakończ TinyVM"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Завершити роботу OmniWM"
+            "value" : "Завершити роботу TinyVM"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quitter OmniWM"
+            "value" : "Quitter TinyVM"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM afsluiten"
+            "value" : "TinyVM afsluiten"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esci da OmniWM"
+            "value" : "Esci da TinyVM"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lopeta OmniWM"
+            "value" : "Lopeta TinyVM"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afslut OmniWM"
+            "value" : "Afslut TinyVM"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 종료"
+            "value" : "TinyVM 종료"
           }
         }
       }
@@ -132632,126 +132635,126 @@
         }
       }
     },
-    "Starting OmniWM…" : {
+    "Starting TinyVM…" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWMを起動しています…"
+            "value" : "TinyVMを起動しています…"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM wird gestartet…"
+            "value" : "TinyVM wird gestartet…"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starter OmniWM…"
+            "value" : "Starter TinyVM…"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Startar OmniWM…"
+            "value" : "Startar TinyVM…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciando OmniWM…"
+            "value" : "Iniciando TinyVM…"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在启动 OmniWM…"
+            "value" : "正在启动 TinyVM…"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM शुरू हो रहा है…"
+            "value" : "TinyVM शुरू हो रहा है…"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جارٍ بدء OmniWM…"
+            "value" : "جارٍ بدء TinyVM…"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokretanje OmniWM-a…"
+            "value" : "Pokretanje TinyVM-a…"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Εκκίνηση του OmniWM…"
+            "value" : "Εκκίνηση του TinyVM…"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מפעיל את OmniWM…"
+            "value" : "מפעיל את TinyVM…"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запуск OmniWM…"
+            "value" : "Запуск TinyVM…"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uruchamianie OmniWM…"
+            "value" : "Uruchamianie TinyVM…"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запуск OmniWM…"
+            "value" : "Запуск TinyVM…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Démarrage d’OmniWM…"
+            "value" : "Démarrage d’TinyVM…"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM wordt gestart…"
+            "value" : "TinyVM wordt gestart…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avvio di OmniWM…"
+            "value" : "Avvio di TinyVM…"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käynnistetään OmniWM…"
+            "value" : "Käynnistetään TinyVM…"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starter OmniWM…"
+            "value" : "Starter TinyVM…"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 시작 중…"
+            "value" : "TinyVM 시작 중…"
           }
         }
       }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import Darwin
@@ -62,7 +63,7 @@ enum ConflictingWindowManager: CaseIterable, Equatable {
     var bundleIdentifiers: [String] {
         switch self {
         case .omniWM:
-            ["com.barut.OmniWM"]
+            ["com.barut.OmniWM", "io.uygur.tiny-vm"]
         case .aeroSpace:
             ["bobko.aerospace", "bobko.aerospace.debug"]
         case .amethyst:
@@ -95,7 +96,7 @@ enum ConflictingWindowManager: CaseIterable, Equatable {
     var executableNames: [String] {
         switch self {
         case .omniWM:
-            ["OmniWM"]
+            ["OmniWM", "TinyVM"]
         case .aeroSpace:
             ["AeroSpace", "AeroSpace-Debug", "AeroSpaceApp"]
         case .amethyst:

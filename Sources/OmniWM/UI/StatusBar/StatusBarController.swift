@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import QuartzCore
@@ -138,8 +139,48 @@ final class StatusBarController: NSObject {
             )
         case .menu:
             hiddenBarController.dismissPanel()
-            menuHost?.toggle(anchorFrame: anchorFrame, screen: screen, edge: edge)
+            guard let model = settingsMenuModel else { return }
+            let menu = makeQuickMenu(model: model)
+            let attachment = PopupAttachment(sourceFrame: anchorFrame, edge: edge)
+            menu.popUp(positioning: nil, at: attachment.anchor, in: nil)
         }
+    }
+
+    func makeQuickMenu(model: StatusMenuModel) -> NSMenu {
+        let menu = NSMenu(title: "TinyVM")
+        menu.autoenablesItems = false
+        for tile in model.toggleTiles where tile.control != .hiddenBarEnabled {
+            let item = menu.addItem(withTitle: tile.control.label, action: #selector(toggleControl(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = tile
+            item.state = tile.isOn.wrappedValue ? .on : .off
+            item.toolTip = tile.control.explanation
+            item.setAccessibilityHelp(tile.control.explanation)
+        }
+        menu.addItem(.separator())
+        let commands = [
+            (StatusMenuItem.settings.title + "…", #selector(showSettings)),
+            (StatusMenuItem.appRules.title + "…", #selector(showRules)),
+            (String(localized: "Quit TinyVM"), #selector(quitTinyVM))
+        ]
+        for (title, selector) in commands {
+            menu.addItem(withTitle: title, action: selector, keyEquivalent: "").target = self
+        }
+        return menu
+    }
+
+    @objc private func toggleControl(_ sender: NSMenuItem) {
+        guard let tile = sender.representedObject as? ToggleTileSpec else { return }
+        tile.isOn.wrappedValue.toggle()
+    }
+
+    @objc private func showSettings() { settingsMenuModel?.openSettings() }
+    @objc private func showRules() { settingsMenuModel?.openAppRules() }
+    @objc private func quitTinyVM() { settingsMenuModel?.quit() }
+
+    func showFullMenu() {
+        guard let button = statusItem?.button, let window = button.window else { return }
+        menuHost?.toggle(anchorFrame: window.convertToScreen(button.convert(button.bounds, to: nil)), screen: window.screen)
     }
 
     func dismissPanel() {
@@ -270,7 +311,7 @@ final class StatusBarController: NSObject {
             settings.statusBar.useWorkspaceId ? $0.workspaceRawName : $0.workspaceLabel
         }
         let focusedAppName = settings.statusBar.showAppNames ? summary?.focusedAppName : nil
-        button.setAccessibilityLabel("OmniWM")
+        button.setAccessibilityLabel("TinyVM")
         button.setAccessibilityValue(
             Self.statusButtonAccessibilityValue(
                 workspaceLabel: workspaceLabel,

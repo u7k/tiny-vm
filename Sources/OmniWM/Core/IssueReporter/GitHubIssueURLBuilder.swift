@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import Foundation
 
@@ -17,7 +18,7 @@ struct GitHubIssueURLBuilder {
     init(
         appVersion: String = Bundle.main.appVersion ?? "unknown",
         osVersion: String = ProcessInfo.processInfo.operatingSystemVersionString,
-        newIssueURLString: String = "https://github.com/OmniNull/OmniWM/issues/new",
+        newIssueURLString: String = "https://github.com/u7k/tiny-vm/issues/new",
         maxURLLength: Int = 8000
     ) {
         self.appVersion = appVersion

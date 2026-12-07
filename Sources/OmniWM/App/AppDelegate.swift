@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import Observation
@@ -344,7 +345,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             )
         }
         alert.addButton(withTitle: String(localized: "Check Again"))
-        alert.addButton(withTitle: String(localized: "Quit OmniWM"))
+        alert.addButton(withTitle: String(localized: "Quit TinyVM"))
         alert.buttons.last?.keyEquivalent = "\u{1b}"
         NSApplication.shared.activate(ignoringOtherApps: true)
         let autoRecheck = LaunchConflictAutoRecheck(scan: rescan) {

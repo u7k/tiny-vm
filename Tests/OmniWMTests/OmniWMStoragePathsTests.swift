@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import Foundation
 @testable import OmniWM
@@ -9,10 +10,10 @@ final class OmniWMStoragePathsTests: XCTestCase {
     func testOnlySupportedDevBundleUsesDevDirectories() {
         let home = URL(fileURLWithPath: "/Users/contributor", isDirectory: true)
         let cases: [(String?, String)] = [
-            (nil, "omniwm"),
-            ("com.barut.OmniWM", "omniwm"),
-            ("com.example.Other.dev", "omniwm"),
-            ("com.barut.OmniWM.dev", "omniwm-dev")
+            (nil, "tiny-vm"),
+            ("io.uygur.tiny-vm", "tiny-vm"),
+            ("com.example.Other.dev", "tiny-vm"),
+            ("io.uygur.tiny-vm.dev", "tiny-vm-dev")
         ]
 
         for (bundleIdentifier, directory) in cases {
@@ -28,7 +29,7 @@ final class OmniWMStoragePathsTests: XCTestCase {
     }
 
     func testAbsoluteXDGOverridesKeepReleaseAndDevSeparate() {
-        for (bundleIdentifier, directory) in [("com.barut.OmniWM", "omniwm"), ("com.barut.OmniWM.dev", "omniwm-dev")] {
+        for (bundleIdentifier, directory) in [("io.uygur.tiny-vm", "tiny-vm"), ("io.uygur.tiny-vm.dev", "tiny-vm-dev")] {
             let paths = OmniWMStoragePaths.resolve(
                 environment: ["XDG_CONFIG_HOME": "/custom/config/", "XDG_STATE_HOME": "/custom/state/"],
                 homeDirectory: URL(fileURLWithPath: "/Users/contributor", isDirectory: true),
@@ -41,7 +42,7 @@ final class OmniWMStoragePathsTests: XCTestCase {
     }
 
     func testInvalidXDGOverridesUseDefaultBaseDirectories() {
-        for bundleIdentifier in ["com.barut.OmniWM", "com.barut.OmniWM.dev"] {
+        for bundleIdentifier in ["io.uygur.tiny-vm", "io.uygur.tiny-vm.dev"] {
             for invalidPath in ["", "relative/path", "~/custom"] {
                 let home = URL(fileURLWithPath: "/Users/contributor", isDirectory: true)
                 let paths = OmniWMStoragePaths.resolve(
@@ -69,7 +70,7 @@ final class OmniWMStoragePathsTests: XCTestCase {
         let devPaths = OmniWMStoragePaths.resolve(
             environment: [:],
             homeDirectory: home,
-            bundleIdentifier: "com.barut.OmniWM.dev"
+            bundleIdentifier: "io.uygur.tiny-vm.dev"
         )
         let releaseSettings = SettingsFilePersistence(
             directory: releasePaths.configDirectory, startWatching: false, deferSaves: false

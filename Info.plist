@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Modified by TinyVM on 2026-12-07. -->
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>OmniWM</string>
+	<string>TinyVM</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>OmniWM</string>
+	<string>TinyVM</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.barut.OmniWM</string>
+	<string>io.uygur.tiny-vm</string>
 	<key>CFBundleName</key>
-	<string>OmniWM</string>
+	<string>TinyVM</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -25,26 +26,26 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>OmniWM opens command sessions in your chosen terminal and shows the macOS log out, restart and shut down confirmations from shell widgets.</string>
+	<string>TinyVM opens command sessions in your chosen terminal and shows the macOS log out, restart and shut down confirmations from shell widgets.</string>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>OmniWM uses system audio recording to set the volume of individual apps and to show audio visualizers in shell widgets.</string>
+	<string>TinyVM uses system audio recording to set the volume of individual apps and to show audio visualizers in shell widgets.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>OmniWM shows your Bluetooth devices and their battery levels in shell widgets.</string>
+	<string>TinyVM shows your Bluetooth devices and their battery levels in shell widgets.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>OmniWM shows your upcoming events in shell widgets.</string>
+	<string>TinyVM shows your upcoming events in shell widgets.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>OmniWM shows your reminders in shell widgets and completes reminders you choose.</string>
+	<string>TinyVM shows your reminders in shell widgets and completes reminders you choose.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSLocationUsageDescription</key>
-	<string>OmniWM shows the name of your Wi-Fi network in shell widgets.</string>
+	<string>TinyVM shows the name of your Wi-Fi network in shell widgets.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>OmniWM shows the name of your Wi-Fi network in shell widgets.</string>
+	<string>TinyVM shows the name of your Wi-Fi network in shell widgets.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>A program running within OmniWM's Quake Terminal would like to use your microphone.</string>
+	<string>A program running within TinyVM's Quake Terminal would like to use your microphone.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>OmniWM uses screen capture for Overview thumbnails, window drag previews, and Hidden Bar icons.</string>
+	<string>TinyVM uses screen capture for Overview thumbnails, window drag previews, and Hidden Bar icons.</string>
 </dict>
 </plist>

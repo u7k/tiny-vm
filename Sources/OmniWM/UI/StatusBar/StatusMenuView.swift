@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import Observation
@@ -262,7 +263,7 @@ struct StatusMenuFooterView: View {
                 }
                 MenuDivider()
             }
-            MenuActionRow(icon: "power", label: String(localized: "Quit OmniWM"), isDestructive: true) {
+            MenuActionRow(icon: "power", label: String(localized: "Quit TinyVM"), isDestructive: true) {
                 model.quit()
             }
         }

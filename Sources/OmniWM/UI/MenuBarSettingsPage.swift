@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import SwiftUI
@@ -25,7 +26,12 @@ struct MenuBarSettingsPage: View {
             if tab == "hidden" {
                 HiddenBarSettingsTab(settings: settings, controller: controller)
             } else if tab == "statusMenu" {
-                StatusMenuSettingsTab(settings: settings)
+                VStack {
+                    Button("Open Full Controls and Commands…") {
+                        controller.statusBarController?.showFullMenu()
+                    }
+                    StatusMenuSettingsTab(settings: settings)
+                }
             } else {
                 Form {
                     Section("Status Bar") {

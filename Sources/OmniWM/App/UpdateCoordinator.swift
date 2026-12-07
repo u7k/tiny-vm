@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import Foundation
@@ -155,7 +156,7 @@ final class UpdateCoordinator: AppUpdateCoordinating {
         case manual
     }
 
-    static let releasesPageURL = URL(string: "https://github.com/OmniNull/OmniWM/releases")!
+    static let releasesPageURL = URL(string: "https://github.com/u7k/tiny-vm/releases")!
 
     private let settings: SettingsStore
     private let runtimeState: RuntimeStateStore
@@ -428,7 +429,7 @@ final class UpdateCoordinator: AppUpdateCoordinating {
         let url = release.releasePageURL
         guard let host = url.host,
               host.caseInsensitiveCompare("github.com") == .orderedSame,
-              url.path.hasPrefix("/OmniNull/OmniWM/releases")
+              url.path.hasPrefix("/u7k/tiny-vm/releases")
         else {
             return Self.releasesPageURL
         }

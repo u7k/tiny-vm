@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import CryptoKit
@@ -8,13 +9,13 @@ import Security
 import Synchronization
 
 struct ReleaseArchive: Equatable {
-    static let downloadPrefix = "https://github.com/OmniNull/OmniWM/releases/download/"
+    static let downloadPrefix = "https://github.com/u7k/tiny-vm/releases/download/"
 
     let url: URL
     let sha256: String
 
     init?(name: String, url: URL, digest: String?, tag: String) {
-        let expectedName = GitHubRelease.isCanaryTag(tag) ? "OmniWM-canary-\(tag).zip" : "OmniWM-\(tag).zip"
+        let expectedName = GitHubRelease.isCanaryTag(tag) ? "TinyVM-canary-\(tag).zip" : "TinyVM-\(tag).zip"
         guard name == expectedName,
               url.absoluteString == Self.downloadPrefix + "\(tag)/\(name)",
               let digest, digest.hasPrefix("sha256:")
@@ -54,7 +55,7 @@ enum AppSelfUpdateError: LocalizedError {
         case let .extractionFailed(status):
             return String(localized: "The downloaded update could not be unpacked (ditto exited with \(status)).")
         case .missingApp:
-            return String(localized: "The downloaded update does not contain OmniWM.app.")
+            return String(localized: "The downloaded update does not contain TinyVM.app.")
         case let .versionMismatch(version):
             return String(
                 localized: "The downloaded update contains version \(version), not the release that was offered."
@@ -214,7 +215,7 @@ final class AppSelfUpdater: AppUpdateInstalling {
         }
         try Task.checkCancellation()
         guard status == 0 else { throw AppSelfUpdateError.extractionFailed(status) }
-        let app = destination.appendingPathComponent("OmniWM.app")
+        let app = destination.appendingPathComponent("TinyVM.app")
         guard FileManager.default.fileExists(atPath: app.appendingPathComponent("Contents/Info.plist").path) else {
             throw AppSelfUpdateError.missingApp
         }
