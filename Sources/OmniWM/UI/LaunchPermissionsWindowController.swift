@@ -177,8 +177,8 @@ final class LaunchPermissionsWindowController {
         presenter.present(
             title: String(localized: "tinyvm Permissions"),
             styleMask: [.titled],
-            contentSize: NSSize(width: 640, height: 1),
-            minSize: NSSize(width: 640, height: 1),
+            contentSize: NSSize(width: LaunchPermissionsView.width, height: 1),
+            minSize: NSSize(width: LaunchPermissionsView.width, height: 1),
             configure: { window in
                 if let content = window.contentView { window.setContentSize(content.fittingSize) }
                 window.collectionBehavior = [.moveToActiveSpace]
@@ -217,6 +217,8 @@ final class LaunchPermissionsWindowController {
 }
 
 struct LaunchPermissionsView: View {
+    static let width: CGFloat = 530
+
     let model: LaunchPermissionsModel
     let onStart: @MainActor () -> Void
     let onQuit: @MainActor () -> Void
@@ -245,15 +247,14 @@ struct LaunchPermissionsView: View {
                 Spacer()
                 Button("Check Again", action: model.refresh)
                 Button("Continue", action: onStart)
-                    .buttonStyle(.glassProminent)
                     .keyboardShortcut(.defaultAction)
                     .disabled(!model.snapshot.allGranted)
             }
-            .buttonStyle(.glass)
+            .buttonStyle(.glassProminent)
             .padding(.top, 16)
         }
         .padding(20)
-        .frame(width: 640)
+        .frame(width: LaunchPermissionsView.width)
         .fixedSize(horizontal: false, vertical: true)
         .task {
             while !Task.isCancelled {
@@ -274,11 +275,11 @@ private struct LaunchPermissionRow: View {
     let onRequest: () -> Void
 
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
+        HStack(alignment: .center, spacing: 10) {
             Image(systemName: kind.systemImage)
                 .font(.title2)
                 .foregroundStyle(.secondary)
-                .frame(width: 28)
+                .frame(width: 24, height: 24)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 5) {
@@ -305,7 +306,7 @@ private struct LaunchPermissionRow: View {
                     .frame(maxWidth: 250, alignment: .leading)
             }
 
-            Spacer(minLength: 12)
+            Spacer(minLength: 0)
 
             if !granted {
                 HStack(spacing: 6) {
@@ -322,7 +323,8 @@ private struct LaunchPermissionRow: View {
                 .controlSize(.small)
             }
         }
-        .padding(12)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
     }
