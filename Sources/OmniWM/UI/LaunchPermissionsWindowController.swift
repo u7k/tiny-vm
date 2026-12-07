@@ -268,6 +268,7 @@ struct LaunchPermissionsView: View {
 }
 
 private struct LaunchPermissionRow: View {
+    @Environment(\.isEnabled) private var isEnabled
     let kind: LaunchPermissionKind
     let granted: Bool
     let onRequest: () -> Void
@@ -281,38 +282,44 @@ private struct LaunchPermissionRow: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 5) {
-                Text(kind.title).font(.headline)
+                HStack(spacing: 6) {
+                    Text(kind.title).font(.headline)
+                    if granted {
+                        Image(systemName: "checkmark.circle.fill")
+                            .symbolRenderingMode(.palette)
+                            .foregroundStyle(.white, .green)
+                            .accessibilityLabel(String(localized: "Granted"))
+                    } else if isEnabled {
+                        Text(String(localized: "Not Granted"))
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.orange)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background(.orange.opacity(0.14), in: Capsule())
+                    }
+                }
                 Text(kind.detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: 280, alignment: .leading)
+                    .frame(maxWidth: 250, alignment: .leading)
             }
 
             Spacer(minLength: 12)
 
-            VStack(alignment: .trailing, spacing: 8) {
-                Label(
-                    granted ? String(localized: "Granted") : String(localized: "Not Granted"),
-                    systemImage: granted ? "checkmark.circle.fill" : "exclamationmark.triangle.fill"
-                )
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(granted ? Color.green : Color.secondary)
-
-                if !granted {
-                    HStack(spacing: 6) {
-                        Button("Grant Access", action: onRequest)
-                            .accessibilityLabel("Grant \(kind.title) access")
-                        if let settingsURL = kind.settingsURL {
-                            Button("Open Settings") {
-                                NSWorkspace.shared.open(settingsURL)
-                            }
-                            .accessibilityLabel("Open \(kind.title) settings")
+            if !granted {
+                HStack(spacing: 6) {
+                    Button("Grant Access", action: onRequest)
+                        .accessibilityLabel("Grant \(kind.title) access")
+                    if let settingsURL = kind.settingsURL {
+                        Button("Open Settings") {
+                            NSWorkspace.shared.open(settingsURL)
                         }
+                        .accessibilityLabel("Open \(kind.title) settings")
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
                 }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
             }
         }
         .padding(12)
