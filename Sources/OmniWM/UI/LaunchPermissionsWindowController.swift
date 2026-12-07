@@ -69,6 +69,10 @@ struct LaunchPermissionSnapshot: Equatable {
         accessibilityGranted && inputMonitoringGranted && screenRecordingGranted
     }
 
+    var nextPermission: LaunchPermissionKind? {
+        LaunchPermissionKind.allCases.first { !isGranted($0) }
+    }
+
     func isGranted(_ kind: LaunchPermissionKind) -> Bool {
         switch kind {
         case .accessibility: accessibilityGranted
@@ -128,6 +132,8 @@ final class LaunchPermissionsModel {
     }
 
     func request(_ kind: LaunchPermissionKind) {
+        refresh()
+        guard snapshot.nextPermission == kind else { return }
         switch kind {
         case .accessibility: environment.requestAccessibility()
         case .inputMonitoring: environment.requestInputMonitoring()
@@ -170,14 +176,11 @@ final class LaunchPermissionsWindowController {
         model.refresh()
         presenter.present(
             title: String(localized: "tinyvm Permissions"),
-            styleMask: [.titled, .resizable],
-            contentSize: NSSize(width: 640, height: 530),
-            minSize: NSSize(width: 640, height: 530),
+            styleMask: [.titled],
+            contentSize: NSSize(width: 640, height: 1),
+            minSize: NSSize(width: 640, height: 1),
             configure: { window in
-                let size = window.contentView?.fittingSize ?? .zero
-                let minimum = NSSize(width: max(640, size.width), height: max(530, size.height))
-                window.contentMinSize = minimum
-                window.setContentSize(minimum)
+                if let content = window.contentView { window.setContentSize(content.fittingSize) }
                 window.collectionBehavior = [.moveToActiveSpace]
             },
             onWillClose: { [weak self] in
@@ -220,43 +223,38 @@ struct LaunchPermissionsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 8) {
-                Label("tinyvm Permissions", systemImage: "checkmark.shield")
-                    .font(.headline)
-                    .accessibilityHeading(.h1)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(24)
-
-            Divider()
-
-            VStack(spacing: 12) {
-                ForEach(LaunchPermissionKind.allCases) { kind in
-                    LaunchPermissionRow(
-                        kind: kind,
-                        granted: model.snapshot.isGranted(kind),
-                        onRequest: { model.request(kind) }
-                    )
+            GroupBox {
+                VStack(spacing: 0) {
+                    ForEach(LaunchPermissionKind.allCases) { kind in
+                        if kind != .accessibility { Divider() }
+                        let granted = model.snapshot.isGranted(kind)
+                        let available = kind == model.snapshot.nextPermission || granted
+                        LaunchPermissionRow(
+                            kind: kind,
+                            granted: granted,
+                            onRequest: { model.request(kind) }
+                        )
+                        .disabled(!available)
+                        .opacity(available ? 1 : 0.55)
+                    }
                 }
             }
-            .padding(24)
-            Spacer(minLength: 0)
-
-            Divider()
 
             HStack(spacing: 12) {
                 Button("Quit", action: onQuit)
                 Spacer()
                 Button("Check Again", action: model.refresh)
                 Button("Continue", action: onStart)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.glassProminent)
                     .keyboardShortcut(.defaultAction)
                     .disabled(!model.snapshot.allGranted)
             }
-            .padding(20)
+            .buttonStyle(.glass)
+            .padding(.top, 16)
         }
-        .frame(minWidth: 640, minHeight: 530)
-        .background(.background)
+        .padding(20)
+        .frame(width: 640)
+        .fixedSize(horizontal: false, vertical: true)
         .task {
             while !Task.isCancelled {
                 model.refresh()
@@ -278,7 +276,7 @@ private struct LaunchPermissionRow: View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: kind.systemImage)
                 .font(.title2)
-                .foregroundStyle(.tint)
+                .foregroundStyle(.secondary)
                 .frame(width: 28)
                 .accessibilityHidden(true)
 
@@ -288,6 +286,7 @@ private struct LaunchPermissionRow: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 280, alignment: .leading)
             }
 
             Spacer(minLength: 12)
@@ -298,7 +297,7 @@ private struct LaunchPermissionRow: View {
                     systemImage: granted ? "checkmark.circle.fill" : "exclamationmark.triangle.fill"
                 )
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(granted ? Color.green : Color.orange)
+                .foregroundStyle(granted ? Color.green : Color.secondary)
 
                 if !granted {
                     HStack(spacing: 6) {
@@ -316,9 +315,8 @@ private struct LaunchPermissionRow: View {
                 }
             }
         }
-        .padding(16)
+        .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
         .accessibilityElement(children: .contain)
     }
 }

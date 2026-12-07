@@ -34,13 +34,23 @@ final class LaunchPermissionsTests: XCTestCase {
         let state = State()
         let model = LaunchPermissionsModel(environment: environment(state))
 
+        model.request(.screenRecording)
+        model.request(.inputMonitoring)
+        XCTAssertTrue(state.requested.isEmpty)
+        XCTAssertEqual(model.snapshot.nextPermission, .accessibility)
+        state.accessibilityGranted = true
         model.request(.inputMonitoring)
         XCTAssertEqual(state.requested, [.inputMonitoring])
         XCTAssertFalse(model.snapshot.inputMonitoringGranted)
 
         state.inputMonitoringGranted = true
         model.refresh()
-        XCTAssertTrue(model.snapshot.inputMonitoringGranted)
+        XCTAssertEqual(model.snapshot.nextPermission, .screenRecording)
+        model.request(.screenRecording)
+        XCTAssertEqual(state.requested, [.inputMonitoring, .screenRecording])
+        state.accessibilityGranted = false
+        model.refresh()
+        XCTAssertEqual(model.snapshot.nextPermission, .accessibility)
     }
 
     private func environment(_ state: State) -> LaunchPermissionEnvironment {
