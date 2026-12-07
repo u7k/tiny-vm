@@ -139,7 +139,9 @@ Create one certificate and reuse it for future builds:
 
 See Apple's [certificate creation guide](https://support.apple.com/guide/keychain-access/create-self-signed-certificates-kyca8916/mac) and [code-signing instructions](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html) for background. If macOS asks whether `codesign` may access this certificate's private key while building, allow that access.
 
-To use an existing local code-signing identity with another name:
+For repeated local builds of `dist/tinyvm.app`, save your development signing identity in this checkout with `git config --local tinyvm.signingIdentity "Your Certificate Name"`. The packager uses it for development signing so a rebuild can retain macOS privacy grants.
+
+To override the identity for one build:
 
 ```bash
 OMNIWM_SIGNING_IDENTITY="Your Certificate Name" make run

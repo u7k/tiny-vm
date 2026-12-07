@@ -69,10 +69,6 @@ struct LaunchPermissionSnapshot: Equatable {
         accessibilityGranted && inputMonitoringGranted && screenRecordingGranted
     }
 
-    var nextPermission: LaunchPermissionKind? {
-        LaunchPermissionKind.allCases.first { !isGranted($0) }
-    }
-
     func isGranted(_ kind: LaunchPermissionKind) -> Bool {
         switch kind {
         case .accessibility: accessibilityGranted
@@ -133,7 +129,7 @@ final class LaunchPermissionsModel {
 
     func request(_ kind: LaunchPermissionKind) {
         refresh()
-        guard snapshot.nextPermission == kind else { return }
+        guard !snapshot.isGranted(kind) else { return }
         switch kind {
         case .accessibility: environment.requestAccessibility()
         case .inputMonitoring: environment.requestInputMonitoring()
@@ -230,14 +226,11 @@ struct LaunchPermissionsView: View {
                     ForEach(LaunchPermissionKind.allCases) { kind in
                         if kind != .accessibility { Divider() }
                         let granted = model.snapshot.isGranted(kind)
-                        let available = kind == model.snapshot.nextPermission || granted
                         LaunchPermissionRow(
                             kind: kind,
                             granted: granted,
                             onRequest: { model.request(kind) }
                         )
-                        .disabled(!available)
-                        .opacity(available ? 1 : 0.55)
                     }
                 }
             }
@@ -277,7 +270,6 @@ struct LaunchPermissionsView: View {
 }
 
 private struct LaunchPermissionRow: View {
-    @Environment(\.isEnabled) private var isEnabled
     let kind: LaunchPermissionKind
     let granted: Bool
     let onRequest: () -> Void
@@ -291,14 +283,14 @@ private struct LaunchPermissionRow: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 6) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(kind.title).font(.headline)
                     if granted {
                         Image(systemName: "checkmark.circle.fill")
                             .symbolRenderingMode(.palette)
                             .foregroundStyle(.white, .green)
                             .accessibilityLabel(String(localized: "Granted"))
-                    } else if isEnabled {
+                    } else {
                         Text(String(localized: "Not Granted"))
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(.orange)

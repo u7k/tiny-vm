@@ -109,7 +109,10 @@ if [ "$SIGN_AND_NOTARIZE" = "true" ]; then
   rm -f "$ZIP_PATH"
   echo "Done! $APP_DIR is signed and notarized."
 elif [ "$SIGN_AND_NOTARIZE" = "dev" ]; then
-  if security find-identity -v -p codesigning | grep -qF "$SIGNING_IDENTITY"; then
+  LOCAL_IDENTITY="$(git -C "$ROOT_DIR" config --local --get tinyvm.signingIdentity || true)"
+  if [[ -z "${OMNIWM_SIGNING_IDENTITY:-}" && -n "$LOCAL_IDENTITY" ]]; then
+    IDENTITY="$LOCAL_IDENTITY"
+  elif security find-identity -v -p codesigning | grep -qF "$SIGNING_IDENTITY"; then
     IDENTITY="$SIGNING_IDENTITY"
   else
     IDENTITY="-"
