@@ -142,6 +142,13 @@ final class StatusBarController: NSObject {
             guard let model = settingsMenuModel else { return }
             let menu = makeQuickMenu(model: model)
             let attachment = PopupAttachment(sourceFrame: anchorFrame, edge: edge)
+            controller?.focusPolicyEngine.beginLease(
+                owner: .nativeMenu,
+                reason: "tiny_vm_status_menu",
+                suppressesFocusFollowsMouse: true,
+                duration: nil
+            )
+            defer { controller?.focusPolicyEngine.endLease(owner: .nativeMenu) }
             menu.popUp(positioning: nil, at: attachment.anchor, in: nil)
         }
     }
