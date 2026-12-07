@@ -1,6 +1,21 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Lets tinyvm focus, move, and resize windows." : {
+
+    },
+    "Lets tinyvm receive keyboard, mouse, and trackpad input." : {
+
+    },
+    "Quit" : {
+
+    },
+    "Shows window thumbnails, drag previews, and hidden menu bar icons." : {
+
+    },
+    "tinyvm Permissions" : {
+
+    },
     "Open Full Controls and Commands…" : {
 
     },
@@ -70,9 +85,6 @@
 
     },
     "Turn off a control to remove its tile from the status menu. The underlying feature keeps its current state." : {
-
-    },
-    "Don't ask about Screen Recording again" : {
 
     },
     "Only Focus Fully Visible Niri Windows" : {
@@ -35533,6 +35545,7 @@
       }
     },
     "Continue Without Screen Recording" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -50676,6 +50689,7 @@
       }
     },
     "Enables Overview thumbnails, drag previews, and captured Hidden Bar glyphs. These visuals are unavailable without it; a restart may be required after granting access." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -60973,6 +60987,7 @@
       }
     },
     "Grant the required permissions to start TinyVM. Screen Recording is optional." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -75252,6 +75267,7 @@
       }
     },
     "Lets TinyVM inspect, focus, move, and resize windows. Window management cannot start without it." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -75376,6 +75392,7 @@
       }
     },
     "Lets TinyVM receive global keyboard, mouse, and trackpad input. Window management cannot start without it." : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -92498,6 +92515,7 @@
       }
     },
     "TinyVM Permissions" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -99357,6 +99375,7 @@
       }
     },
     "Optional" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -113258,6 +113277,7 @@
       }
     },
     "Required" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -132016,6 +132036,7 @@
       }
     },
     "Start TinyVM" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {

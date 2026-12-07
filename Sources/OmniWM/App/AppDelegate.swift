@@ -113,7 +113,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let runtimeState = RuntimeStateStore(directory: OmniWMStoragePaths.live.stateDirectory)
         runtimeStateStore = runtimeState
-        let windowController = LaunchPermissionsWindowController(runtimeState: runtimeState)
+        let windowController = LaunchPermissionsWindowController()
         guard windowController.needsPrompt else {
             finishBootstrap(runtimeState: runtimeState)
             return

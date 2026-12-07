@@ -23,9 +23,8 @@ These guides follow current `main`. Features newer than the latest [GitHub relea
 
 1. Launch OmniWM from your Applications folder.
 2. In **System Settings > Desktop & Dock > Mission Control**, turn **ON** `Displays have separate Spaces`, then log out of macOS and back in for the change to take effect (skip the logout if it was already on). OmniWM pauses window management until this setting is enabled.
-3. Grant **Accessibility** and **Input Monitoring** in the launch permissions window.
-4. Optionally grant **Screen Recording** for capture-derived visuals such as Overview thumbnails.
-5. Return to OmniWM’s permissions window and click **Start OmniWM** or **Continue Without Screen Recording**. If a required permission still appears missing, click **Check Again**.
+3. Grant **Accessibility**, **Input Monitoring**, and **Screen Recording** to TinyVM.
+4. The permissions window checks automatically. Click **Continue** once all three permissions are granted, or **Check Again** to refresh immediately.
 
 Your windows now tile automatically in orientation-aware Niri containers: monitors using horizontal orientation show columns that scroll left and right, while vertical orientation shows rows that scroll up and down.
 

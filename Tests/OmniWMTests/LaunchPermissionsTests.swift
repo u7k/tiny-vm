@@ -13,56 +13,26 @@ final class LaunchPermissionsTests: XCTestCase {
         var requested: [LaunchPermissionKind] = []
     }
 
-    func testRequiredPermissionMatrix() {
-        for accessibilityGranted in [false, true] {
-            for inputMonitoringGranted in [false, true] {
-                let snapshot = LaunchPermissionSnapshot(
-                    accessibilityGranted: accessibilityGranted,
-                    inputMonitoringGranted: inputMonitoringGranted,
-                    screenRecordingGranted: false
-                )
-                XCTAssertEqual(
-                    snapshot.requiredGranted,
-                    accessibilityGranted && inputMonitoringGranted
-                )
+    func testOnlyAllThreeGrantsAllowStartup() {
+        let state = State()
+        let model = LaunchPermissionsModel(environment: environment(state))
+        for ax in [false, true] {
+            for input in [false, true] {
+                for screen in [false, true] {
+                    state.accessibilityGranted = ax
+                    state.inputMonitoringGranted = input
+                    state.screenRecordingGranted = screen
+                    let ready = ax && input && screen
+                    XCTAssertEqual(model.confirmStart(), ready)
+                    XCTAssertEqual(model.needsPrompt, !ready)
+                }
             }
-        }
-    }
-
-    func testScreenRecordingIsOptional() {
-        let snapshot = LaunchPermissionSnapshot(
-            accessibilityGranted: true,
-            inputMonitoringGranted: true,
-            screenRecordingGranted: false
-        )
-
-        XCTAssertTrue(snapshot.requiredGranted)
-        XCTAssertFalse(snapshot.allGranted)
-    }
-
-    func testDeclinedScreenRecordingSkipsPromptOnlyWhenRequiredPermissionsAreGranted() {
-        let expectations: [[Bool]: Bool] = [
-            [true, true, false, false]: true,
-            [true, true, false, true]: false,
-            [true, true, true, false]: false,
-            [true, true, true, true]: false,
-            [false, true, false, true]: true,
-            [true, false, true, true]: true,
-            [false, false, false, true]: true
-        ]
-        for (flags, expected) in expectations {
-            let snapshot = LaunchPermissionSnapshot(
-                accessibilityGranted: flags[0],
-                inputMonitoringGranted: flags[1],
-                screenRecordingGranted: flags[2]
-            )
-            XCTAssertEqual(snapshot.needsPrompt(screenRecordingDeclined: flags[3]), expected, "\(flags)")
         }
     }
 
     func testRequestRoutesToSelectedPermissionAndRefreshes() {
         let state = State()
-        let model = LaunchPermissionsModel(environment: environment(state), runtimeState: runtimeState())
+        let model = LaunchPermissionsModel(environment: environment(state))
 
         model.request(.inputMonitoring)
         XCTAssertEqual(state.requested, [.inputMonitoring])
@@ -71,50 +41,6 @@ final class LaunchPermissionsTests: XCTestCase {
         state.inputMonitoringGranted = true
         model.refresh()
         XCTAssertTrue(model.snapshot.inputMonitoringGranted)
-    }
-
-    func testPrimaryActionDescribesOptionalDegradation() {
-        let state = State()
-        state.accessibilityGranted = true
-        state.inputMonitoringGranted = true
-        let model = LaunchPermissionsModel(environment: environment(state), runtimeState: runtimeState())
-
-        XCTAssertEqual(model.primaryActionTitle, "Continue Without Screen Recording")
-
-        state.screenRecordingGranted = true
-        model.refresh()
-        XCTAssertEqual(model.primaryActionTitle, "Start TinyVM")
-    }
-
-    func testConfirmStartPersistsDeclineOnlyOnceRequiredPermissionsAreGranted() {
-        let state = State()
-        state.accessibilityGranted = true
-        let directory = temporaryDirectory()
-        let model = LaunchPermissionsModel(
-            environment: environment(state),
-            runtimeState: RuntimeStateStore(directory: directory, deferSaves: false)
-        )
-        model.screenRecordingDeclined = true
-
-        XCTAssertFalse(model.confirmStart())
-        XCTAssertFalse(RuntimeStateStore(directory: directory, deferSaves: false).screenRecordingPromptDeclined)
-
-        state.inputMonitoringGranted = true
-        XCTAssertTrue(model.confirmStart())
-        let reopened = RuntimeStateStore(directory: directory, deferSaves: false)
-        XCTAssertTrue(reopened.screenRecordingPromptDeclined)
-        XCTAssertFalse(LaunchPermissionsModel(environment: environment(state), runtimeState: reopened).needsPrompt)
-    }
-
-    private func temporaryDirectory() -> URL {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("LaunchPermissionsTests-\(UUID().uuidString)")
-        addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
-        return directory
-    }
-
-    private func runtimeState() -> RuntimeStateStore {
-        RuntimeStateStore(directory: temporaryDirectory(), deferSaves: false)
     }
 
     private func environment(_ state: State) -> LaunchPermissionEnvironment {

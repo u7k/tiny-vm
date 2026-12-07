@@ -16,7 +16,7 @@ make setup
 open dist/TinyVM.app
 ```
 
-Quit other running window managers before starting TinyVM. TinyVM has its own macOS permission grants and stores configuration under `~/.config/tiny-vm` and state under `~/.local/state/tiny-vm` by default.
+Quit other running window managers before starting TinyVM. Grant Accessibility, Input Monitoring, and Screen Recording in System Settings, then click Continue in the permissions window. TinyVM has its own macOS permission grants and stores configuration under `~/.config/tiny-vm` and state under `~/.local/state/tiny-vm` by default.
 
 TinyVM is distributed under [GPL-2.0-only](LICENSE). The upstream contributors and third-party notices are credited below.
 

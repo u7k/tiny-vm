@@ -17,10 +17,6 @@ enum LaunchPermissionKind: CaseIterable, Identifiable {
         self
     }
 
-    var isRequired: Bool {
-        self != .screenRecording
-    }
-
     var title: String {
         switch self {
         case .accessibility: String(localized: "Accessibility")
@@ -41,15 +37,15 @@ enum LaunchPermissionKind: CaseIterable, Identifiable {
         switch self {
         case .accessibility:
             String(
-                localized: "Lets TinyVM inspect, focus, move, and resize windows. Window management cannot start without it."
+                localized: "Lets tinyvm focus, move, and resize windows."
             )
         case .inputMonitoring:
             String(
-                localized: "Lets TinyVM receive global keyboard, mouse, and trackpad input. Window management cannot start without it."
+                localized: "Lets tinyvm receive keyboard, mouse, and trackpad input."
             )
         case .screenRecording:
             String(
-                localized: "Enables Overview thumbnails, drag previews, and captured Hidden Bar glyphs. These visuals are unavailable without it; a restart may be required after granting access."
+                localized: "Shows window thumbnails, drag previews, and hidden menu bar icons."
             )
         }
     }
@@ -69,16 +65,8 @@ struct LaunchPermissionSnapshot: Equatable {
     var inputMonitoringGranted: Bool
     var screenRecordingGranted: Bool
 
-    var requiredGranted: Bool {
-        accessibilityGranted && inputMonitoringGranted
-    }
-
     var allGranted: Bool {
-        requiredGranted && screenRecordingGranted
-    }
-
-    func needsPrompt(screenRecordingDeclined: Bool) -> Bool {
-        !requiredGranted || !(screenRecordingGranted || screenRecordingDeclined)
+        accessibilityGranted && inputMonitoringGranted && screenRecordingGranted
     }
 
     func isGranted(_ kind: LaunchPermissionKind) -> Bool {
@@ -126,26 +114,14 @@ struct LaunchPermissionEnvironment {
 @MainActor @Observable
 final class LaunchPermissionsModel {
     private(set) var snapshot: LaunchPermissionSnapshot
-    var screenRecordingDeclined: Bool
     @ObservationIgnored private let environment: LaunchPermissionEnvironment
-    @ObservationIgnored private let runtimeState: RuntimeStateStore
 
-    init(environment: LaunchPermissionEnvironment = .live, runtimeState: RuntimeStateStore) {
+    init(environment: LaunchPermissionEnvironment = .live) {
         self.environment = environment
-        self.runtimeState = runtimeState
-        screenRecordingDeclined = runtimeState.screenRecordingPromptDeclined
         snapshot = environment.snapshot()
     }
 
-    var needsPrompt: Bool {
-        snapshot.needsPrompt(screenRecordingDeclined: runtimeState.screenRecordingPromptDeclined)
-    }
-
-    var primaryActionTitle: String {
-        snapshot.screenRecordingGranted
-            ? String(localized: "Start TinyVM")
-            : String(localized: "Continue Without Screen Recording")
-    }
+    var needsPrompt: Bool { !snapshot.allGranted }
 
     func refresh() {
         snapshot = environment.snapshot()
@@ -162,9 +138,7 @@ final class LaunchPermissionsModel {
 
     func confirmStart() -> Bool {
         refresh()
-        guard snapshot.requiredGranted else { return false }
-        runtimeState.screenRecordingPromptDeclined = screenRecordingDeclined
-        return true
+        return snapshot.allGranted
     }
 }
 
@@ -177,11 +151,10 @@ final class LaunchPermissionsWindowController {
 
     init(
         environment: LaunchPermissionEnvironment = .live,
-        ownedWindowRegistry: OwnedWindowRegistry = .shared,
-        runtimeState: RuntimeStateStore
+        ownedWindowRegistry: OwnedWindowRegistry = .shared
     ) {
         presenter = HostedWindowPresenter(ownedWindowRegistry: ownedWindowRegistry)
-        model = LaunchPermissionsModel(environment: environment, runtimeState: runtimeState)
+        model = LaunchPermissionsModel(environment: environment)
     }
 
     var needsPrompt: Bool {
@@ -196,11 +169,15 @@ final class LaunchPermissionsWindowController {
         quitAction = onQuit
         model.refresh()
         presenter.present(
-            title: String(localized: "TinyVM Permissions"),
+            title: String(localized: "tinyvm Permissions"),
             styleMask: [.titled, .resizable],
-            contentSize: NSSize(width: 640, height: 500),
-            minSize: NSSize(width: 640, height: 500),
+            contentSize: NSSize(width: 640, height: 530),
+            minSize: NSSize(width: 640, height: 530),
             configure: { window in
+                let size = window.contentView?.fittingSize ?? .zero
+                let minimum = NSSize(width: max(640, size.width), height: max(530, size.height))
+                window.contentMinSize = minimum
+                window.setContentSize(minimum)
                 window.collectionBehavior = [.moveToActiveSpace]
             },
             onWillClose: { [weak self] in
@@ -237,57 +214,55 @@ final class LaunchPermissionsWindowController {
 }
 
 struct LaunchPermissionsView: View {
-    @Bindable var model: LaunchPermissionsModel
+    let model: LaunchPermissionsModel
     let onStart: @MainActor () -> Void
     let onQuit: @MainActor () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 8) {
-                Label("TinyVM Permissions", systemImage: "checkmark.shield")
-                    .font(.title2.bold())
+                Label("tinyvm Permissions", systemImage: "checkmark.shield")
+                    .font(.headline)
                     .accessibilityHeading(.h1)
-                Text("Grant the required permissions to start TinyVM. Screen Recording is optional.")
-                    .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(24)
 
             Divider()
 
-            ScrollView {
-                VStack(spacing: 12) {
-                    ForEach(LaunchPermissionKind.allCases) { kind in
-                        LaunchPermissionRow(
-                            kind: kind,
-                            granted: model.snapshot.isGranted(kind),
-                            onRequest: { model.request(kind) }
-                        )
-                    }
-                    if !model.snapshot.screenRecordingGranted {
-                        Toggle("Don't ask about Screen Recording again", isOn: $model.screenRecordingDeclined)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
+            VStack(spacing: 12) {
+                ForEach(LaunchPermissionKind.allCases) { kind in
+                    LaunchPermissionRow(
+                        kind: kind,
+                        granted: model.snapshot.isGranted(kind),
+                        onRequest: { model.request(kind) }
+                    )
                 }
-                .padding(24)
             }
+            .padding(24)
+            Spacer(minLength: 0)
 
             Divider()
 
             HStack(spacing: 12) {
-                Button("Quit TinyVM", action: onQuit)
+                Button("Quit", action: onQuit)
                 Spacer()
                 Button("Check Again", action: model.refresh)
-                Button(model.primaryActionTitle, action: onStart)
+                Button("Continue", action: onStart)
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
-                    .disabled(!model.snapshot.requiredGranted)
+                    .disabled(!model.snapshot.allGranted)
             }
             .padding(20)
         }
-        .frame(minWidth: 640, minHeight: 500)
+        .frame(minWidth: 640, minHeight: 530)
         .background(.background)
-        .onAppear(perform: model.refresh)
+        .task {
+            while !Task.isCancelled {
+                model.refresh()
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             model.refresh()
         }
@@ -308,12 +283,7 @@ private struct LaunchPermissionRow: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 5) {
-                HStack(spacing: 7) {
-                    Text(kind.title).font(.headline)
-                    Text(kind.isRequired ? String(localized: "Required") : String(localized: "Optional"))
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(kind.isRequired ? Color.orange : Color.secondary)
-                }
+                Text(kind.title).font(.headline)
                 Text(kind.detail)
                     .font(.caption)
                     .foregroundStyle(.secondary)
