@@ -371,7 +371,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         alert.informativeText = String(localized:
             "\(error.localizedDescription)\n\nQuit anyway? Unsaved clipboard history will be lost."
         )
-        alert.addButton(withTitle: String(localized: "Keep OmniWM Open"))
+        alert.addButton(withTitle: String(localized: "Keep TinyVM Open"))
         alert.addButton(withTitle: String(localized: "Quit Without Saving"))
         NSApplication.shared.activate(ignoringOtherApps: true)
         return alert.runModal() == .alertSecondButtonReturn

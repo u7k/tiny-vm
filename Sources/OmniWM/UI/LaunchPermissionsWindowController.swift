@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+// Modified by TinyVM on 2026-12-07.
 
 import AppKit
 import ApplicationServices
@@ -40,11 +41,11 @@ enum LaunchPermissionKind: CaseIterable, Identifiable {
         switch self {
         case .accessibility:
             String(
-                localized: "Lets OmniWM inspect, focus, move, and resize windows. Window management cannot start without it."
+                localized: "Lets TinyVM inspect, focus, move, and resize windows. Window management cannot start without it."
             )
         case .inputMonitoring:
             String(
-                localized: "Lets OmniWM receive global keyboard, mouse, and trackpad input. Window management cannot start without it."
+                localized: "Lets TinyVM receive global keyboard, mouse, and trackpad input. Window management cannot start without it."
             )
         case .screenRecording:
             String(
@@ -142,7 +143,7 @@ final class LaunchPermissionsModel {
 
     var primaryActionTitle: String {
         snapshot.screenRecordingGranted
-            ? String(localized: "Start OmniWM")
+            ? String(localized: "Start TinyVM")
             : String(localized: "Continue Without Screen Recording")
     }
 
@@ -195,7 +196,7 @@ final class LaunchPermissionsWindowController {
         quitAction = onQuit
         model.refresh()
         presenter.present(
-            title: String(localized: "OmniWM Permissions"),
+            title: String(localized: "TinyVM Permissions"),
             styleMask: [.titled, .resizable],
             contentSize: NSSize(width: 640, height: 500),
             minSize: NSSize(width: 640, height: 500),
@@ -243,10 +244,10 @@ struct LaunchPermissionsView: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 8) {
-                Label("OmniWM Permissions", systemImage: "checkmark.shield")
+                Label("TinyVM Permissions", systemImage: "checkmark.shield")
                     .font(.title2.bold())
                     .accessibilityHeading(.h1)
-                Text("Grant the required permissions to start OmniWM. Screen Recording is optional.")
+                Text("Grant the required permissions to start TinyVM. Screen Recording is optional.")
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -274,7 +275,7 @@ struct LaunchPermissionsView: View {
             Divider()
 
             HStack(spacing: 12) {
-                Button("Quit OmniWM", action: onQuit)
+                Button("Quit TinyVM", action: onQuit)
                 Spacer()
                 Button("Check Again", action: model.refresh)
                 Button(model.primaryActionTitle, action: onStart)

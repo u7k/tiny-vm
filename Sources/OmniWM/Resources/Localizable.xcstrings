@@ -60972,126 +60972,126 @@
         }
       }
     },
-    "Grant the required permissions to start OmniWM. Screen Recording is optional." : {
+    "Grant the required permissions to start TinyVM. Screen Recording is optional." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWMを開始するために必要な権限を付与してください。画面収録はオプションです。"
+            "value" : "TinyVMを開始するために必要な権限を付与してください。画面収録はオプションです。"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gewähren Sie die erforderlichen Berechtigungen, um OmniWM zu starten. Die Bildschirmaufnahme ist optional."
+            "value" : "Gewähren Sie die erforderlichen Berechtigungen, um TinyVM zu starten. Die Bildschirmaufnahme ist optional."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gi de nødvendige tillatelsene for å starte OmniWM. Skjermopptak er valgfritt."
+            "value" : "Gi de nødvendige tillatelsene for å starte TinyVM. Skjermopptak er valgfritt."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ge de nödvändiga behörigheterna för att starta OmniWM. Skärminspelning är valfri."
+            "value" : "Ge de nödvändiga behörigheterna för att starta TinyVM. Skärminspelning är valfri."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otorga los permisos requeridos para iniciar OmniWM. La grabación de pantalla es opcional."
+            "value" : "Otorga los permisos requeridos para iniciar TinyVM. La grabación de pantalla es opcional."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "授予启动OmniWM所需的权限。屏幕录制是可选的。"
+            "value" : "授予启动TinyVM所需的权限。屏幕录制是可选的。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM शुरू करने के लिए आवश्यक अनुमतियाँ प्रदान करें। स्क्रीन रिकॉर्डिंग वैकल्पिक है।"
+            "value" : "TinyVM शुरू करने के लिए आवश्यक अनुमतियाँ प्रदान करें। स्क्रीन रिकॉर्डिंग वैकल्पिक है।"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "منح الصلاحيات المطلوبة لبدء OmniWM. تسجيل الشاشة اختياري."
+            "value" : "منح الصلاحيات المطلوبة لبدء TinyVM. تسجيل الشاشة اختياري."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odobrite potrebne dozvole da bi se OmniWM pokrenuo. Snimanje ekrana je opciono."
+            "value" : "Odobrite potrebne dozvole da bi se TinyVM pokrenuo. Snimanje ekrana je opciono."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δώσε τις απαιτούμενες άδειες για να ξεκινήσεις το OmniWM. Η καταγραφή οθόνης είναι προαιρετική."
+            "value" : "Δώσε τις απαιτούμενες άδειες για να ξεκινήσεις το TinyVM. Η καταγραφή οθόνης είναι προαιρετική."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "יש להעניק את ההרשאות הנדרשות כדי להפעיל את OmniWM. הרשאת הקלטת מסך היא אופציונלית."
+            "value" : "יש להעניק את ההרשאות הנדרשות כדי להפעיל את TinyVM. הרשאת הקלטת מסך היא אופציונלית."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Предоставьте необходимые разрешения для запуска OmniWM. Доступ к записи экрана необязателен."
+            "value" : "Предоставьте необходимые разрешения для запуска TinyVM. Доступ к записи экрана необязателен."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przyznaj wymagane uprawnienia, aby uruchomić OmniWM. Nagrywanie ekranu jest opcjonalne."
+            "value" : "Przyznaj wymagane uprawnienia, aby uruchomić TinyVM. Nagrywanie ekranu jest opcjonalne."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Надайте необхідні дозволи для запуску OmniWM. Запис екрана необов’язковий."
+            "value" : "Надайте необхідні дозволи для запуску TinyVM. Запис екрана необов’язковий."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accordez les autorisations requises pour démarrer OmniWM. L’enregistrement de l’écran est facultatif."
+            "value" : "Accordez les autorisations requises pour démarrer TinyVM. L’enregistrement de l’écran est facultatif."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verleen de vereiste toestemmingen om OmniWM te starten. Schermopname is optioneel."
+            "value" : "Verleen de vereiste toestemmingen om TinyVM te starten. Schermopname is optioneel."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concedi le autorizzazioni necessarie per avviare OmniWM. La registrazione dello schermo è facoltativa."
+            "value" : "Concedi le autorizzazioni necessarie per avviare TinyVM. La registrazione dello schermo è facoltativa."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Myönnä OmniWM:n käynnistymiseen tarvittavat käyttöoikeudet. Näytön tallennus on valinnainen."
+            "value" : "Myönnä TinyVM:n käynnistymiseen tarvittavat käyttöoikeudet. Näytön tallennus on valinnainen."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giv de nødvendige tilladelser til at starte OmniWM. Skærmoptagelse er valgfri."
+            "value" : "Giv de nødvendige tilladelser til at starte TinyVM. Skærmoptagelse er valgfri."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM을 시작하는 데 필요한 권한을 부여하세요. 화면 기록 권한은 선택 사항입니다."
+            "value" : "TinyVM을 시작하는 데 필요한 권한을 부여하세요. 화면 기록 권한은 선택 사항입니다."
           }
         }
       }
@@ -72151,126 +72151,126 @@
         }
       }
     },
-    "Keep OmniWM Open" : {
+    "Keep TinyVM Open" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM を開いたままにする"
+            "value" : "TinyVM を開いたままにする"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM geöffnet lassen"
+            "value" : "TinyVM geöffnet lassen"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hold OmniWM åpen"
+            "value" : "Hold TinyVM åpen"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Håll OmniWM öppen"
+            "value" : "Håll TinyVM öppen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantener OmniWM abierto"
+            "value" : "Mantener TinyVM abierto"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保持OmniWM打开"
+            "value" : "保持TinyVM打开"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM को खुला रखें"
+            "value" : "TinyVM को खुला रखें"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إبقاء OmniWM مفتوحًا"
+            "value" : "إبقاء TinyVM مفتوحًا"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ostavi OmniWM otvoren"
+            "value" : "Ostavi TinyVM otvoren"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Διατήρηση του OmniWM ανοιχτού"
+            "value" : "Διατήρηση του TinyVM ανοιχτού"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "השאר את OmniWM פתוח"
+            "value" : "השאר את TinyVM פתוח"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оставить OmniWM открытым"
+            "value" : "Оставить TinyVM открытым"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zachowaj OmniWM otwarty"
+            "value" : "Zachowaj TinyVM otwarty"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Залишити OmniWM відкритим"
+            "value" : "Залишити TinyVM відкритим"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garder OmniWM ouvert"
+            "value" : "Garder TinyVM ouvert"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM openhouden"
+            "value" : "TinyVM openhouden"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantieni OmniWM aperto"
+            "value" : "Mantieni TinyVM aperto"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pidä OmniWM auki"
+            "value" : "Pidä TinyVM auki"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hold OmniWM åben"
+            "value" : "Hold TinyVM åben"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 열어 두기"
+            "value" : "TinyVM 열어 두기"
           }
         }
       }
@@ -75251,250 +75251,250 @@
         }
       }
     },
-    "Lets OmniWM inspect, focus, move, and resize windows. Window management cannot start without it." : {
+    "Lets TinyVM inspect, focus, move, and resize windows. Window management cannot start without it." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWMがウィンドウを検査、フォーカス、移動、サイズ変更できるようにします。ウィンドウ管理はこれなしでは開始できません。"
+            "value" : "TinyVMがウィンドウを検査、フォーカス、移動、サイズ変更できるようにします。ウィンドウ管理はこれなしでは開始できません。"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ermöglicht OmniWM, Fenster zu prüfen, zu fokussieren, zu verschieben und ihre Größe zu ändern. Ohne diese Berechtigung kann die Fensterverwaltung nicht starten."
+            "value" : "Ermöglicht TinyVM, Fenster zu prüfen, zu fokussieren, zu verschieben und ihre Größe zu ändern. Ohne diese Berechtigung kann die Fensterverwaltung nicht starten."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lar OmniWM inspisere, fokusere, flytte og endre størrelsen på vinduer. Vindusadministrasjon kan ikke starte uten dette."
+            "value" : "Lar TinyVM inspisere, fokusere, flytte og endre størrelsen på vinduer. Vindusadministrasjon kan ikke starte uten dette."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ger OmniWM möjlighet att granska, fokusera, flytta och ändra storlek på fönster. Fönsterhanteringen kan inte starta utan denna behörighet."
+            "value" : "Ger TinyVM möjlighet att granska, fokusera, flytta och ändra storlek på fönster. Fönsterhanteringen kan inte starta utan denna behörighet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite que OmniWM inspeccione, enfoque, mueva y redimensione ventanas. La gestión de ventanas no puede comenzar sin ello."
+            "value" : "Permite que TinyVM inspeccione, enfoque, mueva y redimensione ventanas. La gestión de ventanas no puede comenzar sin ello."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允许 OmniWM 检查、聚焦、移动和调整窗口大小。没有此权限，窗口管理无法启动。"
+            "value" : "允许 TinyVM 检查、聚焦、移动和调整窗口大小。没有此权限，窗口管理无法启动。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस अनुमति से OmniWM विंडो का निरीक्षण, फ़ोकस, स्थानांतरण और आकार बदल सकता है। इसके बिना विंडो प्रबंधन शुरू नहीं हो सकता।"
+            "value" : "इस अनुमति से TinyVM विंडो का निरीक्षण, फ़ोकस, स्थानांतरण और आकार बदल सकता है। इसके बिना विंडो प्रबंधन शुरू नहीं हो सकता।"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتيح لـ OmniWM فحص النوافذ والتركيز عليها ونقلها وتغيير حجمها. لا يمكن بدء إدارة النوافذ بدونه."
+            "value" : "يتيح لـ TinyVM فحص النوافذ والتركيز عليها ونقلها وتغيير حجمها. لا يمكن بدء إدارة النوافذ بدونه."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omogućava OmniWM-u da pregleda, fokusira, pomera i menja veličinu prozora. Upravljanje prozorima ne može da se pokrene bez ove dozvole."
+            "value" : "Omogućava TinyVM-u da pregleda, fokusira, pomera i menja veličinu prozora. Upravljanje prozorima ne može da se pokrene bez ove dozvole."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιτρέπει στο OmniWM να επιθεωρεί, να εστιάζει, να μετακινεί και να αλλάζει το μέγεθος των παραθύρων. Η διαχείριση παραθύρων δεν μπορεί να ξεκινήσει χωρίς αυτήν."
+            "value" : "Επιτρέπει στο TinyVM να επιθεωρεί, να εστιάζει, να μετακινεί και να αλλάζει το μέγεθος των παραθύρων. Η διαχείριση παραθύρων δεν μπορεί να ξεκινήσει χωρίς αυτήν."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מאפשר ל-OmniWM לבדוק חלונות, להעביר אליהם מיקוד, להזיז אותם ולשנות את גודלם. ניהול החלונות לא יכול להתחיל ללא ההרשאה הזו."
+            "value" : "מאפשר ל-TinyVM לבדוק חלונות, להעביר אליהם מיקוד, להזיז אותם ולשנות את גודלם. ניהול החלונות לא יכול להתחיל ללא ההרשאה הזו."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Позволяет OmniWM проверять окна, переводить на них фокус, перемещать и изменять их размер. Без этого разрешения управление окнами не запустится."
+            "value" : "Позволяет TinyVM проверять окна, переводить на них фокус, перемещать и изменять их размер. Без этого разрешения управление окнами не запустится."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pozwala OmniWM sprawdzać okna, przenosić na nie fokus, przesuwać je i zmieniać ich rozmiar. Bez tego uprawnienia zarządzanie oknami nie może się uruchomić."
+            "value" : "Pozwala TinyVM sprawdzać okna, przenosić na nie fokus, przesuwać je i zmieniać ich rozmiar. Bez tego uprawnienia zarządzanie oknami nie może się uruchomić."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дає OmniWM змогу переглядати, фокусувати, переміщувати вікна та змінювати їхній розмір. Без цього доступу керування вікнами не запуститься."
+            "value" : "Дає TinyVM змогу переглядати, фокусувати, переміщувати вікна та змінювати їхній розмір. Без цього доступу керування вікнами не запуститься."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permet à OmniWM d’examiner, de sélectionner, de déplacer et de redimensionner les fenêtres. La gestion des fenêtres ne peut pas démarrer sans cet accès."
+            "value" : "Permet à TinyVM d’examiner, de sélectionner, de déplacer et de redimensionner les fenêtres. La gestion des fenêtres ne peut pas démarrer sans cet accès."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laat OmniWM vensters onderzoeken, activeren, verplaatsen en van grootte veranderen. Zonder deze toegang kan het vensterbeheer niet starten."
+            "value" : "Laat TinyVM vensters onderzoeken, activeren, verplaatsen en van grootte veranderen. Zonder deze toegang kan het vensterbeheer niet starten."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consente a OmniWM di ispezionare, attivare, spostare e ridimensionare le finestre. La gestione delle finestre non può avviarsi senza questa autorizzazione."
+            "value" : "Consente a TinyVM di ispezionare, attivare, spostare e ridimensionare le finestre. La gestione delle finestre non può avviarsi senza questa autorizzazione."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antaa OmniWM:n tarkastella, aktivoida, siirtää ja muuttaa ikkunoiden kokoa. Ikkunanhallinta ei voi käynnistyä ilman tätä käyttöoikeutta."
+            "value" : "Antaa TinyVM:n tarkastella, aktivoida, siirtää ja muuttaa ikkunoiden kokoa. Ikkunanhallinta ei voi käynnistyä ilman tätä käyttöoikeutta."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giver OmniWM tilladelse til at inspicere, fokusere, flytte og ændre størrelse på vinduer. Vinduesstyring kan ikke starte uden denne tilladelse."
+            "value" : "Giver TinyVM tilladelse til at inspicere, fokusere, flytte og ændre størrelse på vinduer. Vinduesstyring kan ikke starte uden denne tilladelse."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM이 창을 검사하고 활성화하며 이동하고 크기를 조절할 수 있게 합니다. 이 권한이 없으면 창 관리를 시작할 수 없습니다."
+            "value" : "TinyVM이 창을 검사하고 활성화하며 이동하고 크기를 조절할 수 있게 합니다. 이 권한이 없으면 창 관리를 시작할 수 없습니다."
           }
         }
       }
     },
-    "Lets OmniWM receive global keyboard, mouse, and trackpad input. Window management cannot start without it." : {
+    "Lets TinyVM receive global keyboard, mouse, and trackpad input. Window management cannot start without it." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWMがキーボード、マウス、トラックパッドのグローバル入力を受信できるようにします。ウィンドウ管理はそれなしでは開始できません。"
+            "value" : "TinyVMがキーボード、マウス、トラックパッドのグローバル入力を受信できるようにします。ウィンドウ管理はそれなしでは開始できません。"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ermöglicht OmniWM, globale Eingaben von Tastatur, Maus und Trackpad zu empfangen. Ohne diese Berechtigung kann die Fensterverwaltung nicht starten."
+            "value" : "Ermöglicht TinyVM, globale Eingaben von Tastatur, Maus und Trackpad zu empfangen. Ohne diese Berechtigung kann die Fensterverwaltung nicht starten."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lar OmniWM motta inndata fra tastatur, mus og trackpad i hele systemet. Vindushåndtering kan ikke starte uten dette."
+            "value" : "Lar TinyVM motta inndata fra tastatur, mus og trackpad i hele systemet. Vindushåndtering kan ikke starte uten dette."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ger OmniWM möjlighet att ta emot global inmatning från tangentbord, mus och styrplatta. Fönsterhanteringen kan inte starta utan denna behörighet."
+            "value" : "Ger TinyVM möjlighet att ta emot global inmatning från tangentbord, mus och styrplatta. Fönsterhanteringen kan inte starta utan denna behörighet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite que OmniWM reciba entradas globales de teclado, ratón y trackpad. La gestión de ventanas no puede comenzar sin ello."
+            "value" : "Permite que TinyVM reciba entradas globales de teclado, ratón y trackpad. La gestión de ventanas no puede comenzar sin ello."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允许 OmniWM 接收全局键盘、鼠标和触控板输入。没有此权限，窗口管理无法启动。"
+            "value" : "允许 TinyVM 接收全局键盘、鼠标和触控板输入。没有此权限，窗口管理无法启动。"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस अनुमति से OmniWM कीबोर्ड, माउस और ट्रैकपैड से आने वाला वैश्विक इनपुट प्राप्त कर सकता है। इसके बिना विंडो प्रबंधन शुरू नहीं हो सकता।"
+            "value" : "इस अनुमति से TinyVM कीबोर्ड, माउस और ट्रैकपैड से आने वाला वैश्विक इनपुट प्राप्त कर सकता है। इसके बिना विंडो प्रबंधन शुरू नहीं हो सकता।"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتيح لـ OmniWM تلقي إدخالات لوحة المفاتيح والفأرة ولوحة التتبع على مستوى النظام. لا يمكن بدء إدارة النوافذ بدونه."
+            "value" : "يتيح لـ TinyVM تلقي إدخالات لوحة المفاتيح والفأرة ولوحة التتبع على مستوى النظام. لا يمكن بدء إدارة النوافذ بدونه."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Omogućava OmniWM-u da prima globalni unos sa tastature, miša i dodirne table. Upravljanje prozorima ne može da se pokrene bez ove dozvole."
+            "value" : "Omogućava TinyVM-u da prima globalni unos sa tastature, miša i dodirne table. Upravljanje prozorima ne može da se pokrene bez ove dozvole."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιτρέπει στο OmniWM να λαμβάνει καθολική είσοδο από πληκτρολόγιο, ποντίκι και trackpad. Η διαχείριση παραθύρων δεν μπορεί να ξεκινήσει χωρίς αυτήν."
+            "value" : "Επιτρέπει στο TinyVM να λαμβάνει καθολική είσοδο από πληκτρολόγιο, ποντίκι και trackpad. Η διαχείριση παραθύρων δεν μπορεί να ξεκινήσει χωρίς αυτήν."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "מאפשר ל-OmniWM לקבל קלט מקלדת, עכבר ומשטח מגע מכל המערכת. ניהול החלונות לא יכול להתחיל ללא ההרשאה הזו."
+            "value" : "מאפשר ל-TinyVM לקבל קלט מקלדת, עכבר ומשטח מגע מכל המערכת. ניהול החלונות לא יכול להתחיל ללא ההרשאה הזו."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Позволяет OmniWM получать ввод с клавиатуры, мыши и трекпада во всей системе. Без этого разрешения управление окнами не запустится."
+            "value" : "Позволяет TinyVM получать ввод с клавиатуры, мыши и трекпада во всей системе. Без этого разрешения управление окнами не запустится."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pozwala OmniWM odbierać globalne sygnały z klawiatury, myszy i gładzika. Bez tego uprawnienia zarządzanie oknami nie może się uruchomić."
+            "value" : "Pozwala TinyVM odbierać globalne sygnały z klawiatury, myszy i gładzika. Bez tego uprawnienia zarządzanie oknami nie może się uruchomić."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дає OmniWM змогу отримувати глобальні події клавіатури, миші й трекпеда. Без цього доступу керування вікнами не запуститься."
+            "value" : "Дає TinyVM змогу отримувати глобальні події клавіатури, миші й трекпеда. Без цього доступу керування вікнами не запуститься."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permet à OmniWM de recevoir les entrées globales du clavier, de la souris et du trackpad. La gestion des fenêtres ne peut pas démarrer sans cet accès."
+            "value" : "Permet à TinyVM de recevoir les entrées globales du clavier, de la souris et du trackpad. La gestion des fenêtres ne peut pas démarrer sans cet accès."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Laat OmniWM algemene toetsenbord-, muis- en trackpadinvoer ontvangen. Zonder deze toegang kan het vensterbeheer niet starten."
+            "value" : "Laat TinyVM algemene toetsenbord-, muis- en trackpadinvoer ontvangen. Zonder deze toegang kan het vensterbeheer niet starten."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consente a OmniWM di ricevere l'input globale da tastiera, mouse e trackpad. La gestione delle finestre non può avviarsi senza questa autorizzazione."
+            "value" : "Consente a TinyVM di ricevere l'input globale da tastiera, mouse e trackpad. La gestione delle finestre non può avviarsi senza questa autorizzazione."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antaa OmniWM:n vastaanottaa näppäimistön, hiiren ja ohjauslevyn syötteitä koko järjestelmässä. Ikkunanhallinta ei voi käynnistyä ilman tätä käyttöoikeutta."
+            "value" : "Antaa TinyVM:n vastaanottaa näppäimistön, hiiren ja ohjauslevyn syötteitä koko järjestelmässä. Ikkunanhallinta ei voi käynnistyä ilman tätä käyttöoikeutta."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giver OmniWM tilladelse til at modtage tastatur-, mus- og pegefeltinput på tværs af systemet. Vinduesstyring kan ikke starte uden denne tilladelse."
+            "value" : "Giver TinyVM tilladelse til at modtage tastatur-, mus- og pegefeltinput på tværs af systemet. Vinduesstyring kan ikke starte uden denne tilladelse."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM이 시스템 전체의 키보드, 마우스, 트랙패드 입력을 받을 수 있게 합니다. 이 권한이 없으면 창 관리를 시작할 수 없습니다."
+            "value" : "TinyVM이 시스템 전체의 키보드, 마우스, 트랙패드 입력을 받을 수 있게 합니다. 이 권한이 없으면 창 관리를 시작할 수 없습니다."
           }
         }
       }
@@ -92497,126 +92497,126 @@
         }
       }
     },
-    "OmniWM Permissions" : {
+    "TinyVM Permissions" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 権限"
+            "value" : "TinyVM 権限"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM Berechtigungen"
+            "value" : "TinyVM Berechtigungen"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-tillatelser"
+            "value" : "TinyVM-tillatelser"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-behörigheter"
+            "value" : "TinyVM-behörigheter"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permisos de OmniWM"
+            "value" : "Permisos de TinyVM"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 权限"
+            "value" : "TinyVM 权限"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM अनुमतियाँ"
+            "value" : "TinyVM अनुमतियाँ"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "صلاحيات OmniWM"
+            "value" : "صلاحيات TinyVM"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM dozvole"
+            "value" : "TinyVM dozvole"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Άδειες OmniWM"
+            "value" : "Άδειες TinyVM"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הרשאות OmniWM"
+            "value" : "הרשאות TinyVM"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешения OmniWM"
+            "value" : "Разрешения TinyVM"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uprawnienia OmniWM"
+            "value" : "Uprawnienia TinyVM"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дозволи OmniWM"
+            "value" : "Дозволи TinyVM"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisations d’OmniWM"
+            "value" : "Autorisations d’TinyVM"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-rechten"
+            "value" : "TinyVM-rechten"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permessi di OmniWM"
+            "value" : "Permessi di TinyVM"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM:n käyttöoikeudet"
+            "value" : "TinyVM:n käyttöoikeudet"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM-tilladelser"
+            "value" : "TinyVM-tilladelser"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 권한"
+            "value" : "TinyVM 권한"
           }
         }
       }
@@ -132015,126 +132015,126 @@
         }
       }
     },
-    "Start OmniWM" : {
+    "Start TinyVM" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWMを起動"
+            "value" : "TinyVMを起動"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM starten"
+            "value" : "TinyVM starten"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start OmniWM"
+            "value" : "Start TinyVM"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starta OmniWM"
+            "value" : "Starta TinyVM"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Iniciar OmniWM"
+            "value" : "Iniciar TinyVM"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "启动 OmniWM"
+            "value" : "启动 TinyVM"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM शुरू करें"
+            "value" : "TinyVM शुरू करें"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بدء OmniWM"
+            "value" : "بدء TinyVM"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokreni OmniWM"
+            "value" : "Pokreni TinyVM"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Έναρξη OmniWM"
+            "value" : "Έναρξη TinyVM"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "התחל OmniWM"
+            "value" : "התחל TinyVM"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запустить OmniWM"
+            "value" : "Запустить TinyVM"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uruchom OmniWM"
+            "value" : "Uruchom TinyVM"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запустити OmniWM"
+            "value" : "Запустити TinyVM"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Démarrer OmniWM"
+            "value" : "Démarrer TinyVM"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM starten"
+            "value" : "TinyVM starten"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avvia OmniWM"
+            "value" : "Avvia TinyVM"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Käynnistä OmniWM"
+            "value" : "Käynnistä TinyVM"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start OmniWM"
+            "value" : "Start TinyVM"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OmniWM 시작"
+            "value" : "TinyVM 시작"
           }
         }
       }
