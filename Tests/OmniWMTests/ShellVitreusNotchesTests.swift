@@ -161,10 +161,9 @@ extension ShellVitreusNotchesTests {
         )
         let controls = try frame(fixture, "bar-controls")
         let logo = try frame(fixture, "bar-omniwm")
-        let search = try frame(fixture, "bar-search")
+        XCTAssertFalse(has(fixture, "bar-search"))
         XCTAssertEqual(controls.midX, 1920 - 32.5 * unit, accuracy: .floatRounding(operations: 4, at: 1920))
         XCTAssertEqual(logo.midX, 1920 - 58.5 * unit, accuracy: .floatRounding(operations: 4, at: 1920))
-        XCTAssertEqual(search.midX, 1920 - (84 + statsRoom) * unit, accuracy: .floatRounding(operations: 4, at: 1920))
         for key in ["bar-controls", "bar-clock", "title-button"] {
             XCTAssertEqual(try frame(fixture, key).minY, 0, key)
             XCTAssertEqual(try frame(fixture, key).height, floatStored(36 * unit), key)
@@ -235,13 +234,12 @@ extension ShellVitreusNotchesTests {
         XCTAssertFalse(has(fixture, "shell"))
         XCTAssertFalse(has(fixture, "frame-hover-top"))
         let centre = (46 * unit + 1080 - 8 * unit) / 2
-        for name in ["left", "right"] {
-            XCTAssertEqual(
-                try frame(fixture, "frame-hover-" + name).midY,
-                centre,
-                accuracy: .floatRounding(operations: 2, at: centre)
-            )
-        }
+        XCTAssertFalse(has(fixture, "frame-hover-left"))
+        XCTAssertEqual(
+            try frame(fixture, "frame-hover-right").midY,
+            centre,
+            accuracy: .floatRounding(operations: 2, at: centre)
+        )
         XCTAssertEqual(
             try frame(fixture, "frame-hover-bottom").midX,
             960,
@@ -318,7 +316,7 @@ extension ShellVitreusNotchesTests {
         let fixture = try fixture()
         let owners = [
             ("left", ["workspace-hit-1"]), ("middle", ["bar-clock", "title-button"]),
-            ("right", ["bar-search", "bar-omniwm", "bar-controls"])
+            ("right", ["bar-omniwm", "bar-controls"])
         ]
         for (name, keys) in owners {
             let area = try VitreusFixture.element(fixture.widget, key: "bar-hover-" + name)

@@ -7,6 +7,49 @@ import Foundation
 import XCTest
 
 final class SettingsTOMLCodecTests: XCTestCase {
+    func testRetiredLanguageAndClipboardSettingsAreIgnoredAndOmittedOnSave() throws {
+        let current = try SettingsTOMLCodec.encode(SettingsExport.defaults())
+        let old = String(decoding: current, as: UTF8.self)
+            .replacingOccurrences(of: "[general]\n", with: "[general]\nlanguage = \"fr\"\n")
+            + """
+
+            [clipboard]
+            historyEnabled = true
+
+            [[hotkeys]]
+            id = "openCommandPalette.clipboard"
+
+            [[hotkeys]]
+            id = "toggleHiddenBarPanel"
+            """
+        let data = Data(old.utf8)
+        let decoded = try SettingsTOMLCodec.decode(data)
+        XCTAssertFalse(decoded.hotkeyBindings.contains {
+            $0.id == "openCommandPalette.clipboard" || $0.id == "toggleHiddenBarPanel"
+        })
+        XCTAssertTrue(SettingsTOMLCodec.unknownKeyPaths(in: data).isEmpty)
+        let saved = try SettingsTOMLCodec.encode(decoded, preservingUnknownKeysFrom: data)
+        XCTAssertFalse(String(decoding: saved, as: UTF8.self).contains("clipboard"))
+        XCTAssertFalse(String(decoding: saved, as: UTF8.self).contains("language ="))
+    }
+
+    func testRetiredQuakeProvidersPreserveGhosttySettingsAndAreOmittedOnSave() throws {
+        var settings = SettingsExport.defaults()
+        settings.quakeTerminal.enabled = true
+        settings.quakeTerminal.opacity = 0.75
+        let canonical = String(decoding: try SettingsTOMLCodec.encode(settings), as: UTF8.self)
+        for provider in ["kitty", "foot"] {
+            let previous = Data(canonical.replacingOccurrences(
+                of: "[quakeTerminal]\n",
+                with: "[quakeTerminal]\nprovider = \"\(provider)\"\n"
+            ).utf8)
+            let decoded = try SettingsTOMLCodec.decode(previous)
+            XCTAssertEqual(decoded.quakeTerminal, settings.quakeTerminal)
+            let saved = try SettingsTOMLCodec.encode(decoded, preservingUnknownKeysFrom: previous)
+            XCTAssertFalse(String(decoding: saved, as: UTF8.self).contains("provider ="))
+        }
+    }
+
     func testScrollModifierChoicesRoundTripWithOptionShiftDefault() throws {
         var export = SettingsExport.defaults()
         XCTAssertEqual(export.gestures.scrollModifierKey, .optionShift)

@@ -1,4 +1,4 @@
-# Modified by TinyVM on 2026-12-07.
+# Modified by tinyvm on 2026-12-07.
 import os
 from pathlib import Path
 import plistlib
@@ -37,9 +37,9 @@ class PackageUpdateChannelTests(unittest.TestCase):
                      '>> "$OMNIWM_TEST_ROOT/signed-tags"\nfi\n')
         build = self.root / "build"
         build.mkdir()
-        for name in ("OmniWM", "omniwmctl", "libOmniWMNowPlaying.dylib"):
+        for name in ("tinyvm", "omniwmctl", "libOmniWMNowPlaying.dylib"):
             (build / name).touch()
-        (build / "OmniWM_OmniWM.bundle").mkdir()
+        (build / "tinyvm_OmniWM.bundle").mkdir()
         resources = self.root / "Resources"
         (resources / "Licenses").mkdir(parents=True)
         (resources / "Licenses/Test.txt").touch()

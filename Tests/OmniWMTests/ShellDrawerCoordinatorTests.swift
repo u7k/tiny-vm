@@ -9,7 +9,7 @@ import XCTest
 @MainActor
 extension ShellDesktopEditorTests {
     func testDrawerProvenanceIncludesDefaultLayersAndExcludesRootOwnedDrawers() async throws {
-        let fixture = try await drawerFixture()
+        let fixture = try await fixture(style: "celestial")
         let base = fixture.shell.appendingPathComponent("default/shell.toml")
         let source = try String(contentsOf: base, encoding: .utf8)
         try Data((source + "\n[drawer.inherited]\nwidgets = [\"clock\"]\nedge = \"left\"\nreach = 17\n").utf8)
@@ -17,18 +17,19 @@ extension ShellDesktopEditorTests {
         try await fixture.configuration.set(51, key: "reach", table: "drawer.inherited", profile: "celestial")
         try await fixture.configuration.addDrawer("root-only", edge: .right, widget: "weather", profile: "default")
         try await fixture.configuration.refresh()
-        await fixture.editor.reload()
-        XCTAssertTrue(fixture.editor.isStyleDrawer("inherited"))
-        XCTAssertEqual(fixture.editor.drawer("inherited")?.reach, 51)
-        XCTAssertNil(fixture.editor.drawer("root-only"))
+        let initial = try await fixture.configuration.previewConfig(profile: "celestial")
+        XCTAssertTrue(initial.styleDrawers.contains("inherited"))
+        XCTAssertEqual(initial.drawers.first { $0.id == "inherited" }?.reach, 51)
+        XCTAssertNil(initial.drawers.first { $0.id == "root-only" })
         let defaultConfig = try await fixture.configuration.previewConfig(profile: "default")
         XCTAssertNotNil(defaultConfig.drawers.first { $0.id == "root-only" })
         XCTAssertFalse(defaultConfig.styleDrawers.contains("root-only"))
         let before = try document(fixture)
-        await drawerEdit(fixture) { fixture.editor.resetDrawer("inherited") }
-        XCTAssertEqual(fixture.editor.drawer("inherited")?.reach, 17)
-        XCTAssertEqual(fixture.editor.drawer("inherited")?.edge, .left)
-        XCTAssertTrue(fixture.editor.isStyleDrawer("inherited"))
+        try await fixture.configuration.reset(table: "drawer.inherited", profile: "celestial")
+        let restored = try await fixture.configuration.previewConfig(profile: "celestial")
+        XCTAssertEqual(restored.drawers.first { $0.id == "inherited" }?.reach, 17)
+        XCTAssertEqual(restored.drawers.first { $0.id == "inherited" }?.edge, .left)
+        XCTAssertTrue(restored.styleDrawers.contains("inherited"))
         XCTAssertEqual(outsideProfile("celestial", try document(fixture)), outsideProfile("celestial", before))
         let reset = try String(contentsOf: fixture.shell.appendingPathComponent("shell.toml"), encoding: .utf8)
         XCTAssertFalse(try ShellTOMLText.contains(["profiles", "celestial", "drawer", "inherited"], in: reset))
@@ -36,7 +37,7 @@ extension ShellDesktopEditorTests {
             try await fixture.configuration.deleteDrawer("inherited", profile: "celestial")
             XCTFail("Deleted an inherited style drawer")
         } catch {}
-        XCTAssertNotNil(fixture.editor.drawer("dashboard"))
+        XCTAssertNotNil(restored.drawers.first { $0.id == "dashboard" })
     }
 
     func testExplicitDrawerProfilesRejectInvalidTargetsWithoutWrites() async throws {
@@ -73,7 +74,7 @@ extension ShellDesktopEditorTests {
     }
 
     func testDrawerCoordinatorRejectsFreshDuplicateNamesAndEmptyMemberEdits() async throws {
-        let fixture = try await drawerFixture()
+        let fixture = try await fixture(style: "celestial")
         let file = fixture.shell.appendingPathComponent("shell.toml")
         let before = try Data(contentsOf: file)
         await rejectsDrawerOperation {
@@ -95,7 +96,7 @@ extension ShellDesktopEditorTests {
     }
 
     func testDrawerCoordinatorRejectsInstalledWidgetNamesBeforeWriting() async throws {
-        let fixture = try await drawerFixture()
+        let fixture = try await fixture(style: "celestial")
         XCTAssertNotNil(fixture.editor.layout?.source(of: "clock"))
         let file = fixture.shell.appendingPathComponent("shell.toml")
         let original = try Data(contentsOf: file)
@@ -106,7 +107,7 @@ extension ShellDesktopEditorTests {
     }
 
     func testBackToBackDrawerMemberEditsReadTheFreshOrderedList() async throws {
-        let fixture = try await drawerFixture()
+        let fixture = try await fixture(style: "celestial")
         try await fixture.configuration.addDrawer("tools", edge: .left, widget: "clock", profile: "celestial")
         async let weather: Void = fixture.configuration
             .editDrawerWidgets("tools", profile: "celestial") { $0.append("weather") }
@@ -127,5 +128,14 @@ extension ShellDesktopEditorTests {
             try await operation()
             XCTFail("Drawer operation accepted an invalid target")
         } catch {}
+    }
+
+    private func outsideProfile(_ profile: String, _ value: [String: TOMLNode]) -> [String: TOMLNode] {
+        var value = value
+        if case var .table(profiles)? = value["profiles"] {
+            profiles[profile] = nil
+            value["profiles"] = .table(profiles)
+        }
+        return value
     }
 }

@@ -41,7 +41,6 @@ final class ShellMatrixTests: XCTestCase {
             ["media", "notifications", "volume", "wifi", "battery-details", "control-center", "system-stats"]
         )
         XCTAssertEqual(config.barOverride?.settings.height, 40)
-        XCTAssertEqual(config.barOverride?.settings.fullWidth, true)
         XCTAssertEqual(config.barOverride?.settings.reserveLayoutSpace, true)
         XCTAssertEqual(config.barShader, ShellBarShader(
             source: "matrix-rain.metal", fps: 30, values: SIMD4(0.38, 1, 12, 1)

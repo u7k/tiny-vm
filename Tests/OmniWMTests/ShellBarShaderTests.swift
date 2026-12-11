@@ -79,7 +79,6 @@ final class ShellBarShaderTests: XCTestCase {
             barShader: ShellBarShader(source: "matrix-rain.metal")
         )
         let model = WorkspaceBarModel(snapshot: snapshot)
-        model.zones = WorkspaceBarZones(notch: nil, mode: .splitAroundNotch)
         let background = ShellBarShaderView()
         let view = NSHostingView(rootView: WorkspaceBarView(
             model: model, motionPolicy: MotionPolicy(animationsEnabled: false),
@@ -88,7 +87,8 @@ final class ShellBarShaderTests: XCTestCase {
         view.setFrameSize(CGSize(width: 1000, height: 40))
         view.layoutSubtreeIfNeeded()
         XCTAssertEqual(view.fittingSize, CGSize(width: 1000, height: 40))
-        XCTAssertEqual(background.frame.size, CGSize(width: 1000, height: 40))
+        XCTAssertLessThan(background.frame.width, view.frame.width)
+        XCTAssertEqual(background.frame.height, 40)
         XCTAssertEqual(snapshot.replacingShellWidgets([]).barShader, snapshot.barShader)
         snapshot.barShader = nil
         XCTAssertNotEqual(snapshot, model.snapshot)
@@ -121,7 +121,7 @@ final class ShellBarShaderTests: XCTestCase {
         host.stop()
     }
 
-    func testConstructedProgramBackgroundStaysAttachedAcrossFullWidthChanges() throws {
+    func testConstructedProgramBackgroundStaysAttachedAtCompactSize() throws {
         let source = "sakura-petals.metal"
         let model = WorkspaceBarModel(snapshot: WorkspaceBarSnapshot(
             projection: WorkspaceBarProjection(items: [], scratchpads: []),
@@ -146,13 +146,6 @@ final class ShellBarShaderTests: XCTestCase {
         XCTAssertTrue(background.window === window, source)
         XCTAssertTrue(background.isDescendant(of: view), source)
 
-        model.zones = WorkspaceBarZones(notch: nil, mode: .splitAroundNotch)
-        view.layoutSubtreeIfNeeded()
-        XCTAssertEqual(background.frame.size, CGSize(width: 1000, height: 40))
-        XCTAssertTrue(background.window === window, source)
-        XCTAssertTrue(background.isDescendant(of: view), source)
-
-        model.zones = nil
         view.layoutSubtreeIfNeeded()
         XCTAssertLessThan(background.frame.width, 1000)
         XCTAssertTrue(background.window === window, source)
@@ -166,7 +159,6 @@ final class ShellBarShaderTests: XCTestCase {
             backgroundOpacity: 1, barHeight: 40,
             barShader: ShellBarShader(source: "matrix-rain.metal")
         ))
-        model.zones = WorkspaceBarZones(notch: nil, mode: .splitAroundNotch)
         let motion = MotionPolicy(animationsEnabled: false)
         let first = ShellBarShaderView()
         let second = ShellBarShaderView()
@@ -182,6 +174,6 @@ final class ShellBarShaderTests: XCTestCase {
         view.layoutSubtreeIfNeeded()
         XCTAssertTrue(second.isDescendant(of: view))
         XCTAssertFalse(first.isDescendant(of: view))
-        XCTAssertEqual(second.frame.size, CGSize(width: 1000, height: 40))
+        XCTAssertEqual(second.frame.size, CGSize(width: 8, height: 40))
     }
 }

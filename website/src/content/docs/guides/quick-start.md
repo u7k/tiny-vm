@@ -23,7 +23,7 @@ These guides follow current `main`. Features newer than the latest [GitHub relea
 
 1. Launch OmniWM from your Applications folder.
 2. In **System Settings > Desktop & Dock > Mission Control**, turn **ON** `Displays have separate Spaces`, then log out of macOS and back in for the change to take effect (skip the logout if it was already on). OmniWM pauses window management until this setting is enabled.
-3. Grant **Accessibility**, **Input Monitoring**, and **Screen Recording** to TinyVM.
+3. Grant **Accessibility**, **Input Monitoring**, and **Screen Recording** to tinyvm.
 4. The permissions window checks automatically. Click **Continue** once all three permissions are granted, or **Check Again** to refresh immediately.
 
 Your windows now tile automatically in orientation-aware Niri containers: monitors using horizontal orientation show columns that scroll left and right, while vertical orientation shows rows that scroll up and down.
@@ -42,7 +42,6 @@ Keep one macOS Space per display and navigate with OmniWM workspaces instead. Ex
 | `Option + Arrow Keys` | Focus the window to the left / right / up / down |
 | `Option + Shift + Arrow Keys` | Move the focused window |
 | `` Option + ` `` | Toggle the [Quake Terminal](/features/quake-terminal/) |
-| `Control + Option + Space` | Toggle the [Command Palette](/features/command-palette/) |
 | `Option + Shift + O` | Toggle [Overview](/features/overview/) |
 
 Every shortcut is customizable in **Settings > Keyboard Shortcuts**; the complete list lives in [Keyboard Shortcuts](/guides/keyboard-shortcuts/).

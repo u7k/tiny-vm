@@ -174,7 +174,7 @@ extension ShellVitreusBarTests {
     }
 
     private func notchGauge(
-        _ shell: URL, on monitor: Monitor, fullWidth: Bool, size: Double = 1, layout: String = "island",
+        _ shell: URL, on monitor: Monitor, size: Double = 1, layout: String = "island",
         level: Double = 50, charging: Bool = false, hover: Bool = false, scale: Int = 2
     ) throws -> ShellRenderedWidget {
         let widget = try ShellRenderedWidget(
@@ -184,7 +184,6 @@ extension ShellVitreusBarTests {
         widget.set("battery") { $0.number(level) }
         widget.set("charging") { $0.bool(charging) }
         var bar = VitreusFixture.bar(monitor)
-        bar.style.fullWidth = fullWidth
         bar.style.hidesMenuBar = true
         VitreusFixture.show(widget, on: monitor, bar: bar)
         if hover {
@@ -202,55 +201,53 @@ extension ShellVitreusBarTests {
         let shell = try shell()
         for monitor in [Self.fourteenInch(), ShellVitreusNotchesTests.notched()] {
             let notch = try Self.notch(of: monitor)
-            for fullWidth in [false, true] {
-                for size in [0.7, 1.0] {
-                    let widget = try notchGauge(
-                        shell, on: monitor, fullWidth: fullWidth, size: size, charging: true, hover: true
+            for size in [0.7, 1.0] {
+                let widget = try notchGauge(
+                    shell, on: monitor, size: size, charging: true, hover: true
+                )
+                let layout = widget.surface.layout
+                let overlay = try VitreusFixture.element(widget, key: "battery-overlay")
+                let mask = try VitreusFixture.element(widget, key: "battery-notch-mask")
+                XCTAssertTrue(layout.core.content(of: overlay).decorative)
+                XCTAssertTrue(layout.core.paint(of: mask).masks)
+                XCTAssertTrue(layout.core.content(of: mask).evenOdd)
+                XCTAssertEqual(layout.core.parent(of: mask), overlay)
+                Self.assertRect(try VitreusFixture.frame(widget, key: "battery-overlay"), CGRect(
+                    origin: .zero, size: monitor.frame.size
+                ))
+                for key in ["battery-track", "battery-fill", "battery-nub", "battery-glint"] {
+                    XCTAssertEqual(
+                        layout.core.parent(of: try VitreusFixture.element(widget, key: key)),
+                        overlay,
+                        key
                     )
-                    let layout = widget.surface.layout
-                    let overlay = try VitreusFixture.element(widget, key: "battery-overlay")
-                    let mask = try VitreusFixture.element(widget, key: "battery-notch-mask")
-                    XCTAssertTrue(layout.core.content(of: overlay).decorative)
-                    XCTAssertTrue(layout.core.paint(of: mask).masks)
-                    XCTAssertTrue(layout.core.content(of: mask).evenOdd)
-                    XCTAssertEqual(layout.core.parent(of: mask), overlay)
-                    Self.assertRect(try VitreusFixture.frame(widget, key: "battery-overlay"), CGRect(
-                        origin: .zero, size: monitor.frame.size
-                    ))
-                    for key in ["battery-track", "battery-fill", "battery-nub", "battery-glint"] {
-                        XCTAssertEqual(
-                            layout.core.parent(of: try VitreusFixture.element(widget, key: key)),
-                            overlay,
-                            key
-                        )
-                    }
-                    let glint = try VitreusFixture.element(widget, key: "battery-glint")
-                    let rounded = try XCTUnwrap(layout.core.elements { _ in true }.first { element in
-                        layout.core.parent(of: element) == glint && layout.core.paint(of: element).masks
-                    })
-                    XCTAssertFalse(layout.core.content(of: rounded).evenOdd)
-                    let scene = widget.surface.scene
-                    try ShellLayerScene.engineQueue.sync {
-                        let native = try XCTUnwrap(scene.masks[mask.slot])
-                        let shape = try XCTUnwrap(native.layer as? CAShapeLayer)
-                        XCTAssertTrue(native.host === scene.layers[overlay.slot])
-                        XCTAssertTrue(native.host.mask === native.layer)
-                        XCTAssertEqual(shape.fillRule, .evenOdd)
-                        XCTAssertFalse(try XCTUnwrap(shape.path).contains(
-                            CGPoint(x: notch.midX, y: notch.midY), using: .evenOdd
-                        ))
-                        let inner = try XCTUnwrap(scene.masks[rounded.slot])
-                        XCTAssertTrue(inner.host === scene.layers[glint.slot])
-                        XCTAssertTrue(inner.host.mask === inner.layer)
-                    }
-                    let logo = try VitreusFixture.frame(widget, key: "bar-omniwm")
-                    XCTAssertEqual(widget.surface.command(at: CGPoint(x: logo.midX, y: logo.midY)), "shell menu")
                 }
+                let glint = try VitreusFixture.element(widget, key: "battery-glint")
+                let rounded = try XCTUnwrap(layout.core.elements { _ in true }.first { element in
+                    layout.core.parent(of: element) == glint && layout.core.paint(of: element).masks
+                })
+                XCTAssertFalse(layout.core.content(of: rounded).evenOdd)
+                let scene = widget.surface.scene
+                try ShellLayerScene.engineQueue.sync {
+                    let native = try XCTUnwrap(scene.masks[mask.slot])
+                    let shape = try XCTUnwrap(native.layer as? CAShapeLayer)
+                    XCTAssertTrue(native.host === scene.layers[overlay.slot])
+                    XCTAssertTrue(native.host.mask === native.layer)
+                    XCTAssertEqual(shape.fillRule, .evenOdd)
+                    XCTAssertFalse(try XCTUnwrap(shape.path).contains(
+                        CGPoint(x: notch.midX, y: notch.midY), using: .evenOdd
+                    ))
+                    let inner = try XCTUnwrap(scene.masks[rounded.slot])
+                    XCTAssertTrue(inner.host === scene.layers[glint.slot])
+                    XCTAssertTrue(inner.host.mask === inner.layer)
+                }
+                let logo = try VitreusFixture.frame(widget, key: "bar-omniwm")
+                XCTAssertEqual(widget.surface.command(at: CGPoint(x: logo.midX, y: logo.midY)), "shell menu")
             }
         }
         for layout in ["island", "ftop", "fbottom", "left", "right", "seg"] {
             for monitor in [Self.fourteenInch(), Self.fourteenInch(notched: false)] {
-                let widget = try notchGauge(shell, on: monitor, fullWidth: false, layout: layout, charging: true)
+                let widget = try notchGauge(shell, on: monitor, layout: layout, charging: true)
                 XCTAssertEqual(Self.has(widget, "battery-notch-mask"), layout == "island" && monitor.hasNotch)
                 XCTAssertTrue(Self.has(widget, "battery-track"))
             }
@@ -333,7 +330,7 @@ extension ShellVitreusBarTests {
         for scale in [1, 2] {
             for state in states {
                 let widget = try notchGauge(
-                    shell, on: monitor, fullWidth: false, level: state.level,
+                    shell, on: monitor, level: state.level,
                     charging: state.charging, hover: state.hover, scale: scale
                 )
                 let body = try VitreusFixture.body(widget, key: "battery-track")

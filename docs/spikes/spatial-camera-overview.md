@@ -17,14 +17,14 @@ In OmniWM, workspace transitions and layout recalculations currently trigger acc
 OmniWM already contains robust subsystems for window proxying and overlay composition:
 
 1. **`OverviewThumbnailCapture` / `OverviewPreviewStream` / `PreviewCaptureCoordinator`**:
-   - Location: `Sources/OmniWM/Core/Overview/`
+   - Location: `Sources/Core/Overview/`
    - Mechanism: Employs Apple's `ScreenCaptureKit` (`SCStream`) targeting individual `SCWindow` instances.
    - Pipeline: `SCStream` outputs `CMSampleBuffer`s; `CMSampleBufferGetImageBuffer` extracts the `CVPixelBuffer`; `CVPixelBufferGetIOSurface` extracts the hardware `IOSurface`.
    - Composition: The `IOSurface` is assigned directly to `CALayer.contents` (`thumbnail.contents = frame.surface`). This provides zero-copy, GPU-backed textures directly inside CoreAnimation without CPU pixel copying.
    - Resource Management: `PreviewCaptureCoordinator` enforces memory pressure limits (`DispatchSourceMemoryPressure`), LRU caching, and pinned preview lifecycles.
 
 2. **Live Wallpaper Capture**:
-   - Location: `Sources/OmniWM/Core/SkyLight/SkyLight+WallpaperCapture.swift`
+   - Location: `Sources/MacIntegration/SkyLight/SkyLight+WallpaperCapture.swift`
    - Mechanism: Uses the private SkyLight function `SLSHWCaptureWindowList` with flags `(1 << 11) | (1 << 9) | (1 << 19)` to capture the exact rendered wallpaper window beneath desktop icons, cropping to the target display rect.
 
 3. **Overlay Presentation Panels**:
@@ -156,7 +156,7 @@ where $r \approx 0.35$ is the rubber-band resistance coefficient. The raw gestur
 ### Phase 1 Minimal Working Implementation (Spike)
 
 #### 1. Core Model (`SpatialCameraViewport`)
-- Implemented in `Sources/OmniWM/Core/Overview/SpatialCameraViewport.swift`.
+- Implemented in `Sources/Core/Overview/SpatialCameraViewport.swift`.
 - Encapsulates:
   - `SpatialCameraTransform`: `scale`, `translation`, `anchor`, and computed `affineTransform` / `caTransform3D`.
   - `project(rect:)` / `unproject(point:)`: forward and inverse coordinate mapping for hit-testing and layout.

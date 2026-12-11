@@ -34,7 +34,6 @@ The **Desktop** group in Settings gives the shell its own destinations. Search S
 | **Styles & Widgets** | Select a style to preview and edit it, choose **Use Style** to activate it, and select a **Palette** or wallpaper colors for the selected style. |
 | **Styles & Widgets > Bar** | Arrange widgets, add them with **Add Widget…**, open their options, choose placement and display overrides, adjust the bar’s look, and manage app exclusions and icon overrides. |
 | **Styles & Widgets > Island** | Preview compact and expanded states, choose displays and fullscreen behavior, and configure the selected style’s island. Lake exposes native widget, appearance, interaction, and placement editors. |
-| **Styles & Widgets > Drawers** | Add drawers and configure their placement, hover, widgets and shortcut. |
 | **Menu Bar** | Change OmniWM’s status item and configure the **Hidden Bar** tab. |
 | **Network & Permissions** | Review installed widgets’ declared hosts, change remembered consent and program trust, and turn Weather or Lyrics off. Organization-managed blocks are locked. |
 

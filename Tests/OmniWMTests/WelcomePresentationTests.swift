@@ -12,7 +12,7 @@ final class WelcomePresentationTests: XCTestCase {
         let fixture = Fixture()
         defer { fixture.cleanup() }
 
-        fixture.finishLaunchOverlay()
+        fixture.beginLaunchPresentation()
 
         let window = try XCTUnwrap(fixture.presenter.window)
         XCTAssertEqual(fixture.recorder.flagsAtPresentation, [false])
@@ -33,7 +33,7 @@ final class WelcomePresentationTests: XCTestCase {
         defer { fixture.cleanup() }
         fixture.runtimeState.welcomePresented = true
 
-        fixture.finishLaunchOverlay()
+        fixture.beginLaunchPresentation()
 
         XCTAssertNil(fixture.presenter.window)
         XCTAssertTrue(fixture.recorder.flagsAtPresentation.isEmpty)
@@ -45,7 +45,7 @@ final class WelcomePresentationTests: XCTestCase {
         defer { fixture.cleanup() }
         fixture.runtimeState.welcomePresented = true
         fixture.delegate.startMonitorSetupPresentationObservation()
-        fixture.finishLaunchOverlay()
+        fixture.beginLaunchPresentation()
         let queued = try XCTUnwrap(fixture.delegate.monitorSetupEvaluationTask)
 
         fixture.reopen()
@@ -62,7 +62,7 @@ final class WelcomePresentationTests: XCTestCase {
         let fixture = Fixture()
         defer { fixture.cleanup() }
         fixture.delegate.startMonitorSetupPresentationObservation()
-        fixture.finishLaunchOverlay()
+        fixture.beginLaunchPresentation()
 
         fixture.delegate.scheduleMonitorSetupEvaluation()
         fixture.evaluateDisplayGuide()
@@ -76,7 +76,7 @@ final class WelcomePresentationTests: XCTestCase {
         for close in [Fixture.Close.primaryButton, .escape, .closeButton] {
             let fixture = Fixture()
             defer { fixture.cleanup() }
-            fixture.finishLaunchOverlay()
+            fixture.beginLaunchPresentation()
 
             try fixture.close(close)
 
@@ -90,7 +90,7 @@ final class WelcomePresentationTests: XCTestCase {
             let fixture = Fixture()
             defer { fixture.cleanup() }
             fixture.runtimeState.welcomePresented = true
-            fixture.finishLaunchOverlay()
+            fixture.beginLaunchPresentation()
 
             fixture.reopen()
             try fixture.close(close)
@@ -103,7 +103,7 @@ final class WelcomePresentationTests: XCTestCase {
     func testSettingsButtonsKeepTheWelcomeOpenAndTheGuideWaitsUntilItCloses() throws {
         let fixture = Fixture()
         defer { fixture.cleanup() }
-        fixture.finishLaunchOverlay()
+        fixture.beginLaunchPresentation()
 
         try fixture.view().onOpenSettings(.styles)
         try fixture.view().onOpenSettings(.hotkeys)
@@ -128,7 +128,7 @@ final class WelcomePresentationTests: XCTestCase {
         let fixture = Fixture()
         defer { fixture.cleanup() }
         fixture.runtimeState.welcomePresented = true
-        fixture.finishLaunchOverlay()
+        fixture.beginLaunchPresentation()
 
         fixture.delegate.stopMonitorSetupPresentationObservation()
         fixture.delegate.scheduleMonitorSetupEvaluation()
@@ -161,7 +161,7 @@ final class WelcomePresentationTests: XCTestCase {
     func testMenuClickWhileTheFirstRunWelcomeIsOpenKeepsGetStartedAndItsGuideBehavior() throws {
         let fixture = Fixture()
         defer { fixture.cleanup() }
-        fixture.finishLaunchOverlay()
+        fixture.beginLaunchPresentation()
         let window = try XCTUnwrap(fixture.presenter.window)
 
         fixture.reopen()
@@ -174,7 +174,7 @@ final class WelcomePresentationTests: XCTestCase {
     }
 
     func testEachControlKeepsTheWelcomeOpenAndRoutesToItsSettingsSection() throws {
-        XCTAssertEqual(WelcomeFeature.allCases.map(\.destination), [nil, .hotkeys, .quakeTerminal, .network])
+        XCTAssertEqual(WelcomeFeature.allCases.map(\.destination), [nil, .quakeTerminal, .network])
         let fixture = Fixture()
         defer { fixture.cleanup() }
         let sections: [SettingsSection] = [.styles, .hotkeys, .quakeTerminal, .network]
@@ -191,7 +191,6 @@ final class WelcomePresentationTests: XCTestCase {
     func testBoundShortcutsShowTheirDisplayStringAndTryItSentence() throws {
         let bindings = HotkeyBindingRegistry.defaults()
         let menu = try displayString("openMenuAnywhere", in: bindings)
-        let palette = try displayString("openCommandPalette", in: bindings)
         let quake = try displayString("toggleQuakeTerminal", in: bindings)
 
         XCTAssertEqual(
@@ -202,17 +201,10 @@ final class WelcomePresentationTests: XCTestCase {
             )
         )
         XCTAssertEqual(
-            content(.commandPalette, bindings),
-            WelcomeFeatureContent(
-                shortcut: .assigned(palette),
-                detail: "Search windows, apps, files, the clipboard, app menus and OmniWM commands. Press \(palette) to try it now."
-            )
-        )
-        XCTAssertEqual(
             content(.quakeTerminal, bindings),
             WelcomeFeatureContent(
                 shortcut: .assigned(quake),
-                detail: "A terminal that drops down over any app, on any Space. Choose Ghostty, Kitty or foot. Press \(quake) to try it now."
+                detail: "A terminal that drops down over any app, on any Space. Powered by Ghostty. Press \(quake) to try it now."
             )
         )
         XCTAssertEqual(
@@ -227,7 +219,7 @@ final class WelcomePresentationTests: XCTestCase {
     func testUnassignedOrMissingShortcutsShowUnassignedWithoutTryIt() throws {
         let unassigned = HotkeySettingsDisplayModel.displayString(for: HotkeyTrigger.unassigned)
         let cleared = HotkeyBindingRegistry.defaults().map { binding in
-            ["openMenuAnywhere", "openCommandPalette", "toggleQuakeTerminal"].contains(binding.id)
+            ["openMenuAnywhere", "toggleQuakeTerminal"].contains(binding.id)
                 ? HotkeyBinding(id: binding.id, command: binding.command, trigger: .unassigned)
                 : binding
         }
@@ -241,17 +233,10 @@ final class WelcomePresentationTests: XCTestCase {
                 )
             )
             XCTAssertEqual(
-                content(.commandPalette, bindings),
-                WelcomeFeatureContent(
-                    shortcut: .unassigned(unassigned),
-                    detail: "Search windows, apps, files, the clipboard, app menus and OmniWM commands."
-                )
-            )
-            XCTAssertEqual(
                 content(.quakeTerminal, bindings),
                 WelcomeFeatureContent(
                     shortcut: .unassigned(unassigned),
-                    detail: "A terminal that drops down over any app, on any Space. Choose Ghostty, Kitty or foot."
+                    detail: "A terminal that drops down over any app, on any Space. Powered by Ghostty."
                 )
             )
         }
@@ -265,7 +250,7 @@ final class WelcomePresentationTests: XCTestCase {
             WelcomeFeature.quakeTerminal.content(bindings: bindings, quakeEnabled: false),
             WelcomeFeatureContent(
                 shortcut: .assigned(quake),
-                detail: "A terminal that drops down over any app, on any Space. Choose Ghostty, Kitty or foot. Turn it on in Quake Terminal Settings."
+                detail: "A terminal that drops down over any app, on any Space. Powered by Ghostty. Turn it on in Quake Terminal Settings."
             )
         )
     }
@@ -344,7 +329,6 @@ private final class Fixture {
         )
         controller = WMController(
             settings: settings,
-            clipboardHistoryDirectory: root.appendingPathComponent("clipboard"),
             diagnosticsDirectory: root.appendingPathComponent("diagnostics"),
             ownedWindowRegistry: OwnedWindowRegistry()
         )
@@ -354,9 +338,8 @@ private final class Fixture {
         }
     }
 
-    func finishLaunchOverlay() {
-        delegate.startMonitorSetupPresentationObservation()
-        delegate.launchOverlayDidFinish(runtimeState: runtimeState, controller: controller)
+    func beginLaunchPresentation() {
+        delegate.beginLaunchPresentation(runtimeState: runtimeState, controller: controller)
     }
 
     func reopen() {
@@ -403,7 +386,7 @@ private final class Fixture {
             )
         }
         XCTAssertTrue(MonitorSetupPresentationPolicy.shouldAutomaticallyPresent(
-            status: settings.monitorSetupStatus, monitors: displays, launchOverlayFinished: true
+            status: settings.monitorSetupStatus, monitors: displays
         ))
         delegate.evaluateMonitorSetupPresentation(monitors: displays)
     }

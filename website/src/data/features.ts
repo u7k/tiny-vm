@@ -32,14 +32,6 @@ export const features: Feature[] = [
     kbHref: '/features/overview/',
   },
   {
-    id: 'palette',
-    title: 'Command palette',
-    kicker: 'Windows · menus · apps · files',
-    blurb:
-      'Search windows, accessible menu items, clipboard history, OmniWM commands, applications, and files behind one hotkey. Browse apps and recent files, narrow files by type, or type to search. In Windows mode, Enter focuses; Shift+Enter summons the window right next to you.',
-    kbHref: '/features/command-palette/',
-  },
-  {
     id: 'quake',
     title: 'Quake terminal',
     kicker: 'Ghostty built in',
@@ -134,7 +126,6 @@ export interface ExtraFeature {
 export const extraFeatures: ExtraFeature[] = [
   { name: 'Live TOML reload', detail: 'settings.toml re-applies the moment you save it', href: '/config/configuration/' },
   { name: 'Hyper key', detail: 'One held key or mouse button becomes ⌃⌥⇧⌘', href: '/guides/keyboard-shortcuts/' },
-  { name: 'Clipboard history', detail: 'Local, deduplicated history inside the palette', href: '/features/command-palette/' },
   { name: 'App rules', detail: 'Route apps to workspaces, float them, size them', href: '/features/app-rules/' },
   { name: 'Native tabs', detail: 'macOS window tabs, fully managed' },
   { name: 'IPC & CLI', detail: 'Script everything with omniwmctl', href: '/reference/cli/overview/' },

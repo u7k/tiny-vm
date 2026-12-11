@@ -58,14 +58,13 @@ import XCTest
                 ]
                 controller = WMController(
                     settings: settings,
-                    clipboardHistoryDirectory: directory.appendingPathComponent("clipboard"),
                     diagnosticsDirectory: directory.appendingPathComponent("diagnostics"),
                     ownedWindowRegistry: OwnedWindowRegistry()
                 )
                 controller.workspaceBarManager.setup(controller: controller, settings: settings)
                 corners = GlobalWindowCornerPreferences(operations: .init(
                     copyMultiple: { [:] }, setMultiple: { _, _ in }, synchronize: { true }, isForced: { _ in false }
-                ), isSupported: false)
+                ))
             }
 
             func prepare() async throws {
@@ -169,11 +168,10 @@ import XCTest
                             section: section,
                             name: "settings-\(section.rawValue)-\(windowClass.suffix)",
                             requiredText: [
-                                String(localized: "Search settings"),
                                 section.subtitle,
                                 contentLabel(section)
                             ],
-                            requiredObservations: paneLabels(section)
+                            requiredObservations: paneLabels(section), checkSearchToolbar: true
                         )
                         XCTAssertNil(fixture.controller.workspaceBarManager.shellHost, section.rawValue)
                         XCTAssertEqual(
@@ -427,7 +425,7 @@ import XCTest
                 let destinations: [(search: String, route: SettingsRoute, tabs: [String])] = [
                     ("gap", searchResult.route, ["Spacing", "Niri", "Dwindle"]),
                     ("", SettingsRoute(section: .appearance), ["App & Motion", "Window Borders"]),
-                    ("", SettingsRoute(section: .styles), ["Bar", "Island", "Drawers"]),
+                    ("", SettingsRoute(section: .styles), ["Bar", "Island"]),
                     ("", SettingsRoute(section: .menuBar), ["macOS Status Item", "Hidden Bar"]),
                     ("", SettingsRoute(section: .monitors), ["Arrangement", "Behavior"]),
                     ("", SettingsRoute(section: .mouseTrackpad), ["Trackpad", "Mouse & Focus"])
@@ -462,7 +460,7 @@ import XCTest
         func render<Content: View>(
             _ content: Content, fixture: Fixture, windowClass: WindowClass, section: SettingsSection? = nil,
             name: String, requiredText: [String], requiredObservations: [String] = [],
-            forbiddenText: [String] = [], scrollEditorForm: Bool = false,
+            checkSearchToolbar: Bool = false, forbiddenText: [String] = [], scrollEditorForm: Bool = false,
             editorFormScrollOffset: CGFloat? = nil,
             beforeCapture: (@MainActor (CGFloat) async throws -> Void)? = nil
         ) async throws {
@@ -517,6 +515,10 @@ import XCTest
             window.center()
             hosting.layoutSubtreeIfNeeded()
             await display(window, appearance: appearance)
+            if checkSearchToolbar {
+                let search = try XCTUnwrap(window.toolbar?.items.compactMap { $0 as? NSSearchToolbarItem }.first)
+                XCTAssertEqual(search.searchField.placeholderString, String(localized: "Search settings"))
+            }
             let viewport = hosting.convert(window.contentLayoutRect, from: nil)
             XCTAssertEqual(viewport.size, windowClass.size, name)
             if scrollEditorForm || editorFormScrollOffset != nil {
@@ -609,7 +611,6 @@ import XCTest
                     config: config, surface: .bar,
                     style: ShellSettingsPreview.style(settings: fixture.settings.workspaceBar, config: config),
                     scale: scale, dark: dark,
-                    fullWidth: config.barOverride?.settings.fullWidth ?? fixture.settings.workspaceBar.fullWidth,
                     sourceGeneration: configuration.sourceGeneration
                 ))
             }
@@ -677,14 +678,14 @@ import XCTest
 
         private func paneLabels(_ section: SettingsSection) -> [String] {
             switch section {
-            case .styles: [String(localized: "Bar"), String(localized: "Island"), String(localized: "Drawers")]
+            case .styles: [String(localized: "Bar"), String(localized: "Island")]
             default: []
             }
         }
 
         private func contentLabel(_ section: SettingsSection) -> String {
             switch section {
-            case .general: String(localized: "App Language")
+            case .general: String(localized: "Start at Login")
             case .appearance: String(localized: "App Appearance")
             case .styles: String(localized: "Bar Widgets")
             case .menuBar: String(localized: "Show Workspace")

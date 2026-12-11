@@ -23,7 +23,6 @@ maxWidth = 160
 [workspaceBar]
 position = "overlappingMenuBar"
 height = 40
-fullWidth = true
 reserveLayoutSpace = true
 transparentBackground = false
 backgroundOpacity = 1

@@ -8,16 +8,12 @@ import XCTest
 @MainActor
 extension ShellDesktopEditorTests {
     func testLibraryEntriesFollowTheirSelectedStyleAndTarget() async throws {
-        let fixture = try await drawerFixture()
+        let fixture = try await fixture(style: "celestial")
         let editor = fixture.editor
         let bar = editor.libraryEntries(.bar)
         XCTAssertEqual(bar.map(\.name), editor.layout?.addable.map(\.name))
         XCTAssertTrue(bar.contains { $0.name == "status" && $0.available })
         XCTAssertFalse(bar.contains { $0.name == "clock" })
-        let drawer = editor.libraryEntries(.drawer("dashboard"))
-        XCTAssertEqual(drawer.map(\.name), editor.drawerCandidates("dashboard"))
-        XCTAssertFalse(drawer.contains { $0.name == "dashboard" })
-        XCTAssertTrue(drawer.contains { $0.name == "clock" })
         let selected = await editor.selectStyle("lake")
         XCTAssertTrue(selected)
         XCTAssertEqual(editor.libraryEntries(.island).map(\.name), editor.islandEntries.map(\.widget))
@@ -40,8 +36,9 @@ extension ShellDesktopEditorTests {
     }
 
     func testOptionsOpensAnUnplacedCelestialWidgetWithoutWritingOrAddingIt() async throws {
-        let fixture = try await drawerFixture()
+        let fixture = try await fixture(style: "celestial")
         let editor = fixture.editor
+        _ = await editor.selectSurface(.island)
         let before = try document(fixture)
         XCTAssertNil(editor.layout?.lane(of: "status"))
         XCTAssertNotNil(editor.schema(for: "status")?.options["network"])
@@ -57,7 +54,7 @@ extension ShellDesktopEditorTests {
     }
 
     func testOptionsCancellingADirtyDraftRetainsTheWholePriorContext() async throws {
-        let fixture = try await drawerFixture()
+        let fixture = try await fixture(style: "celestial")
         let editor = fixture.editor
         let key = await dirtyText(editor)
         XCTAssertTrue(editor.draft(key)?.dirty == true)
@@ -74,44 +71,32 @@ extension ShellDesktopEditorTests {
         XCTAssertNil(editor.layout?.lane(of: "status"))
     }
 
-    func testLibraryAddUsesTheChosenBarLaneAndSelectedDrawer() async throws {
-        let fixture = try await drawerFixture()
+    func testLibraryAddUsesTheChosenBarLane() async throws {
+        let fixture = try await fixture(style: "celestial")
         let editor = fixture.editor
         let barAdded = await editor.libraryAdd("status", to: .bar, lane: .center)
         XCTAssertTrue(barAdded)
         XCTAssertEqual(editor.layout?.lane(of: "status"), .center)
         XCTAssertEqual(editor.selectedWidget, "status")
-        let memberAdded = await editor.libraryAdd("clock", to: .drawer("dashboard"))
-        XCTAssertTrue(memberAdded)
-        XCTAssertEqual(editor.drawerMembers("dashboard"), ["dashboard", "clock"])
-        XCTAssertFalse(editor.libraryEntries(.drawer("dashboard")).contains { $0.name == "clock" })
         XCTAssertEqual(fixture.configuration.config.profile, "default")
     }
 
-    func testFailedBarAndDrawerLibraryAddsKeepConfigurationSelectionAndMembers() async throws {
-        let fixture = try await drawerFixture()
+    func testFailedBarLibraryAddKeepsConfigurationAndSelection() async throws {
+        let fixture = try await fixture(style: "celestial")
         let editor = fixture.editor
         let selected = await editor.selectWidget("clock")
         XCTAssertTrue(selected)
         let destination = editor.destination
-        let members = editor.drawerMembers("dashboard")
         let file = fixture.shell.appendingPathComponent("shell.toml")
         let original = try Data(contentsOf: file)
         try Data("[invalid".utf8).write(to: file)
         let invalid = try Data(contentsOf: file)
-        for (name, target) in [
-            ("status", ShellDesktopEditor.LibraryTarget.bar),
-            ("clock", .drawer("dashboard"))
-        ] {
-            editor.problem = nil
-            let added = await editor.libraryAdd(name, to: target, lane: .center)
-            XCTAssertFalse(added)
-            XCTAssertNotNil(editor.problem)
-            XCTAssertEqual(try Data(contentsOf: file), invalid)
-            XCTAssertEqual(editor.destination, destination)
-            XCTAssertEqual(editor.drawerMembers("dashboard"), members)
-            XCTAssertNil(editor.layout?.lane(of: "status"))
-        }
+        let added = await editor.libraryAdd("status", to: .bar, lane: .center)
+        XCTAssertFalse(added)
+        XCTAssertNotNil(editor.problem)
+        XCTAssertEqual(try Data(contentsOf: file), invalid)
+        XCTAssertEqual(editor.destination, destination)
+        XCTAssertNil(editor.layout?.lane(of: "status"))
         try original.write(to: file)
         XCTAssertEqual(try Data(contentsOf: file), original)
     }

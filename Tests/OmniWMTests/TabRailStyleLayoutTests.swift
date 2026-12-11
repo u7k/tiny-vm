@@ -220,7 +220,7 @@ final class TabRailStyleLayoutTests: XCTestCase {
             exported.tabRailAppIcons = enabled
             settings.applyExport(exported)
             controller.layoutRefreshController.resetState()
-            controller.applyPersistedSettings(settings, startServices: false)
+            controller.applyPersistedSettings(settings)
             XCTAssertEqual(niri.renderStyle.tabIndicatorWidth, enabled ? 28 : 10)
             XCTAssertEqual(dwindle.tabRailWidth, enabled ? 28 : 10)
             XCTAssertNotNil(controller.layoutRefreshController.layoutState.pendingRefresh)

@@ -148,7 +148,6 @@ import XCTest
             let style = try XCTUnwrap(editor.previewStyle)
             _ = try await ShellSettingsPreview.cachedImage(for: .init(
                 config: snapshot.config, surface: .bar, style: style, scale: scale, dark: dark,
-                fullWidth: editor.barOverride?.settings.fullWidth ?? editor.barSettings.fullWidth,
                 sourceGeneration: editor.configuration.sourceGeneration, display: editor.previewDisplay
             ))
         }

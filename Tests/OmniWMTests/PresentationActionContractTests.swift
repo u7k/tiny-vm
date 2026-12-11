@@ -10,7 +10,7 @@ import XCTest
 final class PresentationActionContractTests: XCTestCase {
     func testPresentationMetadataAndCommandIdentityRemainDistinct() throws {
         let cases = PresentationExpectation.all()
-        XCTAssertEqual(cases.map(\.ipc), IPCPresentationCommand.allCases)
+        XCTAssertEqual(cases.map(\.ipc), IPCPresentationCommand.allCases.filter { $0 != .hiddenBar })
         XCTAssertEqual(Set(cases.map(\.command)).count, cases.count)
         for expected in cases {
             let (ipc, command) = (expected.ipc, expected.command)
@@ -34,7 +34,7 @@ final class PresentationActionContractTests: XCTestCase {
 
     func testPresentationRegistrationKeepsInterleavedWorkspaceLayoutOrder() {
         let expectedTail = [
-            "toggleWorkspaceBarVisibility", "toggleHiddenBarPanel", "toggleQuakeTerminal",
+            "toggleWorkspaceBarVisibility", "toggleQuakeTerminal",
             "toggleWorkspaceLayout", "toggleOverview", "toggleSystemStats"
         ]
         XCTAssertEqual(Array(ActionCatalog.allSpecs().suffix(expectedTail.count).map(\.id)), expectedTail)
@@ -42,13 +42,11 @@ final class PresentationActionContractTests: XCTestCase {
             ActionCatalog.spec(for: "toggleOverview")?.keywords,
             ["overview", "Toggle Overview", "toggleOverview"]
         )
-        XCTAssertEqual(ActionCatalog.spec(for: "toggleHiddenBarPanel")?.keywords, [
-            "hidden bar", "icons", "menu bar", "Toggle Hidden Icons Panel", "toggleHiddenBarPanel"
-        ])
+        XCTAssertNil(ActionCatalog.spec(for: "toggleHiddenBarPanel"))
     }
 
     func testSavedPresentationBindingsEncodeOnlyActionIDAndTrigger() throws {
-        for ipc in IPCPresentationCommand.allCases {
+        for ipc in IPCPresentationCommand.allCases where ipc != .hiddenBar {
             let command = HotkeyCommand.presentation(ipc)
             let spec = try XCTUnwrap(ActionCatalog.spec(for: command))
             let binding = HotkeyBinding(id: spec.id, command: command, binding: spec.defaultBinding)
@@ -134,13 +132,6 @@ private struct PresentationExpectation {
                 command: .presentation(.workspaceBar),
                 id: "toggleWorkspaceBarVisibility",
                 title: "Toggle Workspace Bar",
-                binding: .unassigned
-            ),
-            PresentationExpectation(
-                ipc: .hiddenBar,
-                command: .presentation(.hiddenBar),
-                id: "toggleHiddenBarPanel",
-                title: "Toggle Hidden Icons Panel",
                 binding: .unassigned
             )
         ]

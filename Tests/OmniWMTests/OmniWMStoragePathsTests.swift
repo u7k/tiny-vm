@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
-// Modified by TinyVM on 2026-12-07.
+// Modified by tinyvm on 2026-12-07.
 
 import Foundation
 @testable import OmniWM
@@ -11,9 +11,9 @@ final class OmniWMStoragePathsTests: XCTestCase {
         let home = URL(fileURLWithPath: "/Users/contributor", isDirectory: true)
         let cases: [(String?, String)] = [
             (nil, "tiny-vm"),
-            ("io.uygur.tiny-vm", "tiny-vm"),
+            ("com.uygurk.tinyvm", "tiny-vm"),
             ("com.example.Other.dev", "tiny-vm"),
-            ("io.uygur.tiny-vm.dev", "tiny-vm-dev")
+            ("com.uygurk.tinyvm.dev", "tiny-vm-dev")
         ]
 
         for (bundleIdentifier, directory) in cases {
@@ -22,27 +22,54 @@ final class OmniWMStoragePathsTests: XCTestCase {
                 homeDirectory: home,
                 bundleIdentifier: bundleIdentifier
             )
-            XCTAssertEqual(paths.configDirectory.path, "/Users/contributor/.config/\(directory)")
+            let configName = directory.replacingOccurrences(of: "tiny-vm", with: "tinyvm")
+            XCTAssertEqual(paths.configDirectory.path, "/Users/contributor/.config/\(configName)")
             XCTAssertEqual(paths.stateDirectory.path, "/Users/contributor/.local/state/\(directory)")
             XCTAssertEqual(paths.diagnosticsDirectory.path, "/Users/contributor/.local/state/\(directory)/diagnostics")
         }
     }
 
     func testAbsoluteXDGOverridesKeepReleaseAndDevSeparate() {
-        for (bundleIdentifier, directory) in [("io.uygur.tiny-vm", "tiny-vm"), ("io.uygur.tiny-vm.dev", "tiny-vm-dev")] {
+        for (bundleIdentifier, directory) in [("com.uygurk.tinyvm", "tiny-vm"), ("com.uygurk.tinyvm.dev", "tiny-vm-dev")] {
             let paths = OmniWMStoragePaths.resolve(
                 environment: ["XDG_CONFIG_HOME": "/custom/config/", "XDG_STATE_HOME": "/custom/state/"],
                 homeDirectory: URL(fileURLWithPath: "/Users/contributor", isDirectory: true),
                 bundleIdentifier: bundleIdentifier
             )
 
-            XCTAssertEqual(paths.configDirectory.path, "/custom/config/\(directory)")
+            let configName = directory.replacingOccurrences(of: "tiny-vm", with: "tinyvm")
+            XCTAssertEqual(paths.configDirectory.path, "/custom/config/\(configName)")
             XCTAssertEqual(paths.stateDirectory.path, "/custom/state/\(directory)")
         }
     }
 
+    func testLegacyConfigurationDirectoryLinkIsMovedWithoutReplacingExistingSettings() throws {
+        let fm = FileManager.default
+        let base = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? fm.removeItem(at: base) }
+        let dotfiles = base.appendingPathComponent("dotfiles", isDirectory: true)
+        try fm.createDirectory(at: dotfiles, withIntermediateDirectories: true)
+        try Data("personal".utf8).write(to: dotfiles.appendingPathComponent("settings.toml"))
+        let old = base.appendingPathComponent("tiny-vm")
+        try fm.createSymbolicLink(atPath: old.path, withDestinationPath: "dotfiles")
+
+        func load() -> URL {
+            OmniWMStoragePaths.resolve(environment: ["XDG_CONFIG_HOME": base.path], migrateLegacyConfig: true)
+                .configDirectory
+        }
+
+        let current = load()
+        XCTAssertEqual(current.lastPathComponent, "tinyvm")
+        XCTAssertEqual(try fm.destinationOfSymbolicLink(atPath: current.path), "dotfiles")
+        XCTAssertFalse(fm.fileExists(atPath: old.path))
+        try fm.createDirectory(at: old, withIntermediateDirectories: false)
+        XCTAssertEqual(load(), current)
+        XCTAssertTrue(fm.fileExists(atPath: old.path))
+        XCTAssertEqual(try String(contentsOf: current.appendingPathComponent("settings.toml"), encoding: .utf8), "personal")
+    }
+
     func testInvalidXDGOverridesUseDefaultBaseDirectories() {
-        for bundleIdentifier in ["io.uygur.tiny-vm", "io.uygur.tiny-vm.dev"] {
+        for bundleIdentifier in ["com.uygurk.tinyvm", "com.uygurk.tinyvm.dev"] {
             for invalidPath in ["", "relative/path", "~/custom"] {
                 let home = URL(fileURLWithPath: "/Users/contributor", isDirectory: true)
                 let paths = OmniWMStoragePaths.resolve(
@@ -70,7 +97,7 @@ final class OmniWMStoragePathsTests: XCTestCase {
         let devPaths = OmniWMStoragePaths.resolve(
             environment: [:],
             homeDirectory: home,
-            bundleIdentifier: "io.uygur.tiny-vm.dev"
+            bundleIdentifier: "com.uygurk.tinyvm.dev"
         )
         let releaseSettings = SettingsFilePersistence(
             directory: releasePaths.configDirectory, startWatching: false, deferSaves: false

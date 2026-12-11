@@ -640,7 +640,7 @@ final class ShellStyleLayoutTests: XCTestCase {
         for profile in try barHostingProfiles(in: shell) {
             _ = try ShellProfiles.select(profile, in: shell)
             let config = ShellConfig.resolve(shellDirectory: shell)
-            for name in ["input-source", "launcher", "privacy", "world-clock", "stats"] {
+            for name in ["input-source", "privacy", "world-clock", "stats"] {
                 let widget = try makeWidget(
                     name,
                     config: config,
@@ -1896,7 +1896,7 @@ final class ShellStyleLayoutTests: XCTestCase {
                         )
                         let button = try XCTUnwrap(tree.first, context)
                         XCTAssertEqual(widget.text.string(button.content.help), "Safari — A quiet afternoon", context)
-                        try clickCommand("open-command-palette windows", widget: widget, context: context)
+                        XCTAssertEqual(widget.tree().first?.content.action, 0, context)
                     }
                 }
             }
@@ -1998,7 +1998,7 @@ final class ShellStyleLayoutTests: XCTestCase {
                             context
                         )
                     }
-                    try clickCommand("open-command-palette windows", widget: widget, context: context)
+                    XCTAssertEqual(widget.tree().first?.content.action, 0, context)
                     if ["wayline", "nocturne"].contains(profile) {
                         bar.style.backgrounds = false
                         widget.render(bar)

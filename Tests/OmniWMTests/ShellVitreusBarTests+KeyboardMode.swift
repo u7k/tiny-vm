@@ -11,12 +11,11 @@ private let modes: [KeyboardModeKind] = [.paused, .prefix, .window]
 
 private struct ModePieces {
     let pill: CGRect
-    let search: CGRect
     let logo: CGRect
     let controls: CGRect
 
     var all: [CGRect] {
-        [pill, search, logo, controls]
+        [pill, logo, controls]
     }
 }
 
@@ -87,7 +86,7 @@ extension ShellVitreusBarTests {
 
     private func modePieces(_ widget: ShellRenderedWidget, pill: String) throws -> ModePieces {
         try ModePieces(
-            pill: VitreusFixture.frame(widget, key: pill), search: VitreusFixture.frame(widget, key: "bar-search"),
+            pill: VitreusFixture.frame(widget, key: pill),
             logo: VitreusFixture.frame(widget, key: "bar-omniwm"),
             controls: VitreusFixture.frame(widget, key: "bar-controls")
         )
@@ -122,18 +121,16 @@ extension ShellVitreusBarTests {
         let probe = try modeProbe(shell)
         XCTAssertEqual(try ["normal-wide", "normal-narrow"].map { try modeWidth(probe, $0) }, [0, 0])
         XCTAssertFalse(Self.has(probe, "normal-wide") || Self.has(probe, "normal-narrow"))
-        let layouts = [("island", false), ("island", true), ("ftop", false), ("fbottom", false), ("seg", false)]
-        for (layout, fullWidth) in layouts {
+        for layout in ["island", "ftop", "fbottom", "seg"] {
             var bar = VitreusFixture.bar()
-            bar.style.fullWidth = fullWidth
             let widget = try island(shell, settings: ["layout": .string(layout)], bar: bar)
             let pill = layout == "seg" ? "bar-hover-right" : "bar-hover"
             let base = try modePieces(widget, pill: pill)
             let zone = try modeZone(widget)
-            let natural = layout == "seg" || layout == "island" && !fullWidth
+            let natural = layout == "seg" || layout == "island"
             XCTAssertFalse(Self.has(widget, "bar-omniwm-mode"), layout)
             for mode in modes {
-                let label = "\(layout) fullWidth=\(fullWidth) \(mode.rawValue)"
+                let label = "\(layout) \(mode.rawValue)"
                 bar.style.keyboardMode = mode.rawValue
                 VitreusFixture.show(widget, bar: bar)
                 let grow = try 4 * unit + assertModeChip(widget, probe, mode.rawValue + "-wide", label)
@@ -160,17 +157,10 @@ extension ShellVitreusBarTests {
                     label
                 )
                 XCTAssertLessThanOrEqual(badge.maxX, pieces.controls.minX, label)
-                let span = pieces.controls.midX - pieces.search.midX
                 XCTAssertEqual(
-                    span,
-                    base.controls.midX - base.search.midX + grow,
-                    accuracy: CGFloat.floatRounding(operations: 4, at: pieces.controls.maxX) + .floatRounding(
-                        operations: 4,
-                        at: 30 * unit
-                    ),
-                    label
+                    pieces.pill.width, floatStored(base.pill.width + (natural ? grow : 0)),
+                    accuracy: .floatRounding(operations: 4, at: pieces.pill.width), label
                 )
-                XCTAssertEqual(pieces.pill.width, floatStored(base.pill.width + (natural ? grow : 0)), label)
                 if !natural { Self.assertRect(pieces.pill, base.pill, label) }
                 XCTAssertEqual(pieces.logo.size, base.logo.size, label)
                 try assertModeZone(widget, zone, at: CGPoint(x: pieces.logo.midX, y: pieces.logo.midY), label)

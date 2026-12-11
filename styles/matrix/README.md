@@ -8,7 +8,7 @@ A terminal-inspired bar with green accents and a rain shader.
 
 ## What it changes
 
-Rain Terminal: a dark green, monospace style with falling code behind the full-width bar, compact numbered workspaces and square popouts. Its palette stays dark in both system appearances.
+Rain Terminal: a dark green, monospace style with falling code behind the workspace bar, compact numbered workspaces and square popouts. Its palette stays dark in both system appearances.
 
 ## Controls and commands
 

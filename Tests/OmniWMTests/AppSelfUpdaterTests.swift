@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
-// Modified by TinyVM on 2026-12-07.
+// Modified by tinyvm on 2026-12-07.
 
 import Foundation
 @testable import OmniWM
@@ -48,11 +48,11 @@ final class AppSelfUpdaterTests: XCTestCase {
 
     func testArchiveAcceptsOnlyTheReleaseAppAssetWithASha256Digest() {
         let digest = "sha256:" + String(repeating: "f", count: 64)
-        let canaryName = "TinyVM-canary-\(newTag).zip"
+        let canaryName = "tinyvm-canary-\(newTag).zip"
         let canaryURL = URL(string: ReleaseArchive.downloadPrefix + "\(newTag)/\(canaryName)")!
         XCTAssertNotNil(ReleaseArchive(name: canaryName, url: canaryURL, digest: digest, tag: newTag))
 
-        let name = "TinyVM-v0.7.7.zip"
+        let name = "tinyvm-v0.7.7.zip"
         let url = URL(string: ReleaseArchive.downloadPrefix + "v0.7.7/\(name)")!
         XCTAssertNotNil(ReleaseArchive(name: name, url: url, digest: digest, tag: "v0.7.7"))
         XCTAssertNil(ReleaseArchive(
@@ -101,7 +101,7 @@ final class AppSelfUpdaterTests: XCTestCase {
         let otherDigest = "sha256:" + String(repeating: "0", count: 64)
         var wrongDigest = release
         wrongDigest.archive = ReleaseArchive(
-            name: "TinyVM-canary-\(newTag).zip",
+            name: "tinyvm-canary-\(newTag).zip",
             url: release.archive!.url,
             digest: otherDigest,
             tag: newTag
@@ -282,7 +282,7 @@ final class AppSelfUpdaterTests: XCTestCase {
         let zip = root.appendingPathComponent("update.zip")
         try run("/usr/bin/ditto", "-c", "-k", "--keepParent", app.path, zip.path)
         try ZipProtocol.body.withLock { $0 = try Data(contentsOf: zip) }
-        let name = "TinyVM-canary-\(newTag).zip"
+        let name = "tinyvm-canary-\(newTag).zip"
         let url = URL(string: ReleaseArchive.downloadPrefix + "\(newTag)/\(name)")!
         var release = GitHubRelease(
             tagName: newTag, name: newTag, body: "", releasePageURL: url, publishedAt: Date(), isPrerelease: true

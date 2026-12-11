@@ -67,7 +67,6 @@ final class ShellVitreusBarTests: XCTestCase {
         XCTAssertEqual(config.leading + config.center + config.trailing, [])
         let bar = try XCTUnwrap(config.barOverride)
         XCTAssertEqual(bar.settings.position, .overlappingMenuBar)
-        XCTAssertEqual(bar.settings.fullWidth, true)
         XCTAssertEqual(bar.settings.reserveLayoutSpace, false)
         XCTAssertEqual(bar.settings.hideEmptyWorkspaces, false)
         XCTAssertEqual(bar.settings.transparentBackground, true)
@@ -328,39 +327,18 @@ extension ShellVitreusBarTests {
         }
     }
 
-    func testFullWidthStretchesThePillAcrossTheDisplayAndDocksTheDeskOpener() throws {
+    func testTheCompactPillKeepsItsDrawerCenteredAcrossDisplaySizes() throws {
         let shell = try shell()
         for monitor in [VitreusFixture.monitor(), VitreusFixture.monitor(width: 1440, height: 900)] {
-            var data = VitreusFixture.bar(monitor)
-            data.style.fullWidth = true
-            let widget = try island(shell, bar: data, monitor: monitor)
-            let pill = try VitreusFixture.frame(widget, key: "shell")
-            let opener = try VitreusFixture.frame(widget, key: "desk-opener")
-            XCTAssertEqual(pill.minX, 8)
-            XCTAssertEqual(pill.minY, 8)
-            XCTAssertEqual(pill.height, 54)
-            XCTAssertEqual(monitor.frame.width - pill.maxX, pill.minX)
-            XCTAssertGreaterThanOrEqual(opener.minX, try VitreusFixture.frame(widget, key: "bar-controls").maxX)
-            XCTAssertLessThanOrEqual(opener.maxX, pill.maxX)
-            XCTAssertEqual(opener.midY, pill.midY)
-            XCTAssertTrue(widget.surface.containsShape(at: CGPoint(x: opener.midX, y: pill.midY)))
-        }
-    }
-
-    func testTogglingFullWidthWithADrawerOpenKeepsTheDrawerUnderThePillCentre() throws {
-        let shell = try shell()
-        let monitor = VitreusFixture.monitor()
-        var data = VitreusFixture.bar(monitor)
-        let widget = try island(shell, bar: data, monitor: monitor)
-        VitreusFixture.trigger(widget.instance, "drawer-calendar", data.monitorId)
-        for fullWidth in [true, false, true] {
-            data.style.fullWidth = fullWidth
-            VitreusFixture.show(widget, on: monitor, bar: data)
+            let bar = VitreusFixture.bar(monitor)
+            let widget = try island(shell, bar: bar, monitor: monitor)
+            VitreusFixture.trigger(widget.instance, "drawer-calendar", bar.monitorId)
+            VitreusFixture.show(widget, on: monitor, bar: bar)
             let pill = try VitreusFixture.frame(widget, key: "shell")
             let drawer = try VitreusFixture.frame(widget, key: "drawer")
-            let width = fullWidth ? monitor.frame.width - 2 * pill.minX : 607.5
-            XCTAssertEqual(pill.width, width, "full width \(fullWidth)")
-            XCTAssertEqual(drawer.midX, pill.midX, "full width \(fullWidth)")
+            XCTAssertEqual(pill.width, 607.5)
+            XCTAssertEqual(pill.midX, monitor.frame.width / 2)
+            XCTAssertEqual(drawer.midX, pill.midX)
         }
     }
 
@@ -403,7 +381,7 @@ extension ShellVitreusBarTests {
         Self.assertRect(flat, CGRect(x: 656.25, y: 8, width: 607.5, height: 54))
         XCTAssertEqual(pill.minY, flat.minY)
         XCTAssertEqual(pill.height, flat.height)
-        XCTAssertEqual(pill.midX, try Self.notch(of: notched).midX)
+        XCTAssertEqual(pill.midX, try Self.notch(of: notched).midX, accuracy: .floatRounding(operations: 2, at: pill.midX))
         let opener = try VitreusFixture.frame(melted, key: "desk-opener")
         XCTAssertGreaterThanOrEqual(opener.minX, try VitreusFixture.frame(melted, key: "bar-controls").maxX)
         XCTAssertLessThanOrEqual(opener.maxX, pill.maxX)
@@ -444,8 +422,6 @@ extension ShellVitreusBarTests {
         let monitor = VitreusFixture.monitor()
         let profile = try XCTUnwrap(VitreusFixture.config(shell).barOverride)
         XCTAssertEqual(profile.settings.position, .overlappingMenuBar)
-        let resolved = WorkspaceBarSettings().isolated(profileOverride: profile).resolved(for: monitor)
-        XCTAssertTrue(WorkspaceBarManager.hidesMenuBar(resolved))
         XCTAssertNotEqual(profile.room?.edges[.top]?.clear, .menuBar)
         XCTAssertEqual(profile.room?.edges[.top]?.clear, WorkspaceBarRoom.Clearance.none)
         var data = VitreusFixture.bar(monitor)

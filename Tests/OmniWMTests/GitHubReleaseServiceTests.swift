@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
-// Modified by TinyVM on 2026-12-07.
+// Modified by tinyvm on 2026-12-07.
 
 import Foundation
 @testable import OmniWM
@@ -72,8 +72,8 @@ final class GitHubReleaseServiceTests: XCTestCase, @unchecked Sendable {
                 "digest": "sha256:" + String(repeating: "b", count: 64)
             ],
             [
-                "name": "TinyVM-v0.7.7.zip",
-                "browser_download_url": download + "TinyVM-v0.7.7.zip",
+                "name": "tinyvm-v0.7.7.zip",
+                "browser_download_url": download + "tinyvm-v0.7.7.zip",
                 "digest": "sha256:" + String(repeating: "A", count: 64)
             ]
         ]
@@ -81,7 +81,7 @@ final class GitHubReleaseServiceTests: XCTestCase, @unchecked Sendable {
 
         let release = try await service.fetchLatestRelease(forCanary: false)
 
-        XCTAssertEqual(release?.archive?.url.absoluteString, download + "TinyVM-v0.7.7.zip")
+        XCTAssertEqual(release?.archive?.url.absoluteString, download + "tinyvm-v0.7.7.zip")
         XCTAssertEqual(release?.archive?.sha256, String(repeating: "a", count: 64))
     }
 

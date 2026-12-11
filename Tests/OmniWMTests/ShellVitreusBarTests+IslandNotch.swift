@@ -10,17 +10,14 @@ import XCTest
 
 private struct NotchRun {
     let size: Double
-    let fullWidth: Bool
     let media: Bool
 
     var label: String {
-        "size \(size), full width \(fullWidth), media \(media)"
+        "size \(size), media \(media)"
     }
 
     static let all = [1, 0.7].flatMap { size in
-        [false, true].flatMap { fullWidth in
-            [false, true].map { NotchRun(size: size, fullWidth: fullWidth, media: $0) }
-        }
+        [false, true].map { NotchRun(size: size, media: $0) }
     }
 }
 
@@ -96,17 +93,16 @@ extension ShellVitreusBarTests {
         VitreusFixture.show(
             widget,
             on: monitor,
-            bar: notchBar(monitor, run, workspaces: workspaces, focused: focused, emptyFocused: emptyFocused)
+            bar: notchBar(monitor, workspaces: workspaces, focused: focused, emptyFocused: emptyFocused)
         )
         return widget
     }
 
     private func notchBar(
-        _ monitor: Monitor, _ run: NotchRun, workspaces: Int = defaultWorkspaces, focused: String = "1",
+        _ monitor: Monitor, workspaces: Int = defaultWorkspaces, focused: String = "1",
         emptyFocused: Bool = false
     ) -> ShellBarData {
         var bar = VitreusFixture.bar(monitor)
-        bar.style.fullWidth = run.fullWidth
         bar.style.hidesMenuBar = true
         bar.workspaces = (1 ... workspaces).map { String($0) }.map { id in
             ShellBarWorkspace(
@@ -192,41 +188,33 @@ extension ShellVitreusBarTests {
             }
             try assertMelt(widget, notch: notch, run.label)
             XCTAssertFalse(Self.has(level, "notch-melt"), run.label)
-            if run.fullWidth {
-                Self.assertRect(pill, flat, run.label)
+            XCTAssertEqual(
+                pill.midX,
+                notch.midX,
+                accuracy: .floatRounding(operations: 2, at: notch.midX),
+                run.label
+            )
+            let title = try VitreusFixture.frame(widget, key: "title-button")
+            if title.minY >= notch.maxY {
+                XCTAssertLessThanOrEqual(title.width, notch.width, run.label)
             } else {
                 XCTAssertEqual(
-                    pill.midX,
-                    notch.midX,
-                    accuracy: .floatRounding(operations: 2, at: notch.midX),
-                    run.label
+                    title.width, try VitreusFixture.frame(level, key: "title-button").width, run.label
                 )
-                let title = try VitreusFixture.frame(widget, key: "title-button")
-                if title.minY >= notch.maxY {
-                    XCTAssertLessThanOrEqual(title.width, notch.width, run.label)
-                } else {
-                    XCTAssertEqual(
-                        title.width, try VitreusFixture.frame(level, key: "title-button").width, run.label
-                    )
-                }
             }
             let opener = try VitreusFixture.frame(widget, key: "desk-opener")
-            if run.fullWidth {
-                Self.assertRect(opener, try VitreusFixture.frame(level, key: "desk-opener"), run.label)
-            } else {
-                XCTAssertGreaterThanOrEqual(
-                    opener.minX,
-                    try VitreusFixture.frame(widget, key: "bar-clock").maxX,
-                    run.label
-                )
-                XCTAssertLessThanOrEqual(opener.maxX, pill.maxX, run.label)
-                XCTAssertEqual(
-                    opener.midY,
-                    pill.midY,
-                    accuracy: .floatRounding(operations: 3, at: pill.midY),
-                    run.label
-                )
-            }
+            XCTAssertGreaterThanOrEqual(
+                opener.minX,
+                try VitreusFixture.frame(widget, key: "bar-clock").maxX,
+                run.label
+            )
+            XCTAssertLessThanOrEqual(opener.maxX, pill.maxX, run.label)
+            XCTAssertEqual(
+                opener.midY,
+                pill.midY,
+                accuracy: .floatRounding(operations: 3, at: pill.midY),
+                run.label
+            )
         }
     }
 
@@ -234,7 +222,7 @@ extension ShellVitreusBarTests {
         [
             ["bar-apple"], ["bar-app"], (1 ... workspaces).map { "workspace-mark-\($0)" },
             ["title-app", "title-text", "title-previous", "title-play", "title-next"],
-            ["bar-search"], ["bar-stats"], ["bar-omniwm"], ["bar-controls"], ["bar-clock"], ["desk-opener"]
+            ["bar-stats"], ["bar-omniwm"], ["bar-controls"], ["bar-clock"], ["desk-opener"]
         ]
     }
 
@@ -276,7 +264,7 @@ extension ShellVitreusBarTests {
         }
     }
 
-    func testAFullTrayStaysOnScreenAndOutOfTheNotchInBothWidths() throws {
+    func testAFullTrayStaysOnScreenAndOutOfTheNotch() throws {
         let shell = try shell()
         let notched = Self.fourteenInch()
         let reordered = ["apple", "app", "workspaces", "title", "search", "omniwm", "tray", "controls", "clock"]
@@ -348,14 +336,6 @@ extension ShellVitreusBarTests {
                     widget.surface.command(at: CGPoint(x: frame.midX, y: frame.midY)), "switch-workspace \(id)", label
                 )
             }
-            if run.fullWidth, pieces.contains("title") {
-                XCTAssertGreaterThan(try VitreusFixture.frame(widget, key: "title-text").width, 0, label)
-                if run.media {
-                    for key in ["title-previous", "title-play", "title-next"] {
-                        XCTAssertTrue(Self.has(widget, key), "\(label) \(key)")
-                    }
-                }
-            }
             for item in tray where Self.has(widget, "tray-" + item.id) {
                 let frame = try VitreusFixture.frame(widget, key: "tray-" + item.id)
                 XCTAssertEqual(
@@ -426,7 +406,7 @@ extension ShellVitreusBarTests {
                 VitreusFixture.show(
                     widget,
                     on: monitor,
-                    bar: notchBar(monitor, run, workspaces: workspaces, focused: focused, emptyFocused: emptyFocused)
+                    bar: notchBar(monitor, workspaces: workspaces, focused: focused, emptyFocused: emptyFocused)
                 )
                 let visible = try frames(widget, (1 ... workspaces).map { "workspace-square-\($0)" })
                 XCTAssertLessThan(visible.count, workspaces, label)
@@ -482,7 +462,7 @@ extension ShellVitreusBarTests {
         let tray = (0 ..< cappedTray).map {
             ShellHiddenBarItem(id: "item-\($0)", name: "Item \($0)", image: nil, width: 22, height: 22)
         }
-        let run = NotchRun(size: 1, fullWidth: true, media: false)
+        let run = NotchRun(size: 1, media: false)
         let pieces = ["tray", "apple", "app", "workspaces", "title", "search", "omniwm", "controls", "clock"]
         let widget = try notchWidget(shell, run, on: monitor, tray: tray, pieces: pieces, workspaces: 20, focused: "20")
         try assertFocusedWorkspace(widget, id: "20", run.label)
@@ -643,7 +623,7 @@ extension ShellVitreusBarTests {
         """).map { PlacedRow(Self.numbers($0)) }
     }
 
-    func testPlaceWidensAroundTheBandAndFullWidthMovesATightTitleRight() throws {
+    func testPlaceWidensAroundTheBandAndConstrainedWidthMovesATightTitleRight() throws {
         let rows = try bandRows()
         XCTAssertEqual(rows.count, 10)
         let titleWidthBound = Double.rounding(operations: 19, at: Self.fourteenInch().frame.width)
@@ -696,40 +676,38 @@ extension ShellVitreusBarTests {
         local units = require("../lib/vitreus/units")
         function render(ctx) return ui.text{ text = tostring(units.u) } end
         """).first.flatMap(Double.init))
-        for fullWidth in [false, true] {
-            for index in Int((minimum / step).rounded()) ... Int((maximum / step).rounded()) {
-                let size = Double(index) * step
-                let run = NotchRun(size: size, fullWidth: fullWidth, media: false)
-                let widget = try notchWidget(shell, run, on: monitor)
-                let pill = try VitreusFixture.frame(widget, key: "shell")
-                let text = try VitreusFixture.frame(widget, key: "title-text")
-                let button = try VitreusFixture.frame(widget, key: "title-button")
-                let available = pill.maxY - notch.maxY - 2 * unit * size
-                let compact = text.height <= available
-                XCTAssertEqual(button.minY >= notch.maxY, compact, run.label)
-                let label = try XCTUnwrap(VitreusFixture.labels(widget).first { $0.frame == text })
-                if compact {
-                    XCTAssertTrue(label.text.hasPrefix("Safari · "), run.label)
-                    XCTAssertFalse(Self.has(widget, "title-app"), run.label)
-                    XCTAssertEqual(button.midX, notch.midX, run.label)
-                    XCTAssertTrue(button.contains(text), run.label)
-                    XCTAssertLessThanOrEqual(button.maxY, pill.maxY - unit * size, run.label)
-                } else {
-                    XCTAssertTrue(Self.has(widget, "title-app"), run.label)
-                    XCTAssertTrue(button.maxX <= notch.minX || button.minX >= notch.maxX, run.label)
-                }
-                XCTAssertEqual(
-                    widget.surface.command(at: CGPoint(x: button.midX, y: button.midY)),
-                    "shell trigger vitreus drawer-player \(VitreusFixture.bar(monitor).monitorId)", run.label
-                )
+        for index in Int((minimum / step).rounded()) ... Int((maximum / step).rounded()) {
+            let size = Double(index) * step
+            let run = NotchRun(size: size, media: false)
+            let widget = try notchWidget(shell, run, on: monitor)
+            let pill = try VitreusFixture.frame(widget, key: "shell")
+            let text = try VitreusFixture.frame(widget, key: "title-text")
+            let button = try VitreusFixture.frame(widget, key: "title-button")
+            let available = pill.maxY - notch.maxY - 2 * unit * size
+            let compact = text.height <= available
+            XCTAssertEqual(button.minY >= notch.maxY, compact, run.label)
+            let label = try XCTUnwrap(VitreusFixture.labels(widget).first { $0.frame == text })
+            if compact {
+                XCTAssertTrue(label.text.hasPrefix("Safari · "), run.label)
+                XCTAssertFalse(Self.has(widget, "title-app"), run.label)
+                XCTAssertEqual(button.midX, notch.midX, run.label)
+                XCTAssertTrue(button.contains(text), run.label)
+                XCTAssertLessThanOrEqual(button.maxY, pill.maxY - unit * size, run.label)
+            } else {
+                XCTAssertTrue(Self.has(widget, "title-app"), run.label)
+                XCTAssertTrue(button.maxX <= notch.minX || button.minX >= notch.maxX, run.label)
             }
+            XCTAssertEqual(
+                widget.surface.command(at: CGPoint(x: button.midX, y: button.midY)),
+                "shell trigger vitreus drawer-player \(VitreusFixture.bar(monitor).monitorId)", run.label
+            )
         }
     }
 
     func testTheCompactNotchTitleJoinsOnlyNonemptyPartsAndStaysOmittedWhenRemoved() throws {
         let shell = try shell()
         let monitor = Self.fourteenInch()
-        let widget = try notchWidget(shell, NotchRun(size: 1, fullWidth: true, media: false), on: monitor)
+        let widget = try notchWidget(shell, NotchRun(size: 1, media: false), on: monitor)
         for (app, title, expected) in [("", "Document", "Document"), ("Safari", "", "Safari"), ("", "", "")] {
             widget.set("app") { $0.string(app) }
             widget.set("title") { $0.string(title) }
@@ -740,7 +718,7 @@ extension ShellVitreusBarTests {
             XCTAssertEqual(label ?? "", expected)
         }
         let omitted = try notchWidget(
-            shell, NotchRun(size: 1, fullWidth: true, media: false), on: monitor, pieces: ["apple", "omniwm", "clock"]
+            shell, NotchRun(size: 1, media: false), on: monitor, pieces: ["apple", "omniwm", "clock"]
         )
         XCTAssertFalse(Self.has(omitted, "title-text"))
         XCTAssertFalse(Self.has(omitted, "title-button"))
@@ -748,7 +726,7 @@ extension ShellVitreusBarTests {
 
     func testTheCompactTitleSwitchesAtTheMeasuredHeightBoundary() throws {
         let shell = try shell()
-        let run = NotchRun(size: 1, fullWidth: true, media: false)
+        let run = NotchRun(size: 1, media: false)
         let original = Self.fourteenInch()
         let widget = try notchWidget(shell, run, on: original)
         let pill = try VitreusFixture.frame(widget, key: "shell")
@@ -776,12 +754,12 @@ extension ShellVitreusBarTests {
         let notch = try Self.notch(of: monitor)
         for run in NotchRun.all {
             let widget = try notchWidget(shell, run, on: monitor)
-            var bar = notchBar(monitor, run)
+            var bar = notchBar(monitor)
             bar.style.keyboardMode = KeyboardModeKind.window.rawValue
             VitreusFixture.show(widget, on: monitor, bar: bar)
             let button = try VitreusFixture.frame(widget, key: "title-button")
             let placement = button.minY >= notch.maxY ? "below" : "beside"
-            let name = "notch-\(placement)-size-\(run.size)-\(run.fullWidth ? "full" : "natural")-\(run.media ? "media" : "title")-badge"
+            let name = "notch-\(placement)-size-\(run.size)-natural-\(run.media ? "media" : "title")-badge"
             XCTAssertTrue(Self.has(widget, "bar-omniwm-mode"), name)
             try exportNotch(widget, on: monitor, calendar: false, name: name)
             if run.size == NotchRun.all.map(\.size).max(), !run.media {
@@ -807,7 +785,7 @@ extension ShellVitreusBarTests {
 
     func testACompleteCompactMediaRowKeepsItsTransportHoverAndBeatTogether() throws {
         let shell = try shell()
-        let run = NotchRun(size: 1, fullWidth: true, media: true)
+        let run = NotchRun(size: 1, media: true)
         let original = Self.fourteenInch()
         let side = try notchWidget(shell, run, on: original)
         let pill = try VitreusFixture.frame(side, key: "shell")
@@ -823,8 +801,7 @@ extension ShellVitreusBarTests {
         )
         let widget = try notchWidget(shell, run, on: monitor)
         VitreusFixture.settings(widget, ["visualiser": .bool(true), "size": .number(run.size)])
-        var bar = VitreusFixture.bar(monitor)
-        bar.style.fullWidth = run.fullWidth
+        let bar = VitreusFixture.bar(monitor)
         VitreusFixture.show(widget, on: monitor, bar: bar)
         let notch = try Self.notch(of: monitor)
         let button = try VitreusFixture.frame(widget, key: "title-button")

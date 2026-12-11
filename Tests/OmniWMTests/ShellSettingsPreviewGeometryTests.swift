@@ -7,27 +7,7 @@ import XCTest
 
 @MainActor
 final class ShellSettingsPreviewGeometryTests: XCTestCase {
-    func testNotchedDisplayUsesItsWidthAndAllFourFullWidthZones() async throws {
-        let config = try fixture()
-        let monitor = monitor()
-        let settings = settings()
-        let positions: [(WorkspaceBarFullWidthNotchMode, Int, Int)] = [
-            (.rightOfNotch, 868, 896), (.leftOfNotch, 684, 712),
-            (.splitAroundNotch, 712, 868), (.moveBelowMenuBar, 776, 804)
-        ]
-        for (mode, first, second) in positions {
-            settings.fullWidthNotchMode = mode
-            let image = try await ShellSettingsPreview.render(request(config, settings: settings, monitor: monitor))
-            XCTAssertEqual(image.width, 1600, mode.rawValue)
-            XCTAssertEqual(image.height, 32, mode.rawValue)
-            XCTAssertEqual(try columns(of: [255, 0, 0, 255], in: image), Array(4 ..< 24), mode.rawValue)
-            XCTAssertEqual(try columns(of: [0, 255, 0, 255], in: image), Array(first ..< first + 20), mode.rawValue)
-            XCTAssertEqual(try columns(of: [0, 0, 255, 255], in: image), Array(second ..< second + 20), mode.rawValue)
-            XCTAssertEqual(try columns(of: [255, 255, 0, 255], in: image), Array(1576 ..< 1596), mode.rawValue)
-        }
-    }
-
-    func testVerticalDisplayUsesItsVisibleHeightAsTheBarLength() async throws {
+    func testVerticalDisplayFitsTheBarToItsWidgets() async throws {
         let config = try fixture()
         let monitor = monitor()
         let settings = settings()
@@ -37,7 +17,7 @@ final class ShellSettingsPreviewGeometryTests: XCTestCase {
             XCTAssertTrue(request.style.vertical)
             let image = try await ShellSettingsPreview.render(request)
             XCTAssertEqual(image.width, 32)
-            XCTAssertEqual(image.height, 956)
+            XCTAssertEqual(image.height, 80)
         }
     }
 
@@ -46,7 +26,6 @@ final class ShellSettingsPreviewGeometryTests: XCTestCase {
         config.center = []
         config.trailing = []
         let settings = settings()
-        settings.fullWidth = false
         settings.height = 60
         settings.notchMode = .fillLeftOfNotch
         let request = request(config, settings: settings, monitor: monitor())
@@ -60,23 +39,21 @@ final class ShellSettingsPreviewGeometryTests: XCTestCase {
         let config = try fixture()
         let settings = settings()
         let style = ShellSettingsPreview.style(settings: settings, config: config)
-        for fullWidth in [false, true] {
-            let request = ShellSettingsPreview.Request(
-                config: config, surface: .bar, style: style, scale: 1, dark: false,
-                fullWidth: fullWidth, sourceGeneration: 0
-            )
-            XCTAssertNil(request.display)
-            let image = try await ShellSettingsPreview.render(request)
-            XCTAssertEqual(image.width, fullWidth ? 960 : 112)
-            XCTAssertEqual(image.height, 32)
-            let first = fullWidth ? 456 : 32
-            let second = fullWidth ? 484 : 60
-            let last = fullWidth ? 936 : 88
-            XCTAssertEqual(try columns(of: [255, 0, 0, 255], in: image), Array(4 ..< 24))
-            XCTAssertEqual(try columns(of: [0, 255, 0, 255], in: image), Array(first ..< first + 20))
-            XCTAssertEqual(try columns(of: [0, 0, 255, 255], in: image), Array(second ..< second + 20))
-            XCTAssertEqual(try columns(of: [255, 255, 0, 255], in: image), Array(last ..< last + 20))
-        }
+        let request = ShellSettingsPreview.Request(
+            config: config, surface: .bar, style: style, scale: 1, dark: false,
+            sourceGeneration: 0
+        )
+        XCTAssertNil(request.display)
+        let image = try await ShellSettingsPreview.render(request)
+        XCTAssertEqual(image.width, 112)
+        XCTAssertEqual(image.height, 32)
+        let first = 32
+        let second = 60
+        let last = 88
+        XCTAssertEqual(try columns(of: [255, 0, 0, 255], in: image), Array(4 ..< 24))
+        XCTAssertEqual(try columns(of: [0, 255, 0, 255], in: image), Array(first ..< first + 20))
+        XCTAssertEqual(try columns(of: [0, 0, 255, 255], in: image), Array(second ..< second + 20))
+        XCTAssertEqual(try columns(of: [255, 255, 0, 255], in: image), Array(last ..< last + 20))
     }
 
     private func fixture(responsive: Bool = false) throws -> ShellConfig {
@@ -100,7 +77,6 @@ final class ShellSettingsPreviewGeometryTests: XCTestCase {
 
     private func settings() -> WorkspaceBarSettings {
         let settings = WorkspaceBarSettings()
-        settings.fullWidth = true
         settings.position = .overlappingMenuBar
         settings.height = 32
         settings.transparentBackground = true
@@ -122,7 +98,7 @@ final class ShellSettingsPreviewGeometryTests: XCTestCase {
         ShellSettingsPreview.Request(
             config: config, surface: .bar,
             style: ShellSettingsPreview.style(settings: settings, config: config, monitor: monitor),
-            scale: 1, dark: false, fullWidth: false, sourceGeneration: 0,
+            scale: 1, dark: false, sourceGeneration: 0,
             display: ShellSettingsPreview.display(settings: settings, config: config, monitor: monitor)
         )
     }

@@ -72,7 +72,7 @@ public enum IPCCommandArgumentKind: String, Codable, CaseIterable, Equatable, Se
         case .layout:
             "<default|niri|dwindle>"
         case .paletteMode:
-            "<windows|menu|clipboard|commands|applications|files>"
+            "<windows|menu|commands|applications|files>"
         case .resizeAxis:
             "<horizontal|vertical>"
         case .resizeOperation:

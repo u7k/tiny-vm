@@ -207,7 +207,6 @@ final class ShellSettingsPanelCacheTests: XCTestCase {
             style: .init(),
             scale: 1,
             dark: false,
-            fullWidth: false,
             sourceGeneration: 0
         )
     }

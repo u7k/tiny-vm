@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
-// Modified by TinyVM on 2026-12-07.
+// Modified by tinyvm on 2026-12-07.
 
 import AppKit
 @testable import OmniWM
@@ -8,7 +8,7 @@ import XCTest
 
 @MainActor
 final class StatusMenuPanelTests: XCTestCase {
-    func testQuickMenuReflectsAndChangesSettings() {
+    func testQuickMenuReflectsAndChangesSettings() throws {
         let fixture = makeFixture()
         defer { fixture.cleanup() }
         let model = fixture.model
@@ -18,20 +18,39 @@ final class StatusMenuPanelTests: XCTestCase {
             hiddenBarController: HiddenBarController(settings: model.settings)
         )
         let menu = status.makeQuickMenu(model: model)
-        XCTAssertEqual(menu.items.count, 13)
-        XCTAssertTrue(menu.items[9].isSeparatorItem)
-        XCTAssertEqual(menu.items.suffix(3).map(\.title), [
-            StatusMenuItem.settings.title + "…", StatusMenuItem.appRules.title + "…", String(localized: "Quit TinyVM")
+        XCTAssertEqual(menu.items.map(\.title), [
+            "tinyvm", "Enabled", "", "Quick Settings",
+            StatusMenuItem.settings.title + "…", StatusMenuItem.appRules.title + "…", "", String(localized: "Quit")
         ])
-        for row in menu.items.prefix(9) {
+        XCTAssertTrue(menu.items[0].isSectionHeader)
+        XCTAssertTrue(menu.items[2].isSeparatorItem)
+        XCTAssertTrue(menu.items[6].isSeparatorItem)
+        XCTAssertEqual(menu.items[1].state, .on)
+        menu.performActionForItem(at: 1)
+        XCTAssertFalse(fixture.controller.desiredEnabled)
+        let disabled = status.makeQuickMenu(model: model)
+        XCTAssertEqual(disabled.items[1].title, "Disabled")
+        XCTAssertEqual(disabled.items[1].state, .off)
+        XCTAssertTrue(disabled.items[1].isEnabled)
+        disabled.performActionForItem(at: 1)
+        XCTAssertTrue(fixture.controller.desiredEnabled)
+        let reenabled = status.makeQuickMenu(model: model)
+        XCTAssertEqual(reenabled.items[1].state, .on)
+        reenabled.performActionForItem(at: 1)
+
+        let submenu = try XCTUnwrap(menu.items[3].submenu)
+        let controls = StatusMenuControl.allCases.filter { $0 != .hiddenBarEnabled }
+        XCTAssertEqual(submenu.items.map(\.title), controls.map(\.label))
+        for row in submenu.items {
             XCTAssertNil(row.image)
             XCTAssertFalse(row.toolTip?.isEmpty ?? true)
         }
         let initial = model.settings.borders.enabled
-        XCTAssertEqual(menu.items[0].state, initial ? .on : .off)
-        menu.performActionForItem(at: 0)
+        XCTAssertEqual(submenu.items[0].state, initial ? .on : .off)
+        submenu.performActionForItem(at: 0)
         XCTAssertEqual(model.settings.borders.enabled, !initial)
-        XCTAssertEqual(status.makeQuickMenu(model: model).items[0].state, initial ? .off : .on)
+        let refreshed = try XCTUnwrap(status.makeQuickMenu(model: model).items[3].submenu)
+        XCTAssertEqual(refreshed.items[0].state, initial ? .off : .on)
     }
 
     func testQuitLeavesMenuActionTaskBeforeEnteringAppKitTermination() async {
@@ -413,7 +432,6 @@ private final class StatusMenuPanelFixture {
         )
         controller = WMController(
             settings: settings,
-            clipboardHistoryDirectory: root.appendingPathComponent("clipboard"),
             diagnosticsDirectory: root.appendingPathComponent("diagnostics")
         )
         model = StatusMenuModel(settings: settings, controller: controller)

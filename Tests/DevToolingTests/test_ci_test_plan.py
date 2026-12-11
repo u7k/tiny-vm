@@ -65,7 +65,7 @@ class CITestPlanTests(unittest.TestCase):
 
     def test_pushes_and_app_changes_run_every_group(self):
         self.assertEqual(self.plan("README.md", event="push"), plan_module.full(self.root))
-        self.assertEqual(self.plan("Sources/OmniWM/App/A.swift"), plan_module.full(self.root))
+        self.assertEqual(self.plan("Sources/App/Lifecycle/A.swift"), plan_module.full(self.root))
         self.assertEqual(self.plan("Scripts/lib/x.py"), plan_module.full(self.root))
         self.assertEqual(self.plan("Tests/OmniWMTests/AlphaTests.swift", "Package.swift"), plan_module.full(self.root))
         self.assertEqual(self.plan("Tests/OmniWMTests/Fixtures/a.json"), plan_module.full(self.root))

@@ -26,13 +26,13 @@ final class CommandPaletteCommandSearchTests: XCTestCase {
     func testBuildIncludesAllCatalogActionsAndUsesCurrentShortcutBindings() throws {
         let controller = makeController()
         let binding = KeyBinding(keyCode: UInt32(kVK_ANSI_Z), modifiers: UInt32(controlKey | optionKey))
-        controller.settings.updateBinding(for: "openCommandPalette", newBinding: binding)
+        controller.settings.updateBinding(for: "focusPrevious", newBinding: binding)
 
         let items = CommandPaletteSearch.buildCommandItems(from: controller)
         XCTAssertEqual(Set(items.map(\.id)), Set(ActionCatalog.allSpecs().map(\.id)))
         XCTAssertEqual(items.count, ActionCatalog.allSpecs().count)
 
-        let configured = try XCTUnwrap(items.first { $0.id == "openCommandPalette" })
+        let configured = try XCTUnwrap(items.first { $0.id == "focusPrevious" })
         XCTAssertEqual(configured.shortcut, binding.displayString)
         XCTAssertTrue(configured.shortcutSearchTerms.contains(
             ActionCatalog.normalizedSearchTerm(binding.displayString)
@@ -71,7 +71,7 @@ final class CommandPaletteCommandSearchTests: XCTestCase {
     func testSearchFindsCatalogMetadataCategoryLayoutAndConfiguredShortcut() {
         let controller = makeController()
         let binding = KeyBinding(keyCode: UInt32(kVK_ANSI_Z), modifiers: UInt32(controlKey | optionKey))
-        controller.settings.updateBinding(for: "openCommandPalette", newBinding: binding)
+        controller.settings.updateBinding(for: "focusPrevious", newBinding: binding)
         let items = CommandPaletteSearch.buildCommandItems(from: controller)
 
         XCTAssertTrue(CommandPaletteSearch.filterCommandItems(items, query: "adjacent monitor")
@@ -81,7 +81,7 @@ final class CommandPaletteCommandSearchTests: XCTestCase {
         XCTAssertTrue(CommandPaletteSearch.filterCommandItems(items, query: "dwindle")
             .contains { $0.id == "moveColumn.up" })
         XCTAssertTrue(CommandPaletteSearch.filterCommandItems(items, query: binding.humanReadableString)
-            .contains { $0.id == "openCommandPalette" })
+            .contains { $0.id == "focusPrevious" })
         XCTAssertTrue(CommandPaletteSearch.filterCommandItems(items, query: "not-a-real-command-phrase").isEmpty)
     }
 

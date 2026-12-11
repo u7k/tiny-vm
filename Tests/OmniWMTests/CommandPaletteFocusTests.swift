@@ -133,15 +133,15 @@ final class CommandPaletteFocusTests: XCTestCase {
         let panel = try await showAndWaitForEditing(fixture)
         let compactFrame = panel.frame
 
-        fixture.palette.selectMode(.clipboard)
+        fixture.palette.selectMode(.commands)
         fixture.layout()
 
-        XCTAssertEqual(fixture.palette.selectedMode, .clipboard)
+        XCTAssertEqual(fixture.palette.selectedMode, .commands)
         XCTAssertTrue(fixture.palette.isExpanded)
         XCTAssertGreaterThan(panel.frame.height, compactFrame.height + 200)
         XCTAssertEqual(panel.frame.maxY, compactFrame.maxY)
-        try fixture.insertText("clipboard")
-        XCTAssertEqual(fixture.palette.searchText, "clipboard")
+        try fixture.insertText("query")
+        XCTAssertEqual(fixture.palette.searchText, "query")
     }
 
     func testResizedExpandedPaletteKeepsPlacementAcrossReopen() async throws {
@@ -149,7 +149,7 @@ final class CommandPaletteFocusTests: XCTestCase {
         defer { fixture.cleanup() }
         let panel = try await showAndWaitForEditing(fixture)
 
-        fixture.palette.selectMode(.clipboard)
+        fixture.palette.selectMode(.commands)
         fixture.layout()
         let initialFrame = panel.frame
         let requestedFrame = panel.constrainFrameRect(
@@ -180,7 +180,7 @@ final class CommandPaletteFocusTests: XCTestCase {
         XCTAssertEqual(reopenedPanel.frame.width, resizedFrame.width)
         XCTAssertEqual(reopenedPanel.frame.maxY, resizedFrame.maxY)
 
-        fixture.palette.selectMode(.clipboard)
+        fixture.palette.selectMode(.commands)
         fixture.layout()
         XCTAssertTrue(fixture.palette.isExpanded)
         XCTAssertEqual(reopenedPanel.frame.minX, resizedFrame.minX)
@@ -241,7 +241,7 @@ final class CommandPaletteFocusTests: XCTestCase {
         }
         defer { fixture.cleanup() }
         let panel = try await showAndWaitForEditing(fixture)
-        for mode in [CommandPaletteMode.clipboard, .windows, .commands, .menu] {
+        for mode in [CommandPaletteMode.commands, .windows, .menu] {
             XCTAssertTrue(panel.makeFirstResponder(nil))
             fixture.palette.selectedMode = mode
             fixture.layout()
@@ -252,7 +252,7 @@ final class CommandPaletteFocusTests: XCTestCase {
     }
 
     func testRequestedModeOpensSwitchesAndClosesPalette() throws {
-        let fixture = CommandPaletteFocusFixture(initialMode: .clipboard)
+        let fixture = CommandPaletteFocusFixture(initialMode: .commands)
         defer { fixture.cleanup() }
 
         _ = try fixture.show(mode: .windows)
@@ -272,205 +272,6 @@ final class CommandPaletteFocusTests: XCTestCase {
         fixture.palette.toggle(wmController: fixture.controller)
         XCTAssertTrue(fixture.palette.isVisible)
         XCTAssertEqual(fixture.palette.selectedMode, .commands)
-    }
-
-    func testArrowKeysNavigateBeforeAnyMouseInteraction() async throws {
-        let fixture = CommandPaletteFocusFixture(initialMode: .clipboard)
-        defer { fixture.cleanup() }
-        let panel = try await showAndWaitForEditing(fixture)
-        let first = try XCTUnwrap(fixture.palette.filteredClipboardItems.first)
-        let last = try XCTUnwrap(fixture.palette.filteredClipboardItems.last)
-        XCTAssertEqual(fixture.palette.selectedItemID, .clipboard(first.id))
-
-        try sendKey(keyCode: 125, characters: "\u{F701}", to: panel)
-        XCTAssertEqual(fixture.palette.selectedItemID, .clipboard(last.id))
-        try sendKey(keyCode: 126, characters: "\u{F700}", to: panel)
-        XCTAssertEqual(fixture.palette.selectedItemID, .clipboard(first.id))
-
-        try fixture.insertText("typed")
-        XCTAssertEqual(fixture.palette.searchText, "typed")
-    }
-
-    func testMarkedTextKeepsClipboardNavigationAndSelectionInTextEditor() async throws {
-        var copyCount = 0
-        let fixture = CommandPaletteFocusFixture(initialMode: .clipboard) { environment in
-            environment.copyClipboardItem = { _, _ in
-                copyCount += 1
-                return true
-            }
-        }
-        defer { fixture.cleanup() }
-        let panel = try await showAndWaitForEditing(fixture)
-        let editor = try XCTUnwrap(panel.firstResponder as? NSTextView)
-        let selection = fixture.palette.selectedItemID
-
-        editor.setMarkedText(
-            "候",
-            selectedRange: NSRange(location: 1, length: 0),
-            replacementRange: NSRange(location: NSNotFound, length: 0)
-        )
-        XCTAssertTrue(editor.hasMarkedText())
-        try sendKey(keyCode: 125, characters: "\u{F701}", to: panel)
-        XCTAssertEqual(fixture.palette.selectedItemID, selection)
-
-        editor.setMarkedText(
-            "候",
-            selectedRange: NSRange(location: 1, length: 0),
-            replacementRange: NSRange(location: NSNotFound, length: 0)
-        )
-        XCTAssertTrue(editor.hasMarkedText())
-        try sendKey(keyCode: 36, characters: "\r", to: panel)
-        XCTAssertTrue(fixture.palette.isVisible)
-        XCTAssertEqual(copyCount, 0)
-
-        editor.setMarkedText(
-            "候",
-            selectedRange: NSRange(location: 1, length: 0),
-            replacementRange: NSRange(location: NSNotFound, length: 0)
-        )
-        try sendKey(keyCode: 53, characters: "\u{1B}", to: panel)
-        XCTAssertTrue(fixture.palette.isVisible)
-
-        editor.setMarkedText(
-            "候",
-            selectedRange: NSRange(location: 1, length: 0),
-            replacementRange: NSRange(location: NSNotFound, length: 0)
-        )
-        try sendKey(keyCode: 48, characters: "\t", to: panel)
-        XCTAssertEqual(fixture.palette.selectedMode, .clipboard)
-    }
-
-    func testClipboardReturnCopiesSelectedItem() async throws {
-        var copiedIDs: [UUID] = []
-        let copied = expectation(description: "Selected clipboard item was copied")
-        let fixture = CommandPaletteFocusFixture(initialMode: .clipboard) { environment in
-            environment.copyClipboardItem = { _, id in
-                copiedIDs.append(id)
-                copied.fulfill()
-                return true
-            }
-        }
-        defer { fixture.cleanup() }
-        let panel = try await showAndWaitForEditing(fixture)
-        fixture.palette.selectMode(.clipboard)
-        let selected = try XCTUnwrap(fixture.palette.filteredClipboardItems.dropFirst().first)
-        XCTAssertEqual(selected.title, "Beta")
-        fixture.palette.selectedItemID = .clipboard(selected.id)
-
-        try sendKey(keyCode: 36, characters: "\r", to: panel)
-        await fulfillment(of: [copied], timeout: failureBound)
-        XCTAssertEqual(copiedIDs, [selected.id])
-        XCTAssertFalse(fixture.palette.isVisible)
-    }
-
-    func testClipboardChangesReloadSelectedPreviewAndUnsubscribeOnDismiss() async throws {
-        let first = ClipboardPaletteItem(
-            id: UUID(), title: "First", subtitle: "", kind: .text, sourceBundleIdentifier: nil,
-            lastCopiedAt: .distantPast, numberOfCopies: 1, byteCount: 5
-        )
-        let second = ClipboardPaletteItem(
-            id: UUID(), title: "Second", subtitle: "", kind: .text, sourceBundleIdentifier: nil,
-            lastCopiedAt: .distantPast, numberOfCopies: 1, byteCount: 6
-        )
-        let firstPreview = expectation(description: "First selected item preview loaded")
-        let secondPreview = expectation(description: "New selected item preview loaded")
-        var observer: (@MainActor @Sendable ([ClipboardPaletteItem]) -> Void)?
-        let fixture = CommandPaletteFocusFixture(initialMode: .clipboard) { environment in
-            environment.clipboardItems = { _ in [first] }
-            environment.observeClipboardItems = { _, callback in observer = callback }
-            environment.clipboardItemPreview = { _, id in
-                if id == first.id {
-                    firstPreview.fulfill()
-                    return .text("First full text")
-                }
-                secondPreview.fulfill()
-                return .text("Second full text")
-            }
-        }
-        defer { fixture.cleanup() }
-        _ = try fixture.show()
-        await fulfillment(of: [firstPreview], timeout: failureBound)
-        XCTAssertEqual(fixture.palette.clipboardPreview, .text("First full text"))
-
-        observer?([second])
-        await fulfillment(of: [secondPreview], timeout: failureBound)
-        XCTAssertEqual(fixture.palette.selectedItemID, .clipboard(second.id))
-        XCTAssertEqual(fixture.palette.clipboardPreview, .text("Second full text"))
-
-        fixture.palette.toggle(wmController: fixture.controller)
-        XCTAssertNil(observer)
-    }
-
-    func testClipboardDisableWhileOpenClearsModeAndRejectsEdits() throws {
-        let item = ClipboardPaletteItem(
-            id: UUID(), title: "Saved", subtitle: "", kind: .text, sourceBundleIdentifier: nil,
-            lastCopiedAt: .distantPast, numberOfCopies: 1, byteCount: 5
-        )
-        var historyEnabled = true
-        var observer: (@MainActor @Sendable ([ClipboardPaletteItem]) -> Void)?
-        var mutationCalls = 0
-        let fixture = CommandPaletteFocusFixture(initialMode: .clipboard) { environment in
-            environment.clipboardItems = { _ in [item] }
-            environment.isClipboardHistoryEnabled = { _ in historyEnabled }
-            environment.observeClipboardItems = { _, callback in observer = callback }
-            environment.setClipboardItemPinned = { _, _, _ in
-                mutationCalls += 1
-                return []
-            }
-            environment.deleteClipboardItem = { _, _ in
-                mutationCalls += 1
-                return []
-            }
-            environment.confirmClearClipboardHistory = {
-                mutationCalls += 1
-                return true
-            }
-        }
-        defer { fixture.cleanup() }
-        _ = try fixture.show()
-        XCTAssertEqual(fixture.palette.selectedItemID, .clipboard(item.id))
-
-        historyEnabled = false
-        observer?([])
-
-        XCTAssertFalse(fixture.palette.isClipboardHistoryEnabled)
-        XCTAssertTrue(fixture.palette.clipboardItems.isEmpty)
-        XCTAssertNil(fixture.palette.selectedItemID)
-        XCTAssertNil(fixture.palette.clipboardPreview)
-        fixture.palette.setClipboardItemPinned(true, id: item.id)
-        fixture.palette.deleteClipboardItem(item.id)
-        fixture.palette.clearClipboardHistory()
-        XCTAssertEqual(mutationCalls, 0)
-    }
-
-    func testClipboardClearFailureKeepsItemsAndShowsError() async throws {
-        enum ClearFailure: Error { case saveFailed }
-        let failed = expectation(description: "Clipboard clear failed")
-        var resignKey: (() -> Void)?
-        let fixture = CommandPaletteFocusFixture(initialMode: .clipboard) { environment in
-            environment.confirmClearClipboardHistory = {
-                resignKey?()
-                return true
-            }
-            environment.clearClipboardHistory = { _ in
-                failed.fulfill()
-                throw ClearFailure.saveFailed
-            }
-        }
-        defer { fixture.cleanup() }
-        _ = try fixture.show()
-        fixture.palette.selectMode(.clipboard)
-        let itemCount = fixture.palette.clipboardItems.count
-        resignKey = { fixture.palette.windowDidResignKey(Notification(name: NSWindow.didResignKeyNotification)) }
-
-        fixture.palette.clearClipboardHistory()
-        await fulfillment(of: [failed], timeout: failureBound)
-        XCTAssertTrue(fixture.palette.isVisible)
-        XCTAssertTrue(fixture.palette.isExpanded)
-        XCTAssertEqual(fixture.palette.clipboardItems.count, itemCount)
-        XCTAssertEqual(fixture.palette.clipboardStatusText, "Could not clear clipboard history.")
-        resignKey?()
-        XCTAssertFalse(fixture.palette.isVisible)
     }
 
     func testCommandSelectionRunsThroughDispatcherAndDismisses() throws {
@@ -510,83 +311,6 @@ final class CommandPaletteFocusTests: XCTestCase {
 
         XCTAssertTrue(dispatched.isEmpty)
         XCTAssertTrue(fixture.palette.isVisible)
-    }
-
-    func testSelectingPaletteToggleClosesWithoutReopening() throws {
-        var dispatched: [HotkeyCommand] = []
-        let fixture = CommandPaletteFocusFixture { environment in
-            environment.performCommand = { _, command in
-                dispatched.append(command)
-                return .executed
-            }
-        }
-        defer { fixture.cleanup() }
-        _ = try fixture.show()
-
-        fixture.palette.selectMode(.commands)
-        fixture.palette.selectedItemID = .command("openCommandPalette")
-        fixture.palette.selectCurrent()
-
-        XCTAssertFalse(fixture.palette.isVisible)
-        XCTAssertTrue(dispatched.isEmpty)
-    }
-
-    func testSelectingPaletteModeCommandClearsQueryAndSwitchesModeInPlace() throws {
-        var dispatched: [HotkeyCommand] = []
-        let fixture = CommandPaletteFocusFixture { environment in
-            environment.performCommand = { _, command in
-                dispatched.append(command)
-                return .executed
-            }
-        }
-        defer { fixture.cleanup() }
-        _ = try fixture.show()
-
-        fixture.palette.selectMode(.commands)
-        fixture.palette.searchText = "clipboard"
-        fixture.palette.selectedItemID = .command("openCommandPalette.clipboard")
-        fixture.palette.selectCurrent()
-
-        XCTAssertTrue(fixture.palette.isVisible)
-        XCTAssertEqual(fixture.palette.selectedMode, .clipboard)
-        XCTAssertEqual(fixture.palette.searchText, "")
-        XCTAssertEqual(fixture.palette.filteredClipboardItems.map(\.title), ["Alpha", "Beta"])
-        XCTAssertTrue(dispatched.isEmpty)
-    }
-
-    func testSelectingLauncherModeCommandStartsWithEmptyQuery() throws {
-        for mode in [CommandPaletteMode.applications, .files] {
-            var submittedQueries: [String] = []
-            let fixture = CommandPaletteFocusFixture { environment in
-                environment.submitApplicationSearch = { _, query, _, _, _ in submittedQueries.append(query) }
-                environment.submitFileSearch = { _, query, _, _, _ in submittedQueries.append(query) }
-            }
-            defer { fixture.cleanup() }
-            _ = try fixture.show(mode: .commands)
-
-            fixture.palette.searchText = mode.rawValue
-            fixture.palette.selectedItemID = .command("openCommandPalette.\(mode.rawValue)")
-            fixture.palette.selectCurrent()
-
-            XCTAssertTrue(fixture.palette.isVisible)
-            XCTAssertEqual(fixture.palette.selectedMode, mode)
-            XCTAssertEqual(submittedQueries, [""])
-        }
-    }
-
-    func testSelectingCurrentPaletteModeCommandKeepsQueryAndStaysOpen() throws {
-        let fixture = CommandPaletteFocusFixture()
-        defer { fixture.cleanup() }
-        _ = try fixture.show(mode: .commands)
-
-        fixture.palette.searchText = "commands"
-        fixture.palette.selectedItemID = .command("openCommandPalette.commands")
-        fixture.palette.selectCurrent()
-
-        XCTAssertTrue(fixture.palette.isVisible)
-        XCTAssertEqual(fixture.palette.selectedMode, .commands)
-        XCTAssertEqual(fixture.palette.searchText, "commands")
-        XCTAssertEqual(fixture.palette.selectedItemID, .command("openCommandPalette.commands"))
     }
 
     func testCommandWaitsForCapturedAppAndWindowFocus() {
@@ -733,181 +457,6 @@ final class CommandPaletteFocusTests: XCTestCase {
         XCTAssertTrue(presentedMessages.isEmpty)
     }
 
-    func testClipboardPasteWaitsForExpectedAppAndWindowAndCancelPreventsLatePaste() async {
-        let fixture = CommandPaletteFocusFixture()
-        defer { fixture.cleanup() }
-        let app = NSRunningApplication.current
-        let itemID = UUID()
-        var frontmostApp: NSRunningApplication?
-        var focusedWindowID: CGWindowID?
-        var ownWindowKey = true
-        var focusedInputPID: pid_t?
-        var pasteCount = 0
-        var copyCount = 0
-        var readyExpectation: XCTestExpectation?
-        var environment = CommandPaletteEnvironment()
-        environment.runningApplication = { pid in pid == app.processIdentifier ? app : nil }
-        environment.frontmostApplication = {
-            readyExpectation?.fulfill()
-            readyExpectation = nil
-            return frontmostApp
-        }
-        environment.focusedWindowID = { _ in focusedWindowID }
-        environment.isOwnWindowKey = { ownWindowKey }
-        environment.focusedInputProcessIdentifier = { focusedInputPID }
-        environment.copyClipboardItem = { _, _ in
-            copyCount += 1
-            return true
-        }
-        environment.isAccessibilityTrusted = { true }
-        environment.isSecureInputActive = { false }
-        environment.isLockScreenActive = { _ in false }
-        environment.postPasteShortcut = {
-            pasteCount += 1
-            return true
-        }
-        let focusSession = CommandPaletteFocusSession(environment: environment)
-        let executor = CommandPaletteActionExecutor(environment: environment, focusSession: focusSession)
-        let focusTarget = CommandPaletteFocusTarget(
-            app: .init(app: app), focusedWindow: nil, focusedWindowID: 42
-        )
-        let pasteTarget = CommandPaletteClipboardPasteTarget(focusTarget: focusTarget, expectedWindowId: 42)
-
-        let firstReady = expectation(description: "First paste is waiting for focus")
-        readyExpectation = firstReady
-        executor.perform(.pasteClipboard(fixture.controller, itemID, pasteTarget, false))
-        await fulfillment(of: [firstReady], timeout: failureBound)
-        XCTAssertEqual(copyCount, 1)
-        XCTAssertEqual(pasteCount, 0)
-
-        frontmostApp = app
-        executor.applicationActivated(pid: app.processIdentifier)
-        XCTAssertEqual(pasteCount, 0)
-        focusedWindowID = 42
-        executor.focusedWindowChanged(pid: app.processIdentifier)
-        XCTAssertEqual(pasteCount, 0)
-        ownWindowKey = false
-        executor.focusedWindowChanged(pid: app.processIdentifier)
-        XCTAssertEqual(pasteCount, 0)
-        focusedInputPID = app.processIdentifier
-        executor.focusedWindowChanged(pid: app.processIdentifier)
-        XCTAssertEqual(pasteCount, 1)
-
-        frontmostApp = nil
-        focusedWindowID = nil
-        ownWindowKey = true
-        focusedInputPID = nil
-        let secondReady = expectation(description: "Second paste is waiting for focus")
-        readyExpectation = secondReady
-        executor.perform(.pasteClipboard(fixture.controller, itemID, pasteTarget, false))
-        await fulfillment(of: [secondReady], timeout: failureBound)
-        XCTAssertEqual(copyCount, 2)
-        executor.cancelPendingCommand()
-        frontmostApp = app
-        focusedWindowID = 42
-        executor.applicationActivated(pid: app.processIdentifier)
-        executor.focusedWindowChanged(pid: app.processIdentifier)
-        XCTAssertEqual(pasteCount, 1)
-    }
-
-    func testPasteWithoutWindowTargetCopiesWithoutSendingShortcut() async {
-        let fixture = CommandPaletteFocusFixture()
-        defer { fixture.cleanup() }
-        let app = NSRunningApplication.current
-        let copied = expectation(description: "Clipboard item copied")
-        var pasteCount = 0
-        var environment = CommandPaletteEnvironment()
-        environment.runningApplication = { pid in pid == app.processIdentifier ? app : nil }
-        environment.frontmostApplication = { app }
-        environment.copyClipboardItem = { _, _ in
-            copied.fulfill()
-            return true
-        }
-        environment.isAccessibilityTrusted = { true }
-        environment.isSecureInputActive = { false }
-        environment.isLockScreenActive = { _ in false }
-        environment.postPasteShortcut = {
-            pasteCount += 1
-            return true
-        }
-        let focusSession = CommandPaletteFocusSession(environment: environment)
-        let executor = CommandPaletteActionExecutor(environment: environment, focusSession: focusSession)
-        executor.perform(.pasteClipboard(fixture.controller, UUID(), nil, false))
-        await fulfillment(of: [copied], timeout: failureBound)
-        XCTAssertEqual(pasteCount, 0)
-        executor.focusedWindowChanged(pid: app.processIdentifier)
-        XCTAssertEqual(pasteCount, 0)
-    }
-
-    func testSecureInputBlocksClipboardPasteAfterCopy() async {
-        let fixture = CommandPaletteFocusFixture()
-        defer { fixture.cleanup() }
-        let copied = expectation(description: "Clipboard item copied before secure input check")
-        let awaitingFocus = expectation(description: "Paste waits for target focus")
-        let app = NSRunningApplication.current
-        var frontmostApp: NSRunningApplication?
-        var readyExpectation: XCTestExpectation? = awaitingFocus
-        var secureInputChecks = 0
-        var pasteCount = 0
-        var environment = CommandPaletteEnvironment()
-        environment.runningApplication = { pid in pid == app.processIdentifier ? app : nil }
-        environment.frontmostApplication = {
-            readyExpectation?.fulfill()
-            readyExpectation = nil
-            return frontmostApp
-        }
-        environment.focusedWindowID = { _ in 42 }
-        environment.isOwnWindowKey = { false }
-        environment.focusedInputProcessIdentifier = { app.processIdentifier }
-        environment.copyClipboardItem = { _, _ in
-            copied.fulfill()
-            return true
-        }
-        environment.isSecureInputActive = {
-            secureInputChecks += 1
-            return secureInputChecks > 1
-        }
-        environment.isAccessibilityTrusted = { true }
-        environment.isLockScreenActive = { _ in false }
-        environment.postPasteShortcut = {
-            pasteCount += 1
-            return true
-        }
-        let focusSession = CommandPaletteFocusSession(environment: environment)
-        let executor = CommandPaletteActionExecutor(environment: environment, focusSession: focusSession)
-        let focusTarget = CommandPaletteFocusTarget(app: .init(app: app), focusedWindow: nil, focusedWindowID: 42)
-        let pasteTarget = CommandPaletteClipboardPasteTarget(focusTarget: focusTarget, expectedWindowId: 42)
-
-        executor.perform(.pasteClipboard(fixture.controller, UUID(), pasteTarget, false))
-        await fulfillment(of: [copied, awaitingFocus], timeout: failureBound)
-        XCTAssertEqual(secureInputChecks, 1)
-        XCTAssertEqual(pasteCount, 0)
-        frontmostApp = app
-        executor.applicationActivated(pid: app.processIdentifier)
-        XCTAssertEqual(secureInputChecks, 2)
-        XCTAssertEqual(pasteCount, 0)
-    }
-
-    func testPasteWithoutFormattingUsesPlainTextCopy() async {
-        let fixture = CommandPaletteFocusFixture()
-        defer { fixture.cleanup() }
-        let plainCopied = expectation(description: "Plain text representation copied")
-        var environment = CommandPaletteEnvironment()
-        environment.copyClipboardItem = { _, _ in
-            XCTFail("Formatted copy must not run")
-            return false
-        }
-        environment.copyClipboardItemPlainText = { _, _ in
-            plainCopied.fulfill()
-            return true
-        }
-        let focusSession = CommandPaletteFocusSession(environment: environment)
-        let executor = CommandPaletteActionExecutor(environment: environment, focusSession: focusSession)
-
-        executor.perform(.pasteClipboard(fixture.controller, UUID(), nil, true))
-        await fulfillment(of: [plainCopied], timeout: failureBound)
-    }
-
     private func showAndWaitForEditing(_ fixture: CommandPaletteFocusFixture) async throws -> NSPanel {
         let panel = try fixture.show()
         let editing = expectation(description: "Search becomes the first responder")
@@ -962,7 +511,6 @@ final class CommandPaletteFocusFixture {
         settings.commandPaletteLastMode = initialMode
         controller = WMController(
             settings: settings,
-            clipboardHistoryDirectory: root.appendingPathComponent("clipboard"),
             diagnosticsDirectory: root.appendingPathComponent("diagnostics"),
             windowFocusOperations: WindowFocusOperations(
                 activateApp: { _ in },
@@ -973,21 +521,6 @@ final class CommandPaletteFocusFixture {
         var environment = CommandPaletteEnvironment()
         environment.frontmostApplication = { nil }
         environment.runningApplication = { _ in nil }
-        environment.isClipboardHistoryEnabled = { _ in true }
-        environment.clipboardItems = { _ in
-            ["Alpha", "Beta"].map { title in
-                ClipboardPaletteItem(
-                    id: UUID(),
-                    title: title,
-                    subtitle: "",
-                    kind: .text,
-                    sourceBundleIdentifier: nil,
-                    lastCopiedAt: Date(timeIntervalSince1970: 0),
-                    numberOfCopies: 1,
-                    byteCount: title.utf8.count
-                )
-            }
-        }
         configureEnvironment?(&environment)
         palette = CommandPaletteController(
             motionPolicy: MotionPolicy(animationsEnabled: animationsEnabled),

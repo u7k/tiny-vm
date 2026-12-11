@@ -7,7 +7,7 @@ sidebar:
 
 This reference follows current `main`; features newer than the latest release are marked **Unreleased**.
 
-Complete reference for `settings.toml`, in the file's canonical order. The authoritative schema is [`CanonicalTOMLConfig.swift`](https://github.com/OmniNull/OmniWM/blob/main/Sources/OmniWM/Core/Config/CanonicalTOMLConfig.swift); defaults come from [`SettingsExport.swift`](https://github.com/OmniNull/OmniWM/blob/main/Sources/OmniWM/Core/Config/SettingsExport.swift) and [`BuiltInSettingsDefaults.swift`](https://github.com/OmniNull/OmniWM/blob/main/Sources/OmniWM/Core/Config/BuiltInSettingsDefaults.swift).
+Complete reference for `settings.toml`, in the file's canonical order. The authoritative schema is [`CanonicalTOMLConfig.swift`](https://github.com/OmniNull/OmniWM/blob/main/Sources/Core/Config/CanonicalTOMLConfig.swift); defaults come from [`SettingsExport.swift`](https://github.com/OmniNull/OmniWM/blob/main/Sources/Config/Settings/SettingsExport.swift) and [`BuiltInSettingsDefaults.swift`](https://github.com/OmniNull/OmniWM/blob/main/Sources/Core/Config/BuiltInSettingsDefaults.swift).
 
 :::caution
 The current schema is strict — a missing required key in a version 5 file invalidates the whole file, `hotkeys` may list each action only once (an action left out is unassigned), and an enumerated string key must use one of its listed values (an unknown value rejects the whole file, exactly like a missing key). Conflicting trackpad gesture finger counts under [`gestures`](#gestures), or one mouse button shared by a hotkey, `systemHyperTrigger`, or Overview, reject the whole file too. Edit values in place; see [Configuration](/config/configuration/).
@@ -36,7 +36,7 @@ An absent version identifies a legacy version 0 file, while OmniWM v0.6.4 emitte
 
 ## general
 
-Global switches: hotkeys, Hyper key, default layout, sleep, updates, IPC, animations, interface language, workspace back-and-forth.
+Global switches: hotkeys, Hyper key, default layout, sleep, updates, IPC, animations, workspace back-and-forth.
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -49,8 +49,7 @@ Global switches: hotkeys, Hyper key, default layout, sleep, updates, IPC, animat
 | `ipcEnabled` | boolean | `false` | Enables the IPC server used by `omniwmctl`. |
 | `animationsEnabled` | boolean | `true` | Animates window layout changes and other OmniWM-authored motion. macOS Reduce Motion turns them off regardless of this key. |
 | `animationSpeed` *(optional)* | float | `1.0` | Tiling animation speed multiplier: `2.0` is twice as fast, `0.5` is half as fast. Applies to Niri focus, window/column movement and resizing, Dwindle layout changes, and workspace swipe settling. Values are clamped to `0.25`–`4.0`; nonfinite values use `1.0`. Changes apply to newly started transitions. Direct gesture tracking, inertial scrolling, Overview, and Quake terminal animations keep their own behavior. |
-| `language` *(optional)* | string | unset | Interface language as a packaged localization code, such as `"ja"` or `"sr-Latn"`. Leave it unset to follow macOS. Takes effect the next time OmniWM starts. |
-| `workspaceAutoBackAndForth` *(optional)* | boolean | `false` | When a workspace shortcut or command palette entry targets the workspace you are already on, switch to the previously active workspace instead, like i3's `workspace_auto_back_and_forth`. `omniwmctl` workspace commands are unaffected. Settings > Workspaces > Workspace Switching. |
+| `workspaceAutoBackAndForth` *(optional)* | boolean | `false` | When a workspace shortcut targets the workspace you are already on, switch to the previously active workspace instead, like i3's `workspace_auto_back_and_forth`. `omniwmctl` workspace commands are unaffected. Settings > Workspaces > Workspace Switching. |
 
 ## focus
 
@@ -267,8 +266,6 @@ The per-monitor workspace bar. Per-monitor exceptions live in [`monitorBarOverri
 | `position` | string | `"overlappingMenuBar"` | `overlappingMenuBar`, `belowMenuBar`, `bottom`, `left`, or `right`. Bottom and side placements follow the usable display edge, avoiding a visible Dock. |
 | `notchMode` | string | `"moveBelowMenuBar"` | Notch handling: `off`, `moveBelowMenuBar`, `rightOfNotch`, `splitActiveLeft`, `splitActiveRight`, or `fillLeftOfNotch`. `rightOfNotch` centers the bar without a notch, or places it 8 points to the right of the notch; offsets still apply. `fillLeftOfNotch` fills the menu-bar area left of the notch and covers app menus; without a notch it uses the left half of the menu bar. At Overlapping Menu Bar, this mode overrides `xOffset`, `yOffset`, and `height`: the bar uses the menu-bar height. Below Menu Bar turns it off without changing the saved setting. With `reserveLayoutSpace` on, the bar visible, and `autoHide` off, it reserves any space the bar occupies in the usable frame. For a notched display or visible menu bar (not automatically hidden in System Settings), macOS already reserves the top of the screen and shrinks the usable frame accordingly, so this is only non-zero for a notch-less display with a hidden menu bar. Bottom/left/right ignore notch modes without changing the saved preference. |
 | `notchActiveZoneWidth` | float | `180.0` | Width in points of the active zone around the notch. |
-| `fullWidth` *(optional)* | boolean | `false` | Spans the whole screen edge, with the shell's `leading`, `center` and `trailing` widgets at its start, middle and end (top, middle and bottom on a side bar). `notchMode`, `notchActiveZoneWidth` and the offset along the bar don't apply. With `position = "belowMenuBar"`, it leaves macOS's menu-bar auto-hide preference unchanged. At any other position, an enabled full-width bar sets macOS's **Automatically hide and show the menu bar** to Always on every display, including while automatic hiding or native fullscreen hides the bar. Overlapping the menu bar also places the bar at the screen top, above native menus. Your previous choice returns when the last full-width bar requesting automatic hiding moves below the menu bar, is disabled or hidden with Toggle Workspace Bar, or OmniWM quits normally. A crash can leave automatic hiding active; relaunch OmniWM and move its full-width bars below the menu bar, disable them, or quit normally to restore the saved preference. |
-| `fullWidthNotchMode` *(optional)* | string | `"rightOfNotch"` | Where a full-width bar's `center` widgets go on a display with a notch: `off` (centered under the notch), `moveBelowMenuBar` (the whole bar moves below the menu bar), `rightOfNotch`, `leftOfNotch`, or `splitAroundNotch` (the first half left of the notch, the rest right of it). Bottom/left/right ignore it. |
 | `systemStatsButton` | boolean | `false` | Adds a system stats button to the bar. The button needs the shell's `system-stats` widget in one of the bar's groups. |
 | `deduplicateAppIcons` | boolean | `false` | Collapses repeated icons of the same app within a pill. |
 | `hideEmptyWorkspaces` | boolean | `false` | Hides inactive empty workspaces in the bar and Overview; next/previous navigation skips them. |
@@ -385,18 +382,6 @@ Menu-bar icon concealment (requires macOS 27+ and Full Disk Access).
 
 A [shell profile](/omnishell/configuration/profiles-palettes/#profile-settings) can override `enabled` and `rehideIntervalSeconds` in its own `[hiddenBar]`.
 
-## clipboard
-
-Clipboard history limits. History content itself is stored in the state directory, not in the config file.
-
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `historyEnabled` | boolean | `false` | Enables clipboard history capture. |
-| `maxItems` | integer | `200` | Maximum number of unpinned history entries. |
-| `maxItemBytes` | integer | `8388608` | Maximum size of a single entry (8 MiB). |
-| `maxTotalBytes` | integer | `67108864` | Maximum total history size, including pins (64 MiB). |
-| `ignoredTypes` *(optional)* | string array | `[]` | Exact pasteboard type identifiers that exclude a copy from history. |
-
 ## launcher
 
 The table and all of its keys are optional; omitted keys take the defaults below. Configure these values in **Settings > Launcher**. **Execution Defaults** groups the shell and terminal used by saved entries and CLI tools. Extra app/CLI folders and the custom shell executable are under **Discovery and Advanced Options**. Saved entries are stored in `launcher.entries` and edited through its shared Add/Edit form.
@@ -458,7 +443,7 @@ terminal = "background"
 
 ## quakeTerminal
 
-The drop-down (Quake) terminal. `enabled` and `provider` apply to every provider; the position, size, animation, auto-hide and appearance keys below configure Ghostty. Kitty and foot use their own configuration and the optional [Kitty](#quaketerminalkitty) or [foot](#quaketerminalfoot) overrides.
+The drop-down terminal uses embedded Ghostty.
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -466,54 +451,12 @@ The drop-down (Quake) terminal. `enabled` and `provider` apply to every provider
 | `position` | string | `"center"` | Terminal position: `top`, `bottom`, `left`, `right`, `center`. Edge positions slide in; `center` fades in place. |
 | `widthPercent` | float | `50.0` | Width as a percentage of the monitor's available screen area. |
 | `heightPercent` | float | `50.0` | Height as a percentage of the monitor's available screen area. |
-| `animationDuration` | float | `0.2` | Show/hide animation duration in seconds, for Ghostty and foot. |
+| `animationDuration` | float | `0.2` | Show/hide animation duration in seconds. |
 | `autoHide` | boolean | `false` | Hides the terminal when it loses focus. |
 | `opacity` *(optional)* | float | `1.0` | Terminal background opacity (`0.0`–`1.0`). |
 | `backgroundEffect` | string | `"standardBlur"` | Background material: `standardBlur`, `glassRegular`, `glassClear`. |
 | `backgroundBlurRadius` *(optional)* | integer | `0` | Background blur radius; `0` disables the extra blur. |
 | `monitorMode` *(optional)* | string | `"focusedWindow"` | Which monitor it appears on: `mouseCursor`, `focusedWindow`, `mainMonitor`. |
-| `provider` *(optional)* | string | `"ghostty"` | Terminal that provides the Quake terminal: `ghostty` (embedded), `kitty` (Kitty's quick-access terminal, configured in Kitty's `quick-access-terminal.conf`) or `foot` (foot for macOS 1.28.0-macos.8 or newer, configured in `foot.ini`). |
-
-### quakeTerminal.kitty
-
-Optional overrides for OmniWM's Kitty Quake panel. When a new Kitty quick-access process starts, omitted keys use `quick-access-terminal.conf`. Removing an override keeps its last applied value in the running process; Kitty's configured value takes effect when a new quick-access process starts. Hiding and showing the panel reuses the current process. Ghostty's values above are not used for Kitty.
-
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `autoHide` *(optional)* | boolean | Kitty config | Hides the Kitty panel when it loses focus. |
-| `opacity` *(optional)* | float | Kitty config | Kitty background opacity (`0.0`–`1.0`). Turning on **Override Kitty Opacity** in Settings initializes the override to `0.85`. |
-
-Opacity changes apply live to the running Kitty panel. If Kitty created the panel without transparency support, OmniWM reports that limitation in Settings. Such a panel may need to be closed and reopened once; shell sessions are never restarted automatically.
-
-### quakeTerminal.kitty.placement
-
-Optional. When present, OmniWM positions and sizes the Kitty panel below the OmniShell bar; all three keys are required. The defaults below are the initial values when **Override Kitty Placement** is enabled in Settings. Placement changes apply the next time the panel is shown.
-
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `position` | string | `"top"` | Panel position: `top`, `bottom`, `left`, `right`, `center`. |
-| `widthPercent` | float | `100.0` | Width as a percentage of the monitor's available screen area (`10`–`100`). |
-| `heightPercent` | float | `50.0` | Height as a percentage of the monitor's available screen area (`10`–`100`). |
-
-### quakeTerminal.foot
-
-Optional overrides for OmniWM's foot Quake panel, sent each time OmniWM shows or hides it; changes apply the next time it is shown. Omitted optional keys use `foot.ini` as loaded when OmniWM started its dedicated foot server. OmniWM always sends `dim`, the `animationDuration` above (`0` while global animations are disabled), and the panel's area: the visible screen area of the monitor under the pointer, below the OmniShell top bar. Ghostty's and Kitty's values above are not used for foot.
-
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `autoHide` *(optional)* | boolean | foot config | Hides the foot panel when it loses focus. |
-| `opacity` *(optional)* | float | foot config | foot background opacity (`0.0`–`1.0`). Turning on **Override foot Opacity** in Settings initializes the override to `0.85`. |
-| `dim` *(optional)* | float | `0.0` | How much the rest of the screen darkens while the panel has focus (`0.0`–`1.0`). Always sent, so foot's own `0.6` default does not apply. |
-
-### quakeTerminal.foot.placement
-
-Optional. When present, OmniWM sends the position and an explicit width and height; all three keys are required. The defaults below are the initial values when **Override foot Placement** is enabled in Settings.
-
-| Key | Type | Default | Description |
-| --- | --- | --- | --- |
-| `position` | string | `"top"` | Panel position: `top`, `bottom`, `left`, `right`, `center`. |
-| `widthPercent` | float | `100.0` | Width as a percentage of the panel's area (`10`–`100`). |
-| `heightPercent` | float | `50.0` | Height as a percentage of the panel's area (`10`–`100`). |
 
 ## scratchpads
 
@@ -565,7 +508,6 @@ id = "toggleScratchpad.1"
 - The numeric suffix is zero-based for `switchWorkspace.N`, `moveToWorkspace.N`, `focusColumn.N`, and `moveColumnToWorkspace.N` — `switchWorkspace.0` is *Switch to Workspace 1* (`Option + 1` by default) — and one-based for `switchWorkspaceSlot.N`, `moveToWorkspaceSlot.N`, `focusWindowInColumn.N`, `moveColumnToIndex.N`, `toggleScratchpad.N`, and `assignFocusedWindowToScratchpad.N`.
 - `toggleShellWidget.<name>` toggles the shell drawer, widget popout or island root named `<name>`. Settings lists one for every drawer, every widget with a popout, and the island's root widget when it has a `trigger` hook; a bound one stays while its drawer or widget is missing.
 - `modeKey` *(optional)* is the key that runs the action inside [Prefix or Window mode](/guides/keyboard-shortcuts/#keyboard-modes): a key name, optionally with `Shift` (for example `"H"` or `"Shift+H"`), never `Escape`. It is separate from `binding`, so an action can have both, either, or neither. Two actions with the same mode key, a mode key that is also a shortcut, or a mode key with other modifiers are reported and ignored without rejecting the file.
-- `openCommandPalette.<mode>` opens the command palette in `windows`, `menu`, `clipboard`, `commands`, `applications`, or `files` mode, switches to that mode if the palette is open in another one, and closes it if it is already open in that mode. These actions are unassigned by default.
 
 The default bindings are listed in the [keyboard shortcuts guide](/guides/keyboard-shortcuts/); assignable actions appear in **Settings > Keyboard Shortcuts**.
 
@@ -686,7 +628,7 @@ When `workspaceBar.enabled = false`, no monitor can show its bar. Saved `monitor
 
 | Array | Overridable keys |
 | --- | --- |
-| `monitorBarOverrides` | `enabled`, `showLabels`, `showFloatingWindows`, `deduplicateAppIcons`, `hideEmptyWorkspaces`, `reserveLayoutSpace`, `autoHide`, `notchMode`, `notchActiveZoneWidth`, `fullWidth`, `fullWidthNotchMode`, `position`, `windowLevel`, `height`, `backgroundOpacity`, `inactiveIconOpacity`, `transparentBackground`, `solidBlackBackground`, `showItemBackgrounds`, `showAccentHighlights`, `xOffset`, `yOffset` — see [`workspaceBar`](#workspacebar). |
+| `monitorBarOverrides` | `enabled`, `showLabels`, `showFloatingWindows`, `deduplicateAppIcons`, `hideEmptyWorkspaces`, `reserveLayoutSpace`, `autoHide`, `notchMode`, `notchActiveZoneWidth`, `position`, `windowLevel`, `height`, `backgroundOpacity`, `inactiveIconOpacity`, `transparentBackground`, `solidBlackBackground`, `showItemBackgrounds`, `showAccentHighlights`, `xOffset`, `yOffset` — see [`workspaceBar`](#workspacebar). |
 | `monitorOrientationOverrides` | `orientation`: `horizontal` or `vertical` layout orientation for that monitor |
 | `monitorNiriOverrides` | `visibleContainerCount`, `defaultContainerPrimarySpan`, `centerFocusedColumn`, `alwaysCenterSingleColumn`, `singleWindowFit`, `infiniteLoop`, `allowOverscroll`, `overscrollVisibleStripPercent` — see [`niri`](#niri) |
 | `monitorDwindleOverrides` | `smartSplit`, `defaultSplitRatio`, `splitWidthMultiplier`, `singleWindowFit`, `useGlobalGaps`, `innerGap` — see [`dwindle`](#dwindle) |

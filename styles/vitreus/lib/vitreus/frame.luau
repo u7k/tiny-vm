@@ -103,9 +103,6 @@ local function tabs(ctx, g)
             if side == "top" then 0 elseif side == "bottom" then 1 else 0.5
         result[#result + 1] = r
     end
-    if f.vertical then
-        add("top", "top", "open-command-palette")
-    else add("left", "left", "open-command-palette") end
     add("bottom", if f.edge == "fbottom" then "top" else "bottom", "shell menu")
     if not ctx.state.expanded then
         add("right", if f.edge == "right" then "left" else "right",

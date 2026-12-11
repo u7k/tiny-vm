@@ -66,7 +66,7 @@ final class ShellSettingsPreviewRasterFitTests: XCTestCase {
         }
         let composed = try await ShellSettingsPreview.render(.init(
             config: config, surface: .drawer("tools"), style: .init(), scale: 2,
-            dark: false, fullWidth: false, sourceGeneration: 0
+            dark: false, sourceGeneration: 0
         ))
         XCTAssertEqual(composed.width, Int(floor((100 + padding * 2) * expectedScale)))
         XCTAssertEqual(composed.height, Int(floor(height * expectedScale)))

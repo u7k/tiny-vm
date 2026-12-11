@@ -39,7 +39,7 @@ import XCTest
                             requiredText: state.labels,
                             requiredObservations: state == .dirtyDraft ? [] : [
                                 String(localized: "Bar"),
-                                String(localized: "Island"), String(localized: "Drawers")
+                                String(localized: "Island")
                             ],
                             editorFormScrollOffset: state.scrollOffset(dark: windowClass.dark)
                         ) { scale in
@@ -102,9 +102,6 @@ import XCTest
                     surface: state == .bar ? .bar : .island(expanded: false),
                     style: state == .bar ? try XCTUnwrap(editor.previewStyle) : ShellBarStyle(),
                     scale: scale, dark: windowClass.dark,
-                    fullWidth: state == .bar
-                        ? editor.barOverride?.settings.fullWidth ?? editor.barSettings.fullWidth
-                        : editor.islandFullWidth,
                     sourceGeneration: editor.configuration.sourceGeneration,
                     display: state == .bar ? editor.previewDisplay : nil
                 ))

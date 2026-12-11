@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Modified by TinyVM on 2026-12-07. -->
+<!-- Modified by tinyvm on 2026-12-07. -->
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
@@ -8,13 +8,13 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>TinyVM</string>
+	<string>tinyvm</string>
 	<key>CFBundleIconFile</key>
 	<string>tinyvm</string>
 	<key>CFBundleIconName</key>
 	<string>tinyvm</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.uygur.tiny-vm</string>
+	<string>com.uygurk.tinyvm</string>
 	<key>CFBundleName</key>
 	<string>tinyvm</string>
 	<key>CFBundlePackageType</key>
@@ -24,30 +24,30 @@
 	<key>CFBundleVersion</key>
 	<string>89</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>26.0</string>
+	<string>27.0</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>TinyVM opens command sessions in your chosen terminal and shows the macOS log out, restart and shut down confirmations from shell widgets.</string>
+	<string>tinyvm opens command sessions in your chosen terminal and shows the macOS log out, restart and shut down confirmations from shell widgets.</string>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>TinyVM uses system audio recording to set the volume of individual apps and to show audio visualizers in shell widgets.</string>
+	<string>tinyvm uses system audio recording to set the volume of individual apps and to show audio visualizers in shell widgets.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>TinyVM shows your Bluetooth devices and their battery levels in shell widgets.</string>
+	<string>tinyvm shows your Bluetooth devices and their battery levels in shell widgets.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>TinyVM shows your upcoming events in shell widgets.</string>
+	<string>tinyvm shows your upcoming events in shell widgets.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>TinyVM shows your reminders in shell widgets and completes reminders you choose.</string>
+	<string>tinyvm shows your reminders in shell widgets and completes reminders you choose.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSLocationUsageDescription</key>
-	<string>TinyVM shows the name of your Wi-Fi network in shell widgets.</string>
+	<string>tinyvm shows the name of your Wi-Fi network in shell widgets.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>TinyVM shows the name of your Wi-Fi network in shell widgets.</string>
+	<string>tinyvm shows the name of your Wi-Fi network in shell widgets.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>A program running within TinyVM's Quake Terminal would like to use your microphone.</string>
+	<string>A program running within tinyvm's Quake Terminal would like to use your microphone.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>TinyVM uses screen capture for Overview thumbnails, window drag previews, and Hidden Bar icons.</string>
+	<string>tinyvm uses screen capture for Overview thumbnails, window drag previews, and Hidden Bar icons.</string>
 </dict>
 </plist>

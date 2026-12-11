@@ -23,7 +23,7 @@ final class ShellVitreusMenusTests: XCTestCase {
         "controls",
         "clock"
     ]
-    static let buttons = ["bar-search", "bar-omniwm", "bar-controls", "bar-clock"]
+    static let buttons = ["bar-omniwm", "bar-controls", "bar-clock"]
 
     func shell() throws -> URL {
         let shell = try VitreusFixture.shell()
@@ -243,15 +243,15 @@ extension ShellVitreusMenusTests {
         XCTAssertFalse(has(try widget(shell, layout: "seg", pieces: pieces, hides: false), "notch-left"))
     }
 
-    func testVerticalStripsStackTheMenusAboveSearchAndMoveOnlyTheTrayAndTitleUp() throws {
+    func testVerticalStripsStackTheMenusAboveLogoAndMoveOnlyTheTrayAndTitleUp() throws {
         let shell = try shell()
         let title = String(repeating: "A long document title ", count: 8)
         for (layout, centre) in [("left", 23 * unit), ("right", 1920 - 23 * unit)] {
             let shown = try widget(shell, layout: layout, title: title, tray: true)
             let hidden = try widget(shell, layout: layout, hides: false, title: title, tray: true)
-            let search = try frame(shown, "bar-search")
+            let logo = try frame(shown, "bar-omniwm")
             for (index, key) in ["bar-app", "bar-apple"].enumerated() {
-                let y = search.midY - CGFloat(index + 1) * 32 * unit
+                let y = logo.midY - CGFloat(index + 3) * 32 * unit
                 ShellVitreusBarTests.assertRect(
                     try frame(shown, key),
                     CGRect(x: centre - 18 * unit, y: y - 15 * unit, width: 36 * unit, height: 30 * unit),
@@ -262,8 +262,8 @@ extension ShellVitreusMenusTests {
             try assertMoved(shown, hidden, kept, layout)
             XCTAssertEqual(
                 try frame(shown, "tray-wifi").midY,
-                (search.midY - (64 + 22 + 18) * unit + 0.5).rounded(.down) + 9 * unit,
-                accuracy: .floatRounding(operations: 2, at: search.midY),
+                (logo.midY - (128 + 22 + 18) * unit + 0.5).rounded(.down) + 9 * unit,
+                accuracy: .floatRounding(operations: 2, at: logo.midY),
                 layout
             )
             let text = try frame(shown, "title-button")

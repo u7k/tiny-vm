@@ -153,7 +153,7 @@ final class ShellSettingsDrawerPreviewTests: XCTestCase {
         for expanded in [false, true] {
             let island = ShellSettingsPreview.Request(
                 config: config, surface: .island(expanded: expanded), style: .init(),
-                scale: 1, dark: false, fullWidth: false, sourceGeneration: 0
+                scale: 1, dark: false, sourceGeneration: 0
             )
             XCTAssertNotEqual(first, ShellDesktopPreview.context(for: island))
         }
@@ -207,7 +207,6 @@ final class ShellSettingsDrawerPreviewTests: XCTestCase {
             style: .init(),
             scale: scale,
             dark: false,
-            fullWidth: false,
             sourceGeneration: 0
         )
     }

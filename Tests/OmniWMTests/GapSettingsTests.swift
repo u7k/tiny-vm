@@ -458,7 +458,7 @@ final class GapSettingsTests: XCTestCase {
         controller.niriLayoutHandler.enableNiriLayout()
         controller.syncMonitorsToNiriEngine()
         settings.quakeTerminal.enabled = false
-        controller.applyPersistedSettings(settings, startServices: false)
+        controller.applyPersistedSettings(settings)
         controller.layoutRefreshController.resetState()
         let leftWorkspace = try XCTUnwrap(controller.workspaceManager.workspaceId(named: "1"))
         let rightWorkspace = try XCTUnwrap(controller.workspaceManager.workspaceId(named: "2"))
@@ -479,7 +479,7 @@ final class GapSettingsTests: XCTestCase {
         ]
         settings.applyExport(export)
         controller.layoutRefreshController.resetState()
-        controller.applyPersistedSettings(settings, startServices: false)
+        controller.applyPersistedSettings(settings)
 
         XCTAssertNotNil(controller.layoutRefreshController.layoutState.pendingRefresh)
         XCTAssertEqual(settings.gaps.resolved(for: right).outerGapTop, 41)

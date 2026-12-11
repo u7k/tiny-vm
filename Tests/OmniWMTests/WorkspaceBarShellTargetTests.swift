@@ -132,7 +132,6 @@ final class WorkspaceBarShellTargetTests: XCTestCase {
             barFill: fill,
             barBorder: border
         ))
-        model.zones = WorkspaceBarZones(notch: nil, mode: .rightOfNotch)
         let frame = CGRect(x: 0, y: 0, width: 80, height: 24)
         let hosting = NSHostingView(rootView: WorkspaceBarView(
             model: model,
@@ -147,7 +146,7 @@ final class WorkspaceBarShellTargetTests: XCTestCase {
         let pixel = { (x: Int) in
             try XCTUnwrap(bitmap.colorAt(x: x, y: bitmap.pixelsHigh / 2)?.usingColorSpace(.sRGB))
         }
-        let colors = try (center: pixel(bitmap.pixelsWide / 2), edge: pixel(0))
+        let colors = try (center: pixel(bitmap.pixelsWide / 2), edge: pixel((0 ..< bitmap.pixelsWide).first { (try? pixel($0).alphaComponent) ?? 0 > 0 } ?? 0))
         withExtendedLifetime(window) {}
         return colors
     }

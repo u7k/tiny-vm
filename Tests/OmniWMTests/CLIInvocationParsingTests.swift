@@ -66,24 +66,13 @@ final class CLIInvocationParsingTests: XCTestCase {
         }
     }
 
-    func testCommandPaletteModesParseThroughSharedCommandWords() throws {
-        let toggle = try IPCCommandRequest(name: .openCommandPalette, argumentValues: [])
-        XCTAssertEqual(IPCCommandRequest(commandWords: ["open-command-palette"]), toggle)
-        XCTAssertEqual(
-            try CLIParser.parse(arguments: ["omniwmctl", "command", "open-command-palette"]).request.payload,
-            .command(toggle)
-        )
-        for mode in IPCCommandPaletteMode.allCases {
-            let expected = try IPCCommandRequest(name: .openCommandPaletteMode, argumentValues: [.paletteMode(mode)])
-            XCTAssertEqual(IPCCommandRequest(commandWords: ["open-command-palette", mode.rawValue]), expected)
-            let parsed = try CLIParser.parse(arguments: ["omniwmctl", "command", "open-command-palette", mode.rawValue])
-            XCTAssertEqual(parsed.request.payload, .command(expected))
+    func testRetiredCommandPaletteCannotBeOpenedThroughCLI() {
+        let retiredInvocations = [["open-command-palette"]] + IPCCommandPaletteMode.allCases.map {
+            ["open-command-palette", $0.rawValue]
         }
-        for arguments in [["open-command-palette", "bogus"], ["open-command-palette", "windows", "extra"]] {
+        for arguments in retiredInvocations {
             XCTAssertNil(IPCCommandRequest(commandWords: arguments))
-            XCTAssertThrowsError(try CLIParser.parse(arguments: ["omniwmctl", "command"] + arguments)) { error in
-                XCTAssertEqual(error as? CLIParseError, .usage(CLIParser.usageText))
-            }
+            XCTAssertThrowsError(try CLIParser.parse(arguments: ["omniwmctl", "command"] + arguments))
         }
     }
 

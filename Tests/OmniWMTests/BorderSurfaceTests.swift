@@ -1613,7 +1613,7 @@ final class BorderSurfaceTests: XCTestCase {
     }
 
     @MainActor
-    func testFallbackCornerRadiiUsesSystemDefaultOnMacOS26PlusWhenCornersUnavailable() async {
+    func testFallbackCornerRadiiUsesSystemDefaultWhenCornersUnavailable() async {
         let recorder = BorderOperationsRecorder()
         let applier = makeApplier(recorder) { _ in nil }
         defer { applier.cleanup() }
@@ -1621,9 +1621,7 @@ final class BorderSurfaceTests: XCTestCase {
         _ = applier.apply(desired(configRed), forceOrdering: false)
         let panel = recorder.layerPanels.first
         XCTAssertEqual(panel?.renderedCornerRadii, WindowCornerRadii.systemDefault)
-        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26 {
-            XCTAssertEqual(panel?.renderedCornerRadii, WindowCornerRadii(uniform: 16))
-        }
+        XCTAssertEqual(panel?.renderedCornerRadii, WindowCornerRadii(uniform: 16))
     }
 }
 

@@ -182,16 +182,11 @@ extension ShellVitreusFrameTests {
             XCTAssertGreaterThan(second.midY, first.midY)
             let controls = try frame(fixture, "bar-controls")
             let logo = try frame(fixture, "bar-omniwm")
-            let search = try frame(fixture, "bar-search")
+            XCTAssertFalse(has(fixture, "bar-search"))
             XCTAssertEqual(
                 controls.midY - logo.midY,
                 32 * 1.35,
                 accuracy: CGFloat.floatRounding(operations: 2, at: controls.midY)
-            )
-            XCTAssertEqual(
-                logo.midY - search.midY,
-                32 * 1.35,
-                accuracy: CGFloat.floatRounding(operations: 2, at: logo.midY)
             )
             XCTAssertTrue(has(fixture, "clock-hour"))
             XCTAssertTrue(fixture.widget.strings().contains("A document in a vertical strip"))
@@ -221,9 +216,9 @@ extension ShellVitreusFrameTests {
 
     func testTabsUseTheAnalyticHoldThresholdAndNativeDelays() throws {
         let fixture = try fixture("left")
-        let hot = try frame(fixture, "frame-hover-top")
+        let hot = try frame(fixture, "frame-hover-bottom")
         hover(fixture, at: CGPoint(x: hot.midX, y: hot.midY))
-        let shape = try VitreusFixture.element(fixture.widget, key: "frame-tab-top")
+        let shape = try VitreusFixture.element(fixture.widget, key: "frame-tab-bottom")
         let reveal = try XCTUnwrap(ShellRevealRecipe(fixture.widget.text.string(
             fixture.widget.surface.layout.core.paint(of: shape).reveal
         )))
@@ -234,9 +229,9 @@ extension ShellVitreusFrameTests {
         XCTAssertEqual(Float(reveal.hold), Float(try XCTUnwrap(closing.crossings(at: 0.3, rising: false).first)))
         XCTAssertEqual(reveal.delay, 0.046, accuracy: 0.001 / 2)
         XCTAssertEqual(reveal.hold, 0.103, accuracy: 0.001 / 2)
-        XCTAssertEqual(try click(fixture, "frame-hit-top"), ["open-command-palette"])
+        XCTAssertEqual(try click(fixture, "frame-hit-bottom"), ["shell menu"])
         hover(fixture, at: nil)
-        XCTAssertFalse(has(fixture, "frame-tab-top"))
+        XCTAssertFalse(has(fixture, "frame-tab-bottom"))
         ShellLayerScene.engineQueue.sync {
             XCTAssertTrue(fixture.widget.surface.scene.shapeTracks.retired.isEmpty)
         }
@@ -255,7 +250,7 @@ extension ShellVitreusFrameTests {
         XCTAssertEqual(hole.width, 1898.4, accuracy: CGFloat.floatRounding(operations: 2, at: shape.rect.width))
         XCTAssertEqual(hole.height, 1058.4, accuracy: CGFloat.floatRounding(operations: 2, at: shape.rect.height))
         XCTAssertFalse(has(fixture, "bar-hover"))
-        XCTAssertFalse(has(fixture, "frame-hover-top"))
+        XCTAssertFalse(has(fixture, "frame-hover-bottom"))
         XCTAssertFalse(has(fixture, "bar-clock"))
     }
 

@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Modified by TinyVM on 2026-12-07.
+# Modified by tinyvm on 2026-12-07.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DEV_APP_NAME="${OMNIWM_DEV_APP_NAME:-TinyVM Dev}"
-DEV_BUNDLE_ID="io.uygur.tiny-vm.dev"
-DEV_IDENTITY="${OMNIWM_SIGNING_IDENTITY:-TinyVM Dev}"
+DEV_APP_NAME="${OMNIWM_DEV_APP_NAME:-tinyvm Dev}"
+DEV_BUNDLE_ID="com.uygurk.tinyvm.dev"
+DEV_IDENTITY="${OMNIWM_SIGNING_IDENTITY:-tinyvm Dev}"
 INSTALL_DIR="${OMNIWM_DEV_INSTALL_DIR:-$HOME/Applications}"
 RELEASE_APP="${OMNIWM_RELEASE_APP:-/Applications/tinyvm.app}"
-RELEASE_BUNDLE_ID="io.uygur.tiny-vm"
+RELEASE_BUNDLE_ID="com.uygurk.tinyvm"
 DEV_APP="$INSTALL_DIR/$DEV_APP_NAME.app"
 
 fail() {
@@ -65,16 +65,16 @@ JAVASCRIPT
 wait_for_no_other_omniwm() {
   local keep_pid="${1:-0}" pids status attempt
   for ((attempt = 0; attempt < 40; attempt++)); do
-    if pids="$(pgrep -x TinyVM)"; then
+    if pids="$(pgrep -x tinyvm)"; then
       [ "$pids" = "$keep_pid" ] && return 0
     else
       status=$?
       [ "$status" -eq 1 ] && return 0
-      fail "could not inspect running TinyVM processes"
+      fail "could not inspect running tinyvm processes"
     fi
     sleep 0.25
   done
-  fail "a TinyVM process is still running; quit it manually and try again"
+  fail "a tinyvm process is still running; quit it manually and try again"
 }
 
 seed_settings() {
@@ -83,9 +83,16 @@ seed_settings() {
     /*) ;;
     *) config_base="$HOME/.config" ;;
   esac
-  local source="$config_base/tiny-vm/settings.toml"
-  local destination="$config_base/tiny-vm-dev"
-  if [ ! -e "$destination" ]; then
+  local source="$config_base/tinyvm/settings.toml"
+  local destination="$config_base/tinyvm-dev"
+  if [ -e "$config_base/tiny-vm-dev" ] || [ -L "$config_base/tiny-vm-dev" ]; then
+    # The dev app migrates its existing configuration at launch.
+    return
+  fi
+  if [ ! -e "$config_base/tinyvm" ] && [ ! -L "$config_base/tinyvm" ]; then
+    source="$config_base/tiny-vm/settings.toml"
+  fi
+  if [ ! -e "$destination" ] && [ ! -L "$destination" ]; then
     mkdir -p "$destination"
     if [ -f "$source" ]; then
       cp -L "$source" "$destination/settings.toml"

@@ -1,4 +1,4 @@
-# Modified by TinyVM on 2026-12-07.
+# Modified by tinyvm on 2026-12-07.
 import os
 from pathlib import Path
 import shutil
@@ -29,10 +29,10 @@ class DevInstallTests(unittest.TestCase):
         self.write_command(tools / "sleep", "exit 0\n")
         self.write_command(tools / "open", 'touch "$OMNIWM_TEST_ROOT/opened"\n')
         self.config = self.root / "config"
-        self.release_config = self.config / "tiny-vm"
+        self.release_config = self.config / "tinyvm"
         self.release_config.mkdir(parents=True)
-        self.dev_config = self.config / "tiny-vm-dev"
-        self.dev_app = self.root / "Applications" / "TinyVM Dev.app"
+        self.dev_config = self.config / "tinyvm-dev"
+        self.dev_app = self.root / "Applications" / "tinyvm Dev.app"
         self.environment = {
             **os.environ,
             "PATH": f"{tools}:{os.environ['PATH']}",
@@ -106,6 +106,21 @@ class DevInstallTests(unittest.TestCase):
         self.assertEqual(
             (self.root / "dist" / self.dev_app.name / "new-build").read_text(), "built"
         )
+
+    def test_legacy_dev_config_is_left_for_app_migration(self):
+        legacy = self.config / "tiny-vm-dev"
+        legacy.mkdir()
+        (legacy / "settings.toml").write_text("dev = true")
+        (self.release_config / "settings.toml").write_text("release = true")
+        self.assertEqual(self.install().returncode, 0)
+        self.assertFalse(self.dev_config.exists())
+        self.assertEqual((legacy / "settings.toml").read_text(), "dev = true")
+
+    def test_seed_from_release_before_first_migration(self):
+        (self.release_config / "settings.toml").write_text("old = true")
+        self.release_config.rename(self.config / "tiny-vm")
+        self.assertEqual(self.install().returncode, 0)
+        self.assertEqual((self.dev_config / "settings.toml").read_text(), "old = true")
 
     def test_no_release_settings_leaves_dev_to_use_defaults(self):
         result = self.install()

@@ -228,7 +228,6 @@ final class ShellRoomLayoutTests: XCTestCase {
         let monitor = monitor(menu: 24)
         controller.settings.workspaceBar.reserveLayoutSpace = true
         controller.settings.workspaceBar.height = 40
-        controller.settings.workspaceBar.fullWidth = true
         let before = frames(controller.layoutFrames(for: monitor, scale: 2))
         let reservation = controller.workspaceBarReservedInsets(for: monitor)
         setRoom(totalRoom(), on: controller)

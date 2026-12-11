@@ -152,6 +152,30 @@ final class StopWorkerLifecycleTests: XCTestCase {
         XCTAssertEqual(events.withLock { $0 }, ["in-flight-finished", "restored"])
     }
 
+    func testReloadingSettingsKeepsWindowManagementDisabled() async {
+        let controller = WindowAdmissionTestSupport.controller(prefix: "DisabledSettingsReload")
+        controller.setEnabled(false)
+        let stopped = expectation(description: "Stop restored windows")
+        controller.serviceLifecycleManager.stopRestoringWindows { stopped.fulfill() }
+        await fulfillment(of: [stopped], timeout: failureBound)
+
+        let settings = controller.settings
+        settings.workspaceBar.enabled = true
+        controller.applyPersistedSettings(settings)
+        controller.surfaceReconciler.reconcileNow()
+        controller.layoutRefreshController.requestFullRescan(reason: .staleFullRescan)
+
+        XCTAssertNil(controller.layoutRefreshController.layoutState.activeRefresh)
+        XCTAssertNil(controller.layoutRefreshController.layoutState.pendingRefresh)
+        XCTAssertFalse(controller.desiredEnabled)
+        XCTAssertFalse(controller.isEnabled)
+        XCTAssertFalse(controller.hasStartedServices)
+        XCTAssertFalse(controller.hotkeysEnabled)
+        XCTAssertTrue(settings.workspaceBar.enabled)
+        XCTAssertTrue(controller.workspaceBarManager.barsByMonitor.isEmpty)
+        XCTAssertNil(controller.workspaceBarManager.shellHost)
+    }
+
     func testDisableThenEnableWaitsForWorkerExitAndRepeatedQuitCoalesces() async throws {
         let controller = WindowAdmissionTestSupport.controller(prefix: "StopLifecycle")
         let contextValue = try await AppAXContextRegistry.getOrCreate(.current, pid: 696_204)

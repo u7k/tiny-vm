@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
-// Modified by TinyVM on 2026-12-07.
+// Modified by tinyvm on 2026-12-07.
 
 import Foundation
 
@@ -14,7 +14,7 @@ public enum IPCSocketPath {
         }
 
         return URL.applicationSupportDirectory
-            .appendingPathComponent("io.uygur.tiny-vm", isDirectory: true)
+            .appendingPathComponent("com.uygurk.tinyvm", isDirectory: true)
             .appendingPathComponent("ipc.sock", isDirectory: false)
             .path
     }

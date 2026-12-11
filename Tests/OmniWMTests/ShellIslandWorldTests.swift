@@ -71,6 +71,38 @@ final class ShellIslandWorldTests: XCTestCase {
         XCTAssertTrue(manager.lastIslands.isEmpty)
     }
 
+    func testBuiltInIslandAndExternalMenuBarHaveSeparateDisplays() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let settings = makeSettings(root)
+        let shell = root.appendingPathComponent("shell", isDirectory: true)
+        try FileManager.default.createDirectory(at: shell, withIntermediateDirectories: true)
+        try Data("""
+        [profiles.default.island]
+        displays = "builtIn"
+        """.utf8).write(to: shell.appendingPathComponent("shell.toml"))
+        settings.island.enabled = true
+        settings.workspaceBar.enabled = true
+        let controller = WMController(settings: settings)
+        let manager = controller.workspaceBarManager
+        manager.setup(controller: controller, settings: settings)
+        defer { manager.cleanup() }
+        manager.prepareShell(for: [], settings: settings)
+
+        let laptop = makeMonitor(8102, isBuiltIn: true)
+        let external = makeMonitor(8101)
+        for displays in [[laptop, external], [external], [laptop]] {
+            controller.workspaceManager.applyMonitorConfigurationChange(displays)
+            for display in displays {
+                XCTAssertEqual(manager.hasShellIsland(on: display), display.isBuiltIn)
+                let resolved = settings.workspaceBar.resolved(for: display)
+                XCTAssertEqual(controller.isWorkspaceBarEnabled(on: display, resolved: resolved), !display.isBuiltIn)
+            }
+        }
+        settings.island.enabled = false
+        XCTAssertTrue(controller.isWorkspaceBarEnabled(on: laptop, resolved: settings.workspaceBar.resolved(for: laptop)))
+    }
+
     func testIslandProjectionUsesTheAuthoritativeWorkspaceBarReservation() {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -88,13 +120,14 @@ final class ShellIslandWorldTests: XCTestCase {
         XCTAssertEqual(projected.first?.reservedInsets.bottom, 47)
     }
 
-    private func makeMonitor(_ displayId: UInt32) -> Monitor {
+    private func makeMonitor(_ displayId: UInt32, isBuiltIn: Bool = false) -> Monitor {
         Monitor(
             id: .init(displayId: displayId),
             displayId: displayId,
             frame: CGRect(x: CGFloat(displayId - 8101) * 1440, y: 0, width: 1440, height: 900),
             visibleFrame: CGRect(x: CGFloat(displayId - 8101) * 1440, y: 0, width: 1440, height: 860),
             hasNotch: false,
+            isBuiltIn: isBuiltIn,
             name: "Island \(displayId)",
             displayUUID: "00000000-0000-0000-0000-00000000\(displayId)"
         )

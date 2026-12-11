@@ -19,9 +19,9 @@ final class SettingsNavigationTests: XCTestCase {
         XCTAssertNil(navigation.launcherEditorRequest)
     }
 
-    func testEveryDestinationAppearsInExactlyOneSidebarGroup() {
+    func testEveryVisibleDestinationAppearsInExactlyOneSidebarGroup() {
         let destinations = SettingsSectionGroup.allCases.flatMap(\.sections)
-        XCTAssertEqual(Set(destinations), Set(SettingsSection.allCases))
+        XCTAssertEqual(Set(destinations), Set(SettingsSection.allCases).subtracting([.windowSwitcher]))
         XCTAssertEqual(destinations.count, Set(destinations).count)
         XCTAssertEqual(SettingsSectionGroup.desktop.sections, [.styles, .menuBar, .network])
     }
@@ -43,6 +43,17 @@ final class SettingsNavigationTests: XCTestCase {
         )
         XCTAssertTrue(SettingsSearchIndex.results(for: "zqvnomatch").isEmpty)
         XCTAssertTrue(SettingsSearchIndex.results(for: "  ").isEmpty)
+    }
+
+    func testQuickSettingsSearchOpensTheGeneralSectionAndItsControls() {
+        XCTAssertTrue(SettingsSearchIndex.results(for: "Quick Settings").contains {
+            $0.route == SettingsRoute(section: .general, anchor: "Quick Settings")
+        })
+        for control in StatusMenuControl.allCases where control != .hiddenBarEnabled {
+            XCTAssertTrue(SettingsSearchIndex.results(for: control.accessibilityName).contains {
+                $0.route == SettingsRoute(section: .general, anchor: control.id)
+            })
+        }
     }
 
     func testNetworkPermissionsSearchFindsThePageAndItsServices() throws {
@@ -82,10 +93,7 @@ final class SettingsNavigationTests: XCTestCase {
         }
         XCTAssertEqual(Set(SettingsSearchIndex.entries.map(\.id)).count, SettingsSearchIndex.entries.count)
         XCTAssertFalse(SettingsSearchIndex.results(for: "Clock").contains { $0.route.itemID == "weather" })
-        XCTAssertEqual(
-            SettingsSearchIndex.results(for: "Drawer").first { $0.title == "Drawer" }?.route,
-            SettingsRoute(section: .styles, tab: "drawers")
-        )
+        XCTAssertFalse(SettingsSearchIndex.results(for: "Drawer").contains { $0.route.section == .styles })
     }
 
     func testDirtyRuleBlocksNavigationAndCancelKeepsTheDraft() {

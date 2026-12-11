@@ -42,7 +42,6 @@ final class ShellSakuraTests: XCTestCase {
             ["media", "notifications", "volume", "wifi", "battery-details", "control-center", "system-stats"]
         )
         XCTAssertEqual(config.barOverride?.settings.height, 40)
-        XCTAssertEqual(config.barOverride?.settings.fullWidth, true)
         XCTAssertEqual(config.barOverride?.settings.reserveLayoutSpace, true)
         XCTAssertEqual(config.island?.root, "focus-ribbon")
         XCTAssertEqual(config.barShader, ShellBarShader(

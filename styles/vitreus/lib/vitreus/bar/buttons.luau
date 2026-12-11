@@ -69,7 +69,6 @@ local function glow(props, bu: number)
 end
 
 local function command(ctx, name: string): string
-    if name == "search" then return "open-command-palette" end
     if name == "omniwm" then return "shell menu" end
     if name == "stats" then return "shell toggle system-stats" end
     return "shell trigger vitreus drawer-controls " .. ctx.data.bar.monitorId
@@ -82,6 +81,7 @@ local function badge(ctx, vertical: boolean?)
 end
 
 local function shown(ctx, name: string): boolean
+    if name == "search" then return false end
     if name ~= "stats" then return true end
     local style = ctx.data.bar and ctx.data.bar.style
     return style ~= nil and style.statsButton

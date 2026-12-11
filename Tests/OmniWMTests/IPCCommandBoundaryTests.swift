@@ -10,7 +10,7 @@ final class IPCCommandBoundaryTests: XCTestCase {
         XCTAssertEqual(IPCCommandName.allCases.map(\.rawValue), try baselineOrder("declaration-order"))
         XCTAssertEqual(
             IPCAutomationManifest.commandDescriptors.map(\.name.rawValue),
-            try baselineOrder("descriptor-order")
+            try baselineOrder("descriptor-order").filter { !["open-command-palette", "open-command-palette-mode"].contains($0) }
         )
     }
 
@@ -163,7 +163,7 @@ final class IPCCommandBoundaryTests: XCTestCase {
         case .layout:
             .layout(.niri)
         case .paletteMode:
-            .paletteMode(.clipboard)
+            .paletteMode(.commands)
         case .resizeAxis:
             .resizeAxis(.horizontal)
         case .resizeOperation:

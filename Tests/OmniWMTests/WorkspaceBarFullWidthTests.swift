@@ -3,7 +3,6 @@
 
 import AppKit
 @testable import OmniWM
-import SwiftUI
 import XCTest
 
 @MainActor
@@ -20,177 +19,37 @@ final class WorkspaceBarFullWidthTests: XCTestCase {
         )
     }
 
-    private func settings(_ configure: (WorkspaceBarSettings) -> Void = { _ in }) -> WorkspaceBarSettings {
-        let settings = WorkspaceBarSettings()
-        settings.fullWidth = true
-        settings.height = 24
-        configure(settings)
-        return settings
-    }
-
-    private func frame(_ settings: WorkspaceBarSettings, on monitor: Monitor) -> CGRect {
-        let resolved = settings.resolved(for: monitor)
-        return WorkspaceBarGeometry.resolve(monitor: monitor, resolved: resolved, isVisible: true)
-            .frame(fittingLength: 100, monitor: monitor, resolved: resolved)
-    }
-
-    func testFullWidthFramesSpanEachEdge() {
-        let monitor = monitor()
-        let expected: [(WorkspaceBarPosition, CGRect)] = [
-            (.overlappingMenuBar, CGRect(x: 100, y: 958, width: 1512, height: 24)),
-            (.belowMenuBar, CGRect(x: 160, y: 926, width: 1452, height: 24)),
-            (.bottom, CGRect(x: 160, y: 60, width: 1452, height: 24)),
-            (.left, CGRect(x: 160, y: 60, width: 24, height: 890)),
-            (.right, CGRect(x: 1588, y: 60, width: 24, height: 890))
-        ]
-        for (position, rect) in expected {
-            XCTAssertEqual(frame(settings { $0.position = position }, on: monitor), rect, "\(position)")
-        }
-        let pill = frame(settings { $0.fullWidth = false }, on: monitor)
-        XCTAssertEqual(pill.width, 100)
-        XCTAssertEqual(frame(settings { $0.yOffset = -4 }, on: monitor).minY, 954)
-    }
-
-    func testFullWidthReplacesThePillNotchModes() {
-        let notched = monitor(notch: 756 ... 956)
-        let bar = settings {
-            $0.notchMode = .splitActiveLeft
-            $0.fullWidthNotchMode = .rightOfNotch
-        }
-        XCTAssertTrue(bar.resolved(for: notched).fullWidth)
-        XCTAssertEqual(bar.resolved(for: notched).notchMode, .off)
-        XCTAssertEqual(frame(bar, on: notched).width, 1512)
-
-        bar.fullWidthNotchMode = .moveBelowMenuBar
-        XCTAssertEqual(bar.resolved(for: notched).notchMode, .moveBelowMenuBar)
-        XCTAssertEqual(frame(bar, on: notched), CGRect(x: 160, y: 926, width: 1452, height: 24))
-        XCTAssertEqual(frame(bar, on: monitor()).minY, 958)
-
-        bar.update(MonitorBarSettings(monitorName: "Built-in", monitorDisplayId: 7, fullWidth: false), for: notched)
-        XCTAssertFalse(bar.resolved(for: notched).fullWidth)
-        XCTAssertEqual(bar.resolved(for: notched).notchMode, .splitActiveLeft)
-    }
-
-    func testZonesCarryTheNotchInBarCoordinatesOnlyAtTheMenuBar() {
-        let notched = monitor(notch: 756 ... 956)
-        let bar = settings { $0.fullWidthNotchMode = .splitAroundNotch }
-        func zones(_ bar: WorkspaceBarSettings) -> WorkspaceBarZones? {
-            let resolved = bar.resolved(for: notched)
-            let geometry = WorkspaceBarGeometry.resolve(monitor: notched, resolved: resolved, isVisible: true)
-            return geometry.zones(frame: frame(bar, on: notched), monitor: notched, resolved: resolved)
-        }
-        XCTAssertEqual(zones(bar), WorkspaceBarZones(notch: 656 ... 856, mode: .splitAroundNotch))
-        bar.position = .bottom
-        XCTAssertEqual(zones(bar), WorkspaceBarZones(notch: nil, mode: .splitAroundNotch))
-        bar.fullWidth = false
-        XCTAssertNil(zones(bar))
-    }
-
-    func testCenterWidgetsFollowTheNotchModeAndEdgesStayPinned() {
-        let items: [(lane: ShellLane, length: CGFloat)] = [
-            (.leading, 50), (.leading, 30), (.center, 40), (.center, 20), (.center, 10), (.trailing, 60)
-        ]
-        func offsets(_ mode: WorkspaceBarFullWidthNotchMode, notch: ClosedRange<CGFloat>? = 400 ... 600) -> [CGFloat] {
-            WorkspaceBarZoneLayout.offsets(
-                of: items,
-                length: 1000,
-                zones: WorkspaceBarZones(notch: notch, mode: mode),
-                spacing: 8,
-                inset: 4
-            )
-        }
-        XCTAssertEqual(offsets(.rightOfNotch), [4, 62, 608, 656, 684, 936])
-        XCTAssertEqual(offsets(.leftOfNotch), [4, 62, 306, 354, 382, 936])
-        XCTAssertEqual(offsets(.splitAroundNotch), [4, 62, 324, 372, 608, 936])
-        XCTAssertEqual(offsets(.off), [4, 62, 457, 505, 533, 936])
-        XCTAssertEqual(offsets(.rightOfNotch, notch: nil), [4, 62, 457, 505, 533, 936])
-    }
-
-    func testCenterWidgetsShiftClearOfLongSideLanesOnlyWhenTheyWouldOverlap() {
-        func offsets(_ items: [(lane: ShellLane, length: CGFloat)]) -> [CGFloat] {
-            WorkspaceBarZoneLayout.offsets(
-                of: items,
-                length: 1000,
-                zones: WorkspaceBarZones(notch: nil, mode: .off),
-                spacing: 8,
-                inset: 4
-            )
-        }
-        XCTAssertEqual(offsets([(.leading, 100), (.center, 200), (.trailing, 100)]), [4, 400, 896])
-        XCTAssertEqual(offsets([(.leading, 400), (.center, 300), (.trailing, 100)]), [4, 412, 896])
-        XCTAssertEqual(offsets([(.leading, 100), (.center, 300), (.trailing, 450)]), [4, 238, 546])
-        XCTAssertEqual(offsets([(.leading, 500), (.center, 300), (.trailing, 400)]), [4, 512, 596])
-    }
-
-    func testTheBarViewPlacesWidgetsInTheirZones() {
-        let names = ["left", "middle", "right"]
-        let snapshot = WorkspaceBarSnapshot(
-            projection: WorkspaceBarProjection(items: [], scratchpads: []),
-            backgroundOpacity: 0.1,
-            barHeight: 24,
-            shellWidgets: zip(names, [ShellLane.leading, .center, .trailing]).map {
-                WorkspaceBarShellWidget(id: $0, size: CGSize(width: 40, height: 20), lane: $1)
-            }
-        )
-        let views = Dictionary(uniqueKeysWithValues: names.map { ($0, NSView()) })
-        func minX(zones: WorkspaceBarZones?) -> [CGFloat] {
-            let model = WorkspaceBarModel(snapshot: snapshot)
-            model.zones = zones
-            let host = NSHostingView(rootView: WorkspaceBarView(
-                model: model,
-                motionPolicy: MotionPolicy(animationsEnabled: false),
-                shellSurface: { views[$0] }
-            ))
-            host.frame = CGRect(x: 0, y: 0, width: 1000, height: 24)
-            host.layoutSubtreeIfNeeded()
-            defer { names.forEach { views[$0]?.removeFromSuperview() } }
-            return names.map { views[$0]!.convert(views[$0]!.bounds, to: host).minX.rounded() }
-        }
-        XCTAssertEqual(minX(zones: WorkspaceBarZones(notch: 400 ... 600, mode: .rightOfNotch)), [4, 608, 956])
-        XCTAssertEqual(minX(zones: WorkspaceBarZones(notch: nil, mode: .rightOfNotch)), [4, 480, 956])
-        XCTAssertEqual(minX(zones: nil), [432, 480, 528])
-    }
-
-    func testFullWidthRoundTripsAndProfilesCanSetIt() throws {
-        XCTAssertFalse(SettingsExport.defaults().workspaceBar.fullWidth)
-        XCTAssertEqual(SettingsExport.defaults().workspaceBar.fullWidthNotchMode, .rightOfNotch)
-
+    func testRetiredWidthSettingsKeepCompactGeometryAndPreserveOtherKeys() throws {
         var export = SettingsExport.defaults()
-        export.workspaceBar.fullWidth = true
-        export.workspaceBar.fullWidthNotchMode = .splitAroundNotch
-        export.monitorBarSettings = [
-            MonitorBarSettings(monitorName: "Built-in", fullWidth: false, fullWidthNotchMode: .leftOfNotch),
-            MonitorBarSettings(monitorName: "External")
-        ]
-        let data = try SettingsTOMLCodec.encode(export)
-        let toml = String(decoding: data, as: UTF8.self)
-        XCTAssertTrue(toml.contains("fullWidthNotchMode = \"splitAroundNotch\""))
-        let decoded = try SettingsTOMLCodec.decode(data)
-        XCTAssertEqual(decoded.workspaceBar, export.workspaceBar)
-        XCTAssertEqual(decoded.monitorBarSettings[0].fullWidth, false)
-        XCTAssertEqual(decoded.monitorBarSettings[0].fullWidthNotchMode, .leftOfNotch)
-        XCTAssertNil(decoded.monitorBarSettings[1].fullWidth)
+        export.workspaceBar.notchMode = .off
+        export.monitorBarSettings = [MonitorBarSettings(monitorName: "Built-in")]
+        let canonical = String(decoding: try SettingsTOMLCodec.encode(export), as: UTF8.self)
+        let legacy = canonical
+            .replacingOccurrences(of: "[workspaceBar]", with: "[workspaceBar]\nfullWidth = true\nfullWidthNotchMode = \"splitAroundNotch\"")
+            .replacingOccurrences(of: "[[monitorBarOverrides]]", with: "[[monitorBarOverrides]]\nfullWidth = true\nfutureSetting = \"keep\"")
+        let source = Data(legacy.utf8)
+        let decoded = try SettingsTOMLCodec.decode(source)
+        let saved = String(decoding: try SettingsTOMLCodec.encode(decoded, preservingUnknownKeysFrom: source), as: UTF8.self)
+        XCTAssertFalse(saved.contains("fullWidth"))
+        XCTAssertTrue(saved.contains("futureSetting"))
 
-        let stripped = toml.split(separator: "\n", omittingEmptySubsequences: false)
-            .filter { !$0.hasPrefix("fullWidth") }
-            .joined(separator: "\n")
-        XCTAssertFalse(try SettingsTOMLCodec.decode(Data(stripped.utf8)).workspaceBar.fullWidth)
-
-        let applied = WorkspaceBarSettings()
-        applied.applyIdentity(decoded.workspaceBar)
-        XCTAssertTrue(applied.fullWidth)
-        XCTAssertEqual(applied.export().fullWidthNotchMode, .splitAroundNotch)
-
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-        defer { try? FileManager.default.removeItem(at: root) }
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-        try Data("[profiles.default.workspaceBar]\nfullWidth = true\nfullWidthNotchMode = \"leftOfNotch\"\n".utf8)
-            .write(to: root.appendingPathComponent("shell.toml"))
-        let override = try XCTUnwrap(ShellConfig.load(shellDirectory: root)?.barOverride)
-        XCTAssertEqual(override.overriddenKeys, ["accentColor", "fullWidth", "fullWidthNotchMode", "textColor"])
-        let bar = WorkspaceBarSettings()
-        bar.profileOverride = override
-        XCTAssertTrue(bar.resolved(for: monitor()).fullWidth)
-        XCTAssertEqual(bar.resolved(for: monitor()).fullWidthNotchMode, .leftOfNotch)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try Data("""
+        [profiles.default.workspaceBar]
+        fullWidth = true
+        fullWidthNotchMode = "leftOfNotch"
+        notchMode = "off"
+        """.utf8).write(to: root.appendingPathComponent("shell.toml"))
+        let settings = WorkspaceBarSettings()
+        settings.applyIdentity(decoded.workspaceBar)
+        settings.profileOverride = try XCTUnwrap(ShellConfig.load(shellDirectory: root)?.barOverride)
+        let screen = monitor()
+        let resolved = settings.resolved(for: screen)
+        let frame = WorkspaceBarGeometry.resolve(monitor: screen, resolved: resolved, isVisible: true)
+            .frame(fittingLength: 100, monitor: screen, resolved: resolved)
+        XCTAssertEqual(frame.width, 100)
+        XCTAssertEqual(frame.midX, screen.frame.midX)
     }
 }

@@ -320,7 +320,7 @@ final class ShellSettingsPreviewCacheTests: XCTestCase {
     ) -> ShellSettingsPreview.Request {
         .init(
             config: ShellConfig(), surface: surface, style: .init(), scale: 1,
-            dark: false, fullWidth: false, sourceGeneration: sourceGeneration
+            dark: false, sourceGeneration: sourceGeneration
         )
     }
 

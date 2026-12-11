@@ -25,9 +25,9 @@ If you need more features for hiding status bar icons, we recommend [Thaw](https
 
 ## The status-bar menu
 
-Clicking OmniWM's status bar icon opens a menu of toggle tiles for the behaviors you flip most often:
+Click the tinyvm menu bar icon. Choose **Enabled** to pause window management or **Disabled** to resume it. Open **Quick Settings** to change any of these controls.
 
-| Tile | What it does |
+| Control | What it does |
 |------|--------------|
 | **Borders** | Shows a colored outline around the currently focused managed window. On by default; customize its appearance in Settings. |
 | **Workspace Bar** | Shows the clickable [workspace bar](/features/workspace-bar/) on each display. |
@@ -38,9 +38,8 @@ Clicking OmniWM's status bar icon opens a menu of toggle tiles for the behaviors
 | **Follow Monitor** | After moving a window or column to another workspace, switches there and keeps it focused. |
 | **Move Edge** | At a workspace edge, Move Window sends the focused window to the adjacent routed display and follows it. |
 | **Mouse Warp** | Moves the pointer across matching display edges using OmniWM's Routing Arrangement. On by default; available only with multiple displays. |
-| **Hide Menu Icons** | Hides the menu-bar items selected in Settings (shown only where Hidden Bar concealment is available). |
 
-Hovering a tile shows a help card explaining the toggle, with a live preview of the behavior.
+Open **Settings → General → Quick Settings** to see a description beneath each switch.
 
 :::tip
 When Focus Mouse is on, hold the Focus Lock modifier to move the pointer across windows without changing focus.

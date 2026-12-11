@@ -134,7 +134,6 @@ public enum IPCWorkspaceLayout: String, Codable, Equatable, Sendable {
 public enum IPCCommandPaletteMode: String, Codable, CaseIterable, Equatable, Sendable {
     case windows
     case menu
-    case clipboard
     case commands
     case applications
     case files

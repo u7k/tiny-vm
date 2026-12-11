@@ -10,7 +10,6 @@ import struct
 import subprocess
 import sys
 import tempfile
-import tomllib
 from pathlib import Path
 
 
@@ -59,8 +58,8 @@ PLURAL_CATEGORIES = {
     "zh-Hans": {"other"},
 }
 
-LOCALIZED_SOURCES = ("Sources/OmniWM", "Sources/OmniWMApp")
-LOCALIZED_MODULES = ("OmniWM", "OmniWMApp")
+LOCALIZED_SOURCES = tuple(f"Sources/{name}" for name in ("App", "Core", "Config", "MacIntegration", "Terminal", "UI"))
+LOCALIZED_MODULES = ("OmniWM", "App")
 LOCALIZED_TYPES = ("LocalizedStringKey", "LocalizedStringResource", "String.LocalizationValue")
 LOCALIZATION_INITIALIZERS = {
     "Foundation.(file).String extension.init(localized:table:bundle:locale:comment:)": ("localized", None, "table"),
@@ -213,6 +212,8 @@ def validate_catalog_data(data, label):
 
 
 def shell_keys(folders):
+    import tomllib
+
     used = set()
     for widget in sorted(widget for folder in folders for widget in folder.rglob("*.luau")):
         used.update(SHELL_KEY.findall(widget.read_text()))
@@ -224,6 +225,8 @@ def shell_keys(folders):
 
 
 def style_keys(style):
+    import tomllib
+
     required = shell_keys((style,))
     optional = set()
     for file in style.rglob("*.toml"):
@@ -247,6 +250,8 @@ def table_arguments(key, english):
 
 
 def validate_style_strings(styles, shell_strings):
+    import tomllib
+
     for style in sorted(path for path in styles.iterdir() if path.is_dir()):
         tables = {file.stem: tomllib.loads(file.read_text(encoding="utf-8"))
                   for file in sorted((style / "strings").glob("*.toml"))}
@@ -641,7 +646,7 @@ def compiler_stringsdata():
     subprocess.run([
         str(swiftly_bin() / "swift"), "build",
         "--build-system", "swiftbuild", "--arch", "arm64",
-        "--configuration", "debug", "--product", "OmniWM",
+        "--configuration", "debug", "--product", "tinyvm",
         "--scratch-path", str(scratch),
     ], cwd=ROOT, check=True, env=environment)
     output = scratch / "strings"
@@ -717,9 +722,9 @@ def package(bundle, app):
     target = app / "Contents/Resources"
     if not source.is_dir():
         raise ValueError(f"SwiftPM resource bundle has no Contents/Resources: {bundle}")
-    for locale in source.glob("*.lproj"):
-        if locale.is_dir():
-            shutil.copytree(locale, target / locale.name, dirs_exist_ok=True)
+    english = source / "en.lproj"
+    if english.is_dir():
+        shutil.copytree(english, target / english.name, dirs_exist_ok=True)
 
 
 def main():

@@ -18,7 +18,6 @@ fullscreen = "hide"
 [workspaceBar]
 position = "overlappingMenuBar"
 height = 32
-fullWidth = true
 reserveLayoutSpace = true
 transparentBackground = false
 backgroundOpacity = 0

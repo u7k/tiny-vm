@@ -265,7 +265,7 @@ extension ShellVitreusBarTests {
         for animations in [false, true] {
             let widget = try pieceWidget(shell, pieces: Self.titleOrder, animations: animations)
             let pill = try VitreusFixture.frame(widget, key: "shell")
-            let stretch = pill.width - (32 + 12 + 15 + 13 + 36) * unit
+            let stretch = pill.width - (32 + 15 + 13 + 24) * unit
             let middle = pill.minX + 16 * unit + stretch / 2
             for index in 1 ... 3 {
                 let dot = try VitreusFixture.frame(widget, key: "title-dot-\(index)")
@@ -337,7 +337,7 @@ extension ShellVitreusBarTests {
         }
         let pill = try VitreusFixture.frame(widget, key: "shell")
         XCTAssertEqual(pill.width, floatStored((450 + 90 + 12) * unit))
-        let center = pill.maxX - 16 * unit - (12 + 15 + 13 + 36) * unit - 45 * unit
+        let center = pill.maxX - 16 * unit - (15 + 13 + 24) * unit - 45 * unit
         let left = center - 45 * unit
         let step = 24 * unit
         let top = rounded(pill.midY - 9 * unit)
@@ -376,7 +376,7 @@ extension ShellVitreusBarTests {
         let display = VitreusFixture.bar().monitorId
         let pill = try VitreusFixture.frame(widget, key: "shell")
         let expected = [
-            ("bar-search", "open-command-palette", 24.0), ("bar-omniwm", "shell menu", 24),
+            ("bar-omniwm", "shell menu", 24.0),
             ("bar-controls", "shell trigger vitreus drawer-controls \(display)", 26)
         ]
         for (key, command, width) in expected {
@@ -392,7 +392,7 @@ extension ShellVitreusBarTests {
         let rest = try piecePaint(widget, "bar-controls-icon")
         XCTAssertEqual(rest.opacity, 0.65)
         XCTAssertEqual(rest.scale, 1)
-        try pieceAssertHalo(widget, ["bar-search-icon", "bar-omniwm-icon", "bar-controls-icon"])
+        try pieceAssertHalo(widget, ["bar-omniwm-icon", "bar-controls-icon"])
         VitreusFixture.trigger(widget.instance, "drawer-controls", display)
         VitreusFixture.show(widget)
         XCTAssertEqual(try piecePaint(widget, "bar-controls-icon").opacity, 1)
@@ -441,7 +441,6 @@ extension ShellVitreusBarTests {
         }
         XCTAssertTrue(pieceTimers(widget).isEmpty)
         for (zone, icon) in [
-            ("bar-search", "bar-search-icon"),
             ("bar-clock", "clock-group"),
             ("title-next", "title-next-icon")
         ] {
@@ -473,14 +472,12 @@ extension ShellVitreusBarTests {
         let item = ShellHiddenBarItem(id: "wifi", name: "Wi-Fi", image: nil, width: 22, height: 22)
         let tray = ShellHiddenBarData(enabled: true, available: true, items: [item])
         let empty = ShellHiddenBarData(enabled: true, available: true)
-        let pieces: ShellComponentValue = .strings(["title", "tray", "omniwm", "controls"])
         let widget = try pieceWidget(shell) { widget in
             widget.set("media") { ShellMedia(title: "Song", app: "Music", playing: true).write(into: &$0) }
             widget.set("hiddenBar") { tray.write(into: &$0) }
             widget.set("battery") { $0.number(50) }
         }
         let removals: [(String, (ShellRenderedWidget) -> Void)] = [
-            ("bar-search", { VitreusFixture.settings($0, ["pieces": pieces]) }),
             ("title-next", { $0.set("media") { $0.null() } }),
             ("tray-wifi", { $0.set("hiddenBar") { empty.write(into: &$0) } })
         ]

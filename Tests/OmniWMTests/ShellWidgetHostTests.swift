@@ -979,9 +979,6 @@ final class ShellWidgetBarLifecycleTests: XCTestCase {
         XCTAssertTrue(try ShellProfiles.setValue(
             "overlappingMenuBar", at: ShellProfiles.key("workspaceBar", of: "default") + ["position"], in: shell
         ))
-        XCTAssertTrue(try ShellProfiles.setValue(
-            false, at: ShellProfiles.key("workspaceBar", of: "default") + ["fullWidth"], in: shell
-        ))
         controller.settings.workspaceBar.notchMode = .splitActiveLeft
         let manager = makeManager()
         defer { manager.cleanup() }

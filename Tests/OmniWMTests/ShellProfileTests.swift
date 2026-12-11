@@ -117,11 +117,9 @@ final class ShellDefaultsTests: XCTestCase {
             }
             guard case let .table(bar)? = declared["workspaceBar"],
                   case let .integer(height)? = bar["height"],
-                  case let .boolean(fullWidth)? = bar["fullWidth"],
                   case let .string(position)? = bar["position"]
             else { return XCTFail("Missing bar declaration for \(style)") }
             XCTAssertEqual(config.barOverride?.settings.height, Double(height), style)
-            XCTAssertEqual(config.barOverride?.settings.fullWidth, fullWidth, style)
             XCTAssertEqual(config.barOverride?.settings.position?.rawValue, position, style)
             let celestial = style == "celestial"
             let dashboard = config.drawers.first { $0.id == "dashboard" }
@@ -242,7 +240,6 @@ final class ShellDefaultsTests: XCTestCase {
         let bar = try XCTUnwrap(config.barOverride?.settings)
         XCTAssertEqual(bar.position, .overlappingMenuBar)
         XCTAssertEqual(bar.height, 32)
-        XCTAssertEqual(bar.fullWidth, true)
         XCTAssertEqual(bar.reserveLayoutSpace, true)
         XCTAssertEqual(bar.transparentBackground, false)
         XCTAssertEqual(bar.backgroundOpacity, 0)
@@ -806,7 +803,8 @@ final class ShellProfileTests: XCTestCase {
             ($0.source.deletingPathExtension().lastPathComponent, $0.source)
         })
         let names = [
-            "catppuccin", "celestial", "dracula", "everforest", "gruvbox", "kanagawa", "nocturne", "nord", "rose-pine",
+            "catppuccin", "celestial", "dracula", "everforest", "gruvbox", "kanagawa", "nocturne", "nord", "osaka-jade",
+            "rose-pine",
             "tokyo-night", "vitreus", "wayline"
         ]
         for name in names {

@@ -228,7 +228,7 @@ extension ShellVitreusDeskTests {
             _ = try await ShellSettingsPreview.render(.init(
                 config: config, surface: .bar,
                 style: ShellSettingsPreview.style(settings: WorkspaceBarSettings(), config: config), scale: 1,
-                dark: true, fullWidth: true, sourceGeneration: 0
+                dark: true, sourceGeneration: 0
             ))
             XCTFail("the Vitreus profile has no bar lane widgets to preview")
         } catch let failure as ShellScriptFailure {
@@ -254,7 +254,7 @@ extension ShellVitreusDeskTests {
         let config = try VitreusFixture.config(shell)
         let island = try XCTUnwrap(config.island)
         let request = ShellSettingsPreview.Request(
-            config: config, surface: .island(expanded: true), style: .init(), scale: 1, dark: true, fullWidth: true,
+            config: config, surface: .island(expanded: true), style: .init(), scale: 1, dark: true,
             sourceGeneration: 0
         )
         let sample = ShellSettingsPreview.islandData(for: request, config: island)
@@ -291,7 +291,7 @@ extension ShellVitreusDeskTests {
         XCTAssertEqual(alpha(rect.minX - 40, rect.midY), 0)
         try Self.write(expanded, name: "settings-vitreus-expanded-dark-1x\(snapshotSuffix)")
         let compact = try await ShellSettingsPreview.render(.init(
-            config: config, surface: .island(expanded: false), style: .init(), scale: 1, dark: true, fullWidth: true,
+            config: config, surface: .island(expanded: false), style: .init(), scale: 1, dark: true,
             sourceGeneration: 0
         ), renderBudget: renderBudget)
         XCTAssertEqual(CGSize(width: compact.width, height: compact.height), sample.size)

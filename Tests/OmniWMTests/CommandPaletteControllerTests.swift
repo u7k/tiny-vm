@@ -13,8 +13,7 @@ final class CommandPaletteControllerTests: XCTestCase {
     func testTabCyclesForwardAndWrapsAcrossAvailableModes() {
         let transitions: [(CommandPaletteMode, CommandPaletteMode)] = [
             (.windows, .menu),
-            (.menu, .clipboard),
-            (.clipboard, .commands),
+            (.menu, .commands),
             (.commands, .applications),
             (.applications, .files),
             (.files, .windows)
@@ -32,8 +31,7 @@ final class CommandPaletteControllerTests: XCTestCase {
         let transitions: [(CommandPaletteMode, CommandPaletteMode)] = [
             (.windows, .files),
             (.menu, .windows),
-            (.clipboard, .menu),
-            (.commands, .clipboard),
+            (.commands, .menu),
             (.applications, .commands),
             (.files, .applications)
         ]
@@ -49,10 +47,6 @@ final class CommandPaletteControllerTests: XCTestCase {
     func testCycleSkipsUnavailableMenuAndIncludesLauncherModes() {
         XCTAssertEqual(
             modeNavigationTarget(currentMode: .windows, isMenuModeAvailable: false),
-            .clipboard
-        )
-        XCTAssertEqual(
-            modeNavigationTarget(currentMode: .clipboard, isMenuModeAvailable: false),
             .commands
         )
         XCTAssertEqual(
@@ -81,10 +75,6 @@ final class CommandPaletteControllerTests: XCTestCase {
         )
         XCTAssertEqual(
             modeNavigationTarget(currentMode: .commands, isMenuModeAvailable: false, modifiers: .shift),
-            .clipboard
-        )
-        XCTAssertEqual(
-            modeNavigationTarget(currentMode: .clipboard, isMenuModeAvailable: false, modifiers: .shift),
             .windows
         )
     }
@@ -115,9 +105,8 @@ final class CommandPaletteControllerTests: XCTestCase {
             directModeTarget(keyCode: UInt16(kVK_ANSI_2), characters: "2"),
             .menu
         )
-        XCTAssertEqual(
-            directModeTarget(keyCode: UInt16(kVK_ANSI_3), characters: "3"),
-            .clipboard
+        XCTAssertNil(
+            directModeTarget(keyCode: UInt16(kVK_ANSI_3), characters: "3")
         )
         XCTAssertEqual(
             directModeTarget(keyCode: UInt16(kVK_ANSI_4), characters: "4"),
@@ -144,7 +133,6 @@ final class CommandPaletteControllerTests: XCTestCase {
         let azertyRow: [Int: (String, CommandPaletteMode)] = [
             kVK_ANSI_1: ("&", .windows),
             kVK_ANSI_2: ("é", .menu),
-            kVK_ANSI_3: ("\"", .clipboard),
             kVK_ANSI_4: ("'", .commands),
             kVK_ANSI_5: ("(", .applications),
             kVK_ANSI_6: ("§", .files)
@@ -158,7 +146,6 @@ final class CommandPaletteControllerTests: XCTestCase {
         let keypad: [(Int, CommandPaletteMode)] = [
             (kVK_ANSI_Keypad1, .windows),
             (kVK_ANSI_Keypad2, .menu),
-            (kVK_ANSI_Keypad3, .clipboard),
             (kVK_ANSI_Keypad4, .commands),
             (kVK_ANSI_Keypad5, .applications),
             (kVK_ANSI_Keypad6, .files)
@@ -222,10 +209,6 @@ final class CommandPaletteControllerTests: XCTestCase {
         XCTAssertEqual(
             CommandPalettePresentation.modeHint(for: .menu),
             .init(title: "Menu", shortcut: "⌘2")
-        )
-        XCTAssertEqual(
-            CommandPalettePresentation.modeHint(for: .clipboard),
-            .init(title: "Clipboard", shortcut: "⌘3")
         )
         XCTAssertEqual(
             CommandPalettePresentation.modeHint(for: .commands),
@@ -323,9 +306,9 @@ final class CommandPaletteControllerTests: XCTestCase {
         ))
     }
 
-    func testCompactModePickerLeaves326PointSearchField() {
-        XCTAssertEqual(CommandPaletteModePicker.compactWidth, 304)
-        XCTAssertEqual(CommandPalettePanel.width - CommandPaletteModePicker.compactWidth - 10, 326)
+    func testCompactModePickerLeaves378PointSearchField() {
+        XCTAssertEqual(CommandPaletteModePicker.compactWidth, 252)
+        XCTAssertEqual(CommandPalettePanel.width - CommandPaletteModePicker.compactWidth - 10, 378)
     }
 
     func testHiddenManagedRowsRemainSearchableAndSortAfterVisibleRows() throws {
@@ -678,24 +661,6 @@ final class CommandPaletteControllerTests: XCTestCase {
         let hiddenHeight = commandPaletteWindowRowHeight(isAppHidden: true)
 
         XCTAssertEqual(hiddenHeight, visibleHeight)
-    }
-
-    func testClipboardSearchFindsFullContentAndKeepsPinnedResultsFirst() {
-        let unpinned = ClipboardPaletteItem(
-            id: UUID(), title: "Short", subtitle: "", kind: .text, sourceBundleIdentifier: nil,
-            lastCopiedAt: .distantPast, numberOfCopies: 1, byteCount: 20,
-            searchText: "matching full text"
-        )
-        let pinned = ClipboardPaletteItem(
-            id: UUID(), title: "Longer title", subtitle: "", kind: .text, sourceBundleIdentifier: nil,
-            lastCopiedAt: .distantPast, numberOfCopies: 1, byteCount: 20,
-            isPinned: true, searchText: "matching full text"
-        )
-
-        XCTAssertEqual(
-            CommandPaletteSearch.filterClipboardItems([unpinned, pinned], query: "matching").map(\.id),
-            [pinned.id, unpinned.id]
-        )
     }
 
     private func modeNavigationTarget(

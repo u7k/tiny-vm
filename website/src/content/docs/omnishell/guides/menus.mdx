@@ -59,9 +59,16 @@ omniwmctl shell toggle quick-menu
 
 ## 4. Reuse the popout in a drawer
 
-1. Open **Settings > Styles & Widgets > Drawers** and add a drawer named **quick-drawer**.
-2. Choose the **Right** edge and add **quick-menu** to its widgets.
-3. Open it with the command below. To open it at the edge, turn on the drawer's **Open on Hover** option.
+In `shell.toml`, add a right-edge drawer to the default profile. Set `hover = true` to open it when the pointer reaches the edge.
+
+```toml
+[profiles.default.drawer.quick-drawer]
+edge = "right"
+widgets = ["quick-menu"]
+hover = true
+```
+
+Open the drawer with this command.
 
 ```sh
 omniwmctl shell toggle quick-drawer

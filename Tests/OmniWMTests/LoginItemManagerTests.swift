@@ -32,6 +32,75 @@ final class LoginItemManagerTests: XCTestCase {
         }
     }
 
+    private func withFreshDefaults(_ check: (UserDefaults) throws -> Void) throws {
+        let domain = "LoginItemManagerTests." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: domain))
+        defer { defaults.removePersistentDomain(forName: domain) }
+        try check(defaults)
+    }
+
+    func testFirstLaunchRegistersOnceAndHonorsLaterOptOut() throws {
+        try withFreshDefaults { defaults in
+            let service = FakeLoginItemService()
+            let manager = LoginItemManager(service: service)
+            manager.applyFirstLaunchDefault(defaults: defaults)
+            XCTAssertTrue(manager.isEnabled)
+            XCTAssertEqual(service.registerCalls, 1)
+
+            manager.setEnabled(false)
+            LoginItemManager(service: service).applyFirstLaunchDefault(defaults: defaults)
+            XCTAssertEqual(service.registerCalls, 1)
+            XCTAssertEqual(service.status, .notRegistered)
+        }
+    }
+
+    func testFirstLaunchRequestsRegistrationWhenMainAppHasNoRecord() throws {
+        try withFreshDefaults { defaults in
+            let service = FakeLoginItemService()
+            service.status = .notFound
+            let manager = LoginItemManager(service: service)
+            manager.applyFirstLaunchDefault(defaults: defaults)
+            XCTAssertEqual(service.registerCalls, 1)
+            XCTAssertTrue(manager.isEnabled)
+        }
+    }
+
+    func testFirstLaunchRespectsExistingSystemStatusAndChangesInSystemSettings() throws {
+        for status: SMAppService.Status in [.enabled, .requiresApproval] {
+            try withFreshDefaults { defaults in
+                let service = FakeLoginItemService()
+                service.status = status
+                let manager = LoginItemManager(service: service)
+                manager.applyFirstLaunchDefault(defaults: defaults)
+                XCTAssertEqual(service.registerCalls, 0)
+                XCTAssertEqual(manager.isEnabled, status == .enabled)
+                XCTAssertEqual(manager.requiresApproval, status == .requiresApproval)
+
+                service.status = .notRegistered
+                LoginItemManager(service: service).applyFirstLaunchDefault(defaults: defaults)
+                XCTAssertEqual(service.registerCalls, 0)
+            }
+        }
+    }
+
+    func testFailedDefaultRegistrationCanStillBeEnabledManually() throws {
+        try withFreshDefaults { defaults in
+            let service = FakeLoginItemService()
+            service.errorToThrow = StubError()
+            let manager = LoginItemManager(service: service)
+            manager.applyFirstLaunchDefault(defaults: defaults)
+            XCTAssertFalse(manager.isEnabled)
+            XCTAssertNotNil(manager.lastErrorDescription)
+
+            service.errorToThrow = nil
+            manager.applyFirstLaunchDefault(defaults: defaults)
+            XCTAssertEqual(service.registerCalls, 1)
+            manager.setEnabled(true)
+            XCTAssertEqual(service.registerCalls, 2)
+            XCTAssertTrue(manager.isEnabled)
+        }
+    }
+
     func testRefreshReflectsCurrentStatus() {
         let service = FakeLoginItemService()
         service.status = .enabled

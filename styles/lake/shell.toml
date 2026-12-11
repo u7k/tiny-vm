@@ -5,7 +5,6 @@ trailing = ["media", "notifications", "volume", "wifi", "battery-details", "cont
 [workspaceBar]
 position = "overlappingMenuBar"
 height = 32
-fullWidth = true
 reserveLayoutSpace = true
 transparentBackground = false
 backgroundOpacity = 0.1

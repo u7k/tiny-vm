@@ -23,7 +23,7 @@ function render(ctx)
     if not m then
         return ui.box{ w = 0, h = 0 }
     end
-    local behaviour = { onClick = "open-command-palette windows", help = m.help }
+    local behaviour = { help = m.help }
     local button = look.activeWindowBar and look.activeWindowBar(ctx, m)
     if not button then
         local scale = look.scale(ctx)

@@ -11,7 +11,7 @@ final class HotkeyAdvisoryDetectorTests: XCTestCase {
 
     @MainActor
     func testAdvisoryFiresOnceForEnabledSystemChordAtDefault() throws {
-        let defaults = HotkeyBindingRegistry.defaults()
+        let defaults = [HotkeyBinding(id: "openCommandPalette", command: .openCommandPalette, binding: commandPaletteChord())]
         let defaultChord = try XCTUnwrap(
             defaults.first(where: { $0.id == "openCommandPalette" })?.binding.chordBinding
         )
@@ -34,7 +34,7 @@ final class HotkeyAdvisoryDetectorTests: XCTestCase {
 
     @MainActor
     func testAdvisorySuppressedWhenSystemChordIsDisabledOrUnknown() {
-        let defaults = HotkeyBindingRegistry.defaults()
+        let defaults = [HotkeyBinding(id: "openCommandPalette", command: .openCommandPalette, binding: commandPaletteChord())]
         let disabled = HotkeyAdvisoryDetector.issues(
             currentBindings: defaults,
             defaults: defaults,
@@ -53,7 +53,7 @@ final class HotkeyAdvisoryDetectorTests: XCTestCase {
     @MainActor
     func testAdvisorySuppressedForUnassignedOrDifferentChordWithoutQueryingSystem() {
         for unassigned in [false, true] {
-            let defaults = HotkeyBindingRegistry.defaults()
+            let defaults = [HotkeyBinding(id: "openCommandPalette", command: .openCommandPalette, binding: commandPaletteChord())]
             var current = defaults
             if let index = current.firstIndex(where: { $0.id == "openCommandPalette" }) {
                 current[index].binding = unassigned ? .unassigned : .chord(
@@ -83,7 +83,7 @@ final class HotkeyAdvisoryDetectorTests: XCTestCase {
         var queryCount = 0
         let issues = HotkeyAdvisoryDetector.issues(
             currentBindings: [],
-            defaults: HotkeyBindingRegistry.defaults(),
+            defaults: [HotkeyBinding(id: "openCommandPalette", command: .openCommandPalette, binding: commandPaletteChord())],
             systemHotkeyQuery: { _ in
                 queryCount += 1
                 return true

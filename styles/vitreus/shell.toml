@@ -9,7 +9,6 @@ trailing = []
 [workspaceBar]
 position = "overlappingMenuBar"
 height = 1
-fullWidth = true
 reserveLayoutSpace = false
 hideEmptyWorkspaces = false
 transparentBackground = true

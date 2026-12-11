@@ -246,14 +246,12 @@ local function place(k, cx: number, top: number, names, widths, givenWidth: numb
     })
 end
 
-local function islandPill(k, island, style, names, widths)
+local function islandPill(k, island, names, widths)
     local gap, notch, tail = 12 * k.bu, island.notch, 30 * k.bu
     local band = if notch then { x0 = notch.x - gap, x1 = notch.x + notch.w + gap } else nil
     local right = island.size.w - units.edge
-    if not style.fullWidth then
-        local pill = place(k, island.size.w / 2, units.edge, names, widths, nil, nil, band, if band then tail else nil)
-        if not band or pill.w <= right - units.edge then return pill end
-    end
+    local pill = place(k, island.size.w / 2, units.edge, names, widths, nil, nil, band, if band then tail else nil)
+    if not band or pill.w <= right - units.edge then return pill end
     return place(k, (units.edge + right) / 2, units.edge, names, widths, right - units.edge, nil, band, tail)
 end
 
@@ -286,7 +284,7 @@ local function geometry(ctx, island)
     local frameGeometry = frame.geometry(ctx, k, island.size, names, widths, place, metrics)
     local opener = { x = island.size.w - 41 * k.cu, y = units.edge + 20 * k.u }
     local usable = island.usableRect
-    local pill = if islandLayout and style then islandPill(k, island, style, names, widths)
+    local pill = if islandLayout and style then islandPill(k, island, names, widths)
         elseif frameGeometry then frameGeometry.pill else nil
     local docked = islandLayout and pill and pill.slots.opener
     if docked then opener = { x = docked.cx, y = pill.cy, scale = docked.w / (32 * k.cu) } end

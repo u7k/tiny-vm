@@ -427,7 +427,6 @@ final class StatusMenuControlHelpTests: XCTestCase {
                     try PropertyListSerialization.data(fromPropertyList: [[String: Any]](), format: .binary, options: 0)
                 }, write: { _ in XCTFail("The status-menu settings must not change native preferences") }) : nil
             )),
-            clipboardHistoryDirectory: root.appendingPathComponent("clipboard", isDirectory: true),
             diagnosticsDirectory: root.appendingPathComponent("diagnostics", isDirectory: true)
         )
         controller.workspaceBarManager.setup(controller: controller, settings: settings)

@@ -132,7 +132,7 @@ extension ShellVitreusBarTests {
         let screen = monitor.frame.insetBy(dx: -frameRounding, dy: -frameRounding)
         let keys = [
             "workspace-square-2", "workspace-icon-1-1-0", "workspace-icon-1-1-1", "workspace-icon-2-2-0",
-            "workspace-icon-2-2-1", "scratchpad-1", "bar-search", "bar-stats", "bar-omniwm", "bar-controls"
+            "workspace-icon-2-2-1", "scratchpad-1", "bar-stats", "bar-omniwm", "bar-controls"
         ]
         for layout in ["island", "ftop", "fbottom", "seg", "left", "right"] {
             let widget = try sharedWidget(data, layout: layout)

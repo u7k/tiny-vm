@@ -317,20 +317,23 @@ class LocalizationTests(unittest.TestCase):
                         localization.validate_shell_usage(strings, (widgets,))
             localization.validate_shell_usage(dict.fromkeys(titles, {}), (widgets,))
 
-    def test_packaging_places_locales_in_main_app_bundle(self):
+    def test_packaging_places_only_english_in_main_app_bundle(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            bundle = root / "OmniWM_OmniWM.bundle"
-            source = bundle / "Contents/Resources/fr.lproj"
+            bundle = root / "tinyvm_OmniWM.bundle"
+            source = bundle / "Contents/Resources/en.lproj"
             source.mkdir(parents=True)
-            (source / "Localizable.strings").write_text('"Open" = "Ouvrir";')
+            (source.parent / "fr.lproj").mkdir()
+            (source.parent / "fr.lproj/Localizable.strings").write_text('"Open" = "Ouvrir";')
+            (source / "Localizable.strings").write_text('"Open" = "Open";')
             (source / "InfoPlist.strings").write_text('"NSMicrophoneUsageDescription" = "Microphone";')
             app = root / "OmniWM.app"
             (app / "Contents/Resources").mkdir(parents=True)
             localization.package(bundle, app)
-            copied = app / "Contents/Resources/fr.lproj/Localizable.strings"
-            self.assertEqual(copied.read_text(), '"Open" = "Ouvrir";')
-            self.assertTrue((app / "Contents/Resources/fr.lproj/InfoPlist.strings").is_file())
+            copied = app / "Contents/Resources/en.lproj/Localizable.strings"
+            self.assertEqual(copied.read_text(), '"Open" = "Open";')
+            self.assertFalse((app / "Contents/Resources/fr.lproj").exists())
+            self.assertTrue((app / "Contents/Resources/en.lproj/InfoPlist.strings").is_file())
 
 
 class CompilerMetadataTests(unittest.TestCase):
@@ -453,10 +456,10 @@ class CompilerMetadataTests(unittest.TestCase):
 
     def extraction(self, root, localized):
         scratch = root / ".build/localization"
-        source = root / "Sources/OmniWM/Sample.swift"
+        source = root / "Sources/UI/Sample.swift"
         files = {
             "OmniWM": [scratch / "DerivedSources/resource_bundle_accessor.swift", source],
-            "OmniWMApp": [root / "Sources/OmniWMApp/App.swift"],
+            "App": [root / "Sources/App/App.swift"],
         }
         tasks = []
         for module, paths in files.items():
@@ -492,7 +495,7 @@ class CompilerMetadataTests(unittest.TestCase):
             found, calls, source = self.extraction(root, localized=True)
             self.assertEqual(calls[1], [
                 "/custom swiftly/bin/swift", "build", "--build-system", "swiftbuild", "--arch", "arm64",
-                "--configuration", "debug", "--product", "OmniWM", "--scratch-path", str(root / ".build/localization"),
+                "--configuration", "debug", "--product", "tinyvm", "--scratch-path", str(root / ".build/localization"),
             ])
             self.assertEqual([call[0] for call in calls[2:]], ["/toolchain/usr/bin/swiftc"] * 2)
             self.assertEqual(len(found), 1)

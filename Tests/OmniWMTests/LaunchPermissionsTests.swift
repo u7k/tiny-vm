@@ -2,13 +2,14 @@
 // Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
 
 @testable import OmniWM
+import IOKit.hidsystem
 import XCTest
 
 @MainActor
 final class LaunchPermissionsTests: XCTestCase {
     private final class State {
         var accessibilityGranted = false
-        var inputMonitoringGranted = false
+        var inputMonitoringStatus = kIOHIDAccessTypeUnknown
         var screenRecordingGranted = false
         var requested: [LaunchPermissionKind] = []
     }
@@ -20,7 +21,7 @@ final class LaunchPermissionsTests: XCTestCase {
             for input in [false, true] {
                 for screen in [false, true] {
                     state.accessibilityGranted = ax
-                    state.inputMonitoringGranted = input
+                    state.inputMonitoringStatus = input ? kIOHIDAccessTypeGranted : kIOHIDAccessTypeDenied
                     state.screenRecordingGranted = screen
                     let ready = ax && input && screen
                     XCTAssertEqual(model.confirmStart(), ready)
@@ -43,7 +44,7 @@ final class LaunchPermissionsTests: XCTestCase {
         XCTAssertTrue(model.snapshot.accessibilityGranted)
         XCTAssertTrue(model.snapshot.screenRecordingGranted)
         XCTAssertFalse(model.snapshot.inputMonitoringGranted)
-        state.inputMonitoringGranted = true
+        state.inputMonitoringStatus = kIOHIDAccessTypeGranted
         model.refresh()
         XCTAssertTrue(model.snapshot.allGranted)
         state.accessibilityGranted = false
@@ -51,11 +52,23 @@ final class LaunchPermissionsTests: XCTestCase {
         XCTAssertFalse(model.snapshot.accessibilityGranted)
     }
 
+    func testOpeningPermissionsOnlyRequestsUndeterminedInputMonitoring() {
+        let state = State()
+        let model = LaunchPermissionsModel(environment: environment(state))
+        model.requestInputMonitoringIfUndetermined()
+        state.inputMonitoringStatus = kIOHIDAccessTypeDenied
+        model.refresh()
+        model.requestInputMonitoringIfUndetermined()
+        state.inputMonitoringStatus = kIOHIDAccessTypeGranted
+        model.requestInputMonitoringIfUndetermined()
+        XCTAssertEqual(state.requested, [.inputMonitoring])
+    }
+
     private func environment(_ state: State) -> LaunchPermissionEnvironment {
         LaunchPermissionEnvironment(
             accessibilityGranted: { state.accessibilityGranted },
             requestAccessibility: { state.requested.append(.accessibility) },
-            inputMonitoringGranted: { state.inputMonitoringGranted },
+            inputMonitoringStatus: { state.inputMonitoringStatus },
             requestInputMonitoring: { state.requested.append(.inputMonitoring) },
             screenRecordingGranted: { state.screenRecordingGranted },
             requestScreenRecording: { state.requested.append(.screenRecording) }

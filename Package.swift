@@ -1,4 +1,4 @@
-// swift-tools-version: 6.5
+// swift-tools-version: 6.4
 import Foundation
 import PackageDescription
 
@@ -9,15 +9,15 @@ let liveCheckSettings: [SwiftSetting] = ProcessInfo.processInfo.environment["OMN
     : [.define("OMNIWM_LIVE_CHECKS")]
 
 let package = Package(
-    name: "OmniWM",
+    name: "tinyvm",
     defaultLocalization: "en",
     platforms: [
-        .macOS(.v26)
+        .macOS("27.0")
     ],
     products: [
         .executable(
-            name: "OmniWM",
-            targets: ["OmniWMApp"]
+            name: "tinyvm",
+            targets: ["App"]
         ),
         .executable(
             name: "omniwmctl",
@@ -119,9 +119,11 @@ let package = Package(
                 .treatAllWarnings(as: .error)
             ]
         ),
+        .target(name: "Core", path: "Sources/Core/Layout/Niri/Geometry"),
         .target(
             name: "OmniWM",
             dependencies: [
+                "Core",
                 "GhosttyKit",
                 "OmniWMIPC",
                 "OmniWMAudioTap",
@@ -132,12 +134,18 @@ let package = Package(
                 "OmniWMShellCore",
                 .product(name: "TOML", package: "swift-toml")
             ],
-            path: "Sources/OmniWM",
+            path: "Sources",
+            exclude: [
+                "App/Main.swift", "App/SettingsSceneRedirectView.swift", "Core/Layout/Niri/Geometry",
+                "OmniWMIPC", "OmniWMCtl", "OmniWMLayerCorners", "OmniWMAudioTap", "OmniWMNowPlaying",
+                "OmniWMLauncherSPI", "OmniWMLuau", "OmniWMScriptHost", "OmniWMMaterialColor", "OmniWMShellCore"
+            ],
+            sources: ["App/Lifecycle", "Core", "Config", "MacIntegration", "Terminal", "UI"],
             resources: [
-                .process("Resources"),
-                .copy("Core/IssueReporter/Prompts"),
-                .copy("ShellDefault"),
-                .copy("ShellApps")
+                .process("OmniWM/Resources"),
+                .copy("OmniWM/Prompts"),
+                .copy("OmniWM/ShellDefault"),
+                .copy("OmniWM/ShellApps")
             ],
             swiftSettings: [
                 .swiftLanguageMode(.v6),
@@ -163,9 +171,10 @@ let package = Package(
             ]
         ),
         .executableTarget(
-            name: "OmniWMApp",
+            name: "App",
             dependencies: ["OmniWM"],
-            path: "Sources/OmniWMApp",
+            path: "Sources/App",
+            exclude: ["Lifecycle"],
             swiftSettings: [
                 .swiftLanguageMode(.v6),
                 .treatAllWarnings(as: .error)
@@ -189,7 +198,7 @@ let package = Package(
         .testTarget(
             name: "OmniWMTests",
             dependencies: [
-                "OmniWM", "OmniWMAudioTap", "OmniWMCtl", "OmniWMLayerCorners", "OmniWMMaterialColor",
+                "Core", "OmniWM", "OmniWMAudioTap", "OmniWMCtl", "OmniWMLayerCorners", "OmniWMMaterialColor",
                 "OmniWMScriptHost",
                 "OmniWMShellCore"
             ],

@@ -9,9 +9,9 @@ Bar widgets and popouts use the same widget package. `render(ctx)` supplies the 
 
 ## Bar lanes
 
-`leading`, `center` and `trailing` are the bar's three groups, in order; widgets in a split bar's active island come from `leading` and `center`. With **Full Width** on, the bar spans the screen edge and the groups sit at its start, center and end; **Notch Mode** then picks where `center` goes on a notched display.
+Widgets appear in three groups, from `leading` through `center` to `trailing`. A split bar draws its active island from the `leading` and `center` groups. To center the workspace numbers on their own, put `workspaces` in `center` and leave the other two groups empty.
 
-An enabled full-width bar requests macOS menu-bar auto-hide unless its position is **Below Menu Bar**. Moving the last requesting bar below the menu bar, disabling it or quitting OmniWM normally restores the previous preference if it still matches the value OmniWM applied. Another display's full-width bar can keep automatic hiding active because the preference is system-wide. See [Full Width](/features/workspace-bar/#layout-and-appearance-options) for manual hiding and crash recovery. At overlapping top placement, the bar stays above the native menu bar. The themed presets reserve their occupied space for tiled windows; **Reserve Space for Workspace Bar** controls this, and an automatically hidden workspace bar does not reserve space.
+**Reserve Space for Workspace Bar** keeps tiled windows clear of the bar. An automatically hidden bar reserves no space.
 
 **Settings > Styles & Widgets > Bar** edits them for the selected style: drag to reorder, select **Add Widget…** to choose a group, and select a widget for its options or **Remove from Bar**. **Use Style Layout…** restores all three groups together. Right-click a widget on the bar to move it, take it off the bar or open these settings; when the widget uses right-click itself, Option + right-click opens the same menu. Your own widgets in `widgets/` are listed there to add.
 
@@ -52,7 +52,7 @@ Use stable element keys for interactive controls. The [UI elements](/omnishell/r
 
 ## Drawers
 
-Configure drawers under **Settings > Styles & Widgets > Drawers**: add a drawer, choose its edge and widgets, arrange them, and adjust hover, close, hover area, and background behavior. **Configure Shortcut…** opens the registered Toggle action; enable the bar or island first if the drawer has not been loaded.
+Configure drawers in `shell.toml`. The active style must have its bar or island enabled to load drawers.
 
 A `[drawer.<id>]` stacks the popouts of its widgets in one panel on a screen edge, like a control center. Open it with `shell toggle <id>`, from a click, with **Settings > Keyboard Shortcuts > Toggle \<id\>**, or by moving the pointer to that edge when `hover = true`. Only one drawer or popout is open at a time. `width = 900` limits the hover to that stretch of the edge's middle, and `reach = 10` lets the pointer open it from up to 10 points away from the edge. `close = "leave"` closes it as soon as the pointer leaves it; opened by a click or hotkey, it stays until the pointer has been inside and left. `chrome = false` drops the panel's own background, padding and slide, so the widget draws the whole panel flush against the edge, beside the bar, with room to overshoot.
 
