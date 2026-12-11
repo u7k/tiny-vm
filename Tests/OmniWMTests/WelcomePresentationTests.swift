@@ -20,7 +20,7 @@ final class WelcomePresentationTests: XCTestCase {
         XCTAssertTrue(fixture.reloadedRuntimeState().welcomePresented)
         XCTAssertEqual(try fixture.view().reason, .firstRun)
         XCTAssertEqual(WelcomeReason.firstRun.primaryActionTitle, "Get Started")
-        XCTAssertEqual(window.title, "Welcome to OmniWM")
+        XCTAssertEqual(window.title, "Welcome to tinyvm")
         XCTAssertEqual(window.styleMask, [.titled, .closable, .resizable])
         XCTAssertEqual(window.collectionBehavior, [.moveToActiveSpace])
         XCTAssertEqual(window.contentMinSize, WelcomeView.minimumSize)

@@ -28,7 +28,7 @@ struct MonitorSetupMacOSArrangementStep: View {
             MonitorSetupExplanation(
                 title: String(localized: "First, make a technical staircase"),
                 text: String(
-                    localized: "This macOS arrangement is intentionally different from your desk. It keeps OmniWM’s hidden windows from appearing on another display."
+                    localized: "This macOS arrangement is intentionally different from your desk. It keeps tinyvm’s hidden windows from appearing on another display."
                 )
             )
 
@@ -40,7 +40,7 @@ struct MonitorSetupMacOSArrangementStep: View {
             MonitorSetupInstructionRow(
                 number: 1,
                 title: String(localized: "Put your physically largest or widest display at the bottom"),
-                detail: String(localized: "OmniWM cannot measure physical screen size, so choose the display yourself.")
+                detail: String(localized: "tinyvm cannot measure physical screen size, so choose the display yourself.")
             )
             MonitorSetupInstructionRow(
                 number: 2,
@@ -91,7 +91,7 @@ struct MonitorSetupMacOSArrangementStep: View {
                     Text("I arranged the displays like the staircase above")
                 }
                 .disabled(liveMonitors.count < 2)
-                .accessibilityHint("Confirms the physical size and corner placement that OmniWM cannot verify.")
+                .accessibilityHint("Confirms the physical size and corner placement that tinyvm cannot verify.")
             }
         }
     }
@@ -142,9 +142,9 @@ struct MonitorSetupPhysicalArrangementStep: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             MonitorSetupExplanation(
-                title: String(localized: "Now show OmniWM where the displays really are"),
+                title: String(localized: "Now show tinyvm where the displays really are"),
                 text: String(
-                    localized: "macOS keeps the technical staircase. In OmniWM, arrange the numbered tiles to match which display is left, right, above, or below on your desk."
+                    localized: "macOS keeps the technical staircase. In tinyvm, arrange the numbered tiles to match which display is left, right, above, or below on your desk."
                 )
             )
 
@@ -159,7 +159,7 @@ struct MonitorSetupPhysicalArrangementStep: View {
                     .accessibilityHidden(true)
                 MonitorSetupMapLabel(
                     icon: "display.2",
-                    title: "OmniWM",
+                    title: "tinyvm",
                     detail: String(localized: "Your real desk")
                 )
             }
@@ -168,7 +168,7 @@ struct MonitorSetupPhysicalArrangementStep: View {
             MonitorSetupCard {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("OmniWM routing arrangement")
+                        Text("tinyvm routing arrangement")
                             .font(.headline)
                         Text("Drag tiles, or use the arrow buttons below.")
                             .font(.caption)

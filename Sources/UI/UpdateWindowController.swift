@@ -100,7 +100,7 @@ private struct UpdatePopupView: View {
                 Image(systemName: "arrow.down.circle.fill")
                     .font(.system(size: 26, weight: .semibold))
                     .foregroundStyle(.tint)
-                Text("OmniWM Update Available")
+                Text("tinyvm Update Available")
                     .font(.system(size: 28, weight: .bold))
             }
 
@@ -181,11 +181,11 @@ private struct UpdatePopupView: View {
             Group {
                 if configuration.installUpdate == nil {
                     Text(
-                        "Updates stay manual. OmniWM can open the release page or copy the Homebrew upgrade command for you."
+                        "Updates stay manual. tinyvm can open the release page or copy the Homebrew upgrade command for you."
                     )
                 } else {
                     Text(
-                        "Install and Relaunch downloads this release from GitHub, checks its signature, replaces this copy of OmniWM and relaunches it."
+                        "Install and Relaunch downloads this release from GitHub, checks its signature, replaces this copy of tinyvm and relaunches it."
                     )
                 }
             }

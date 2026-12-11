@@ -334,10 +334,15 @@ extension ShellConfig {
         }
     }
 
+    func themeFile(named name: String) -> URL? {
+        guard name != "native", Self.isName(name) else { return nil }
+        let path = "themes/\(name).toml"
+        return file(path) ?? ShellDefaults.bundledFile(path)
+    }
+
     private static func loadTheme(into config: inout ShellConfig, _ problems: inout [String]) -> [String: TOMLNode]? {
         guard config.themeName != "native" else { return nil }
-        let path = "themes/\(config.themeName).toml"
-        let themeURL = isName(config.themeName) ? config.file(path) ?? ShellDefaults.bundledFile(path) : nil
+        let themeURL = config.themeFile(named: config.themeName)
         if themeURL == nil, config.themeName == ShellWallpaperPalette.themeName {
             return nil
         }

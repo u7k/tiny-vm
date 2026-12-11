@@ -15,7 +15,6 @@ extension StatusMenuItem {
         case .advanced: String(localized: "Advanced")
         case .diagnostics: String(localized: "Diagnostics")
         case .helpLinks: String(localized: "Help & Links")
-        case .sponsors: String(localized: "Omni Sponsors")
         }
     }
 
@@ -30,7 +29,6 @@ extension StatusMenuItem {
         case .advanced: "slider.horizontal.3"
         case .diagnostics: "stethoscope"
         case .helpLinks: "questionmark.circle"
-        case .sponsors: "sparkles"
         }
     }
 }

@@ -8,7 +8,6 @@ struct NetworkPermissionsSettingsPage: View {
     @Bindable var controller: WMController
     @Environment(SettingsNavigationModel.self) private var navigation
     @State private var problem: String?
-    @State private var loaded = false
 
     private var configuration: ShellConfigurationCoordinator {
         controller.workspaceBarManager.shellConfiguration
@@ -33,12 +32,13 @@ struct NetworkPermissionsSettingsPage: View {
                 if !permissions.managed.invalidKeys.isEmpty {
                     policyErrorSection(permissions.managed.invalidKeys)
                 }
-                widgetsSection(page.widgets)
                 ForEach(page.widgets) { widget in
                     NetworkPermissionsWidgetSection(widget: widget, permissions: settings.shellPermissions)
                         .id(widget.anchor)
                 }
-                programsSection(page.programs, managed: permissions.managed)
+                if !page.programs.isEmpty || !permissions.managed.providersAllowed {
+                    programsSection(page.programs, managed: permissions.managed)
+                }
                 servicesSection(decisions.services, permissions: permissions)
             }
             .formStyle(.grouped)
@@ -51,7 +51,6 @@ struct NetworkPermissionsSettingsPage: View {
         .task {
             do { try await configuration.ensureLoaded() }
             catch { problem = error.localizedDescription }
-            loaded = true
         }
         .shellSettingsError($problem, title: "Unable to Refresh Shell Settings")
     }
@@ -61,29 +60,12 @@ struct NetworkPermissionsSettingsPage: View {
         return Section {
             Label(
                 String(
-                    localized: "Your organization’s policy for OmniWM has invalid values for \(names). OmniWM applies the most restrictive setting until the policy is fixed."
+                    localized: "Your organization’s policy for tinyvm has invalid values for \(names). tinyvm applies the most restrictive setting until the policy is fixed."
                 ),
                 systemImage: "exclamationmark.triangle.fill"
             )
             .foregroundStyle(.red)
         }
-    }
-
-    private func widgetsSection(_ widgets: [NetworkPermissionsPage.Widget]) -> some View {
-        Section {
-            if widgets.isEmpty, !loaded {
-                ProgressView().frame(maxWidth: .infinity)
-            } else if widgets.isEmpty, configuration.metadataError == nil {
-                SettingsCaption(localized: "No installed widget declares a network server.")
-            } else {
-                SettingsCaption(
-                    localized: "Widgets can reach only the servers they declare. OmniWM asks the first time a widget connects to a server you haven’t decided on. Changes take effect on the widget’s next request."
-                )
-            }
-        } header: {
-            Text("Widgets")
-        }
-        .id(NetworkPermissionsPage.widgetsAnchor)
     }
 
     private func programsSection(
@@ -95,14 +77,11 @@ struct NetworkPermissionsSettingsPage: View {
                 NetworkPermissionsProgramRow(program: program, permissions: settings.shellPermissions)
                     .id(program.anchor)
             }
-            if programs.isEmpty, loaded, configuration.metadataError == nil {
-                SettingsCaption(localized: "No installed widget includes a native program.")
-            }
             if !managed.providersAllowed {
                 ManagedSettingLabel()
             }
             SettingsCaption(
-                localized: "A program runs as you, with full access to your files and network. OmniWM asks before it first runs and again whenever it changes."
+                localized: "A program runs as you, with full access to your files and network. tinyvm asks before it first runs and again whenever it changes."
             )
         }
         .id(NetworkPermissionsPage.programsAnchor)
@@ -159,7 +138,7 @@ private struct NetworkPermissionsWidgetSection: View {
                 .textSelection(.enabled)
             if let purpose = widget.purpose {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("The widget’s own description").font(.caption).foregroundStyle(.secondary)
+                    Text("Description").font(.caption).foregroundStyle(.secondary)
                     Text(verbatim: purpose)
                 }
             }

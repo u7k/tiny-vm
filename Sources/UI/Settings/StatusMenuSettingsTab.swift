@@ -14,14 +14,14 @@ struct StatusMenuSettingsTab: View {
                 Toggle("Show Control Help", isOn: Bindable(settings.statusMenu).showControlHelp)
                     .id("Show Control Help")
                     .disabled(!settings.statusMenu.showControls)
-                Toggle("Show OmniWM Items", isOn: Bindable(settings.statusMenu).showMenuItems)
-                    .id("Show OmniWM Items")
+                Toggle("Show tinyvm Items", isOn: Bindable(settings.statusMenu).showMenuItems)
+                    .id("Show tinyvm Items")
                 SettingsCaption(
-                    localized: "Show Controls is the master switch for the controls grid. OmniWM Items are Settings, App Rules, updates, and the Advanced, Diagnostics, and Help pages; Quit always stays available."
+                    localized: "Show Controls is the master switch for the controls grid. tinyvm Items are Settings, App Rules, updates, and the Advanced, Diagnostics, and Help pages; Quit always stays available."
                 )
             }
             Section("Controls") {
-                ForEach(StatusMenuControl.allCases.filter { settings.supportsLegacyWindowUtilities || $0 != .hiddenBarEnabled }) { control in
+                ForEach(StatusMenuControl.allCases.filter { $0 != .hiddenBarEnabled }) { control in
                     Toggle(isOn: visibilityBinding(for: control)) {
                         Label(control.label, systemImage: control.icon)
                     }
@@ -32,7 +32,7 @@ struct StatusMenuSettingsTab: View {
                     localized: "Turn off a control to remove its tile from the status menu. The underlying feature keeps its current state."
                 )
             }
-            Section("OmniWM Items") {
+            Section("tinyvm Items") {
                 ForEach(StatusMenuItem.allCases.filter { $0 != .checkForUpdates }) { item in
                     Toggle(isOn: menuItemVisibilityBinding(for: item)) {
                         Label(item.title, systemImage: item.icon)
@@ -41,7 +41,7 @@ struct StatusMenuSettingsTab: View {
                     .disabled(!settings.statusMenu.showMenuItems)
                 }
                 SettingsCaption(
-                    localized: "Hide individual OmniWM items from the status menu. Turn off Show OmniWM Items to hide the whole group at once."
+                    localized: "Hide individual tinyvm items from the status menu. Turn off Show tinyvm Items to hide the whole group at once."
                 )
             }
         }

@@ -31,7 +31,7 @@ struct AppWindowCornerSettings: View {
         statusContent
 
         SettingsCaption(
-            localized: "Changes standard Mac app windows system-wide, including windows OmniWM doesn’t manage. Apps that draw their own window chrome may ignore it."
+            localized: "Changes standard Mac app windows system-wide, including windows tinyvm doesn’t manage. Apps that draw their own window chrome may ignore it."
         )
         SettingsCaption(localized: "Changes take effect after each affected app is fully quit and reopened.")
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
@@ -121,7 +121,7 @@ struct AppWindowCornerSettings: View {
         case .malformed:
             String(localized: "A macOS corner preference has an invalid value.")
         case .outOfRange:
-            String(localized: "The existing macOS corner value is outside OmniWM’s supported range.")
+            String(localized: "The existing macOS corner value is outside tinyvm’s supported range.")
         case .systemDefault,
              .custom:
             ""

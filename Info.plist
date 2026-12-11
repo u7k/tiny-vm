@@ -48,6 +48,12 @@
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>tinyvm uses screen capture for Overview thumbnails, window drag previews, and Hidden Bar icons.</string>
+	<string>tinyvm uses screen capture for Overview thumbnails and window drag previews.</string>
+	<key>SUFeedURL</key>
+	<string>https://github.com/u7k/tinyvm/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>KiAe36koF5+ne8CHCdj6gset7fMJP7cN3QcZgUItXv0=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
 </dict>
 </plist>

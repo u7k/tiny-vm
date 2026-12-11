@@ -4409,13 +4409,13 @@ final class ShellStyleLayoutTests: XCTestCase {
                             continue
                         case .paused:
                             modeLabel = "Paused"
-                            modeHelp = "OmniWM shortcuts are paused."
+                            modeHelp = "tinyvm shortcuts are paused."
                         case .prefix:
                             modeLabel = "Prefix"
-                            modeHelp = "Prefix: the next key runs an OmniWM command. Escape cancels."
+                            modeHelp = "Prefix: the next key runs a tinyvm command. Escape cancels."
                         case .window:
                             modeLabel = "Window Mode"
-                            modeHelp = "Window mode: keys run OmniWM commands until you press Escape."
+                            modeHelp = "Window mode: keys run tinyvm commands until you press Escape."
                         }
                         XCTAssertTrue(symbols.contains(state.mode == .paused ? "pause.fill" : "keyboard"), context)
                         XCTAssertEqual(labels.contains(ShellLocalizer.string(modeLabel, [])), !vertical, context)

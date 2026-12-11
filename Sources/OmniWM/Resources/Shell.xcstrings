@@ -1507,7 +1507,7 @@
         }
       }
     },
-    "OmniWM shortcuts are paused.": {
+    "tinyvm shortcuts are paused.": {
       "extractionState": "manual"
     },
     "On": {
@@ -1670,7 +1670,7 @@
     "Prefix": {
       "extractionState": "manual"
     },
-    "Prefix: the next key runs an OmniWM command. Escape cancels.": {
+    "Prefix: the next key runs a tinyvm command. Escape cancels.": {
       "extractionState": "manual"
     },
     "Previous": {
@@ -2509,7 +2509,7 @@
     "Window manager controls": {
       "extractionState": "manual"
     },
-    "Window mode: keys run OmniWM commands until you press Escape.": {
+    "Window mode: keys run tinyvm commands until you press Escape.": {
       "extractionState": "manual"
     },
     "Wipe": {

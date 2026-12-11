@@ -8,10 +8,6 @@ struct AdvancedSettingsPage: View {
     @Bindable var settings: SettingsStore
     @Bindable var controller: WMController
     @State private var fileStatus: SettingsFileStatus?
-    @State private var widget: String?
-    @State private var sourceError: String?
-    @State private var editingSource = false
-
     private var configuration: ShellConfigurationCoordinator {
         controller.workspaceBarManager.shellConfiguration
     }
@@ -24,9 +20,27 @@ struct AdvancedSettingsPage: View {
         Form {
             Section("Configuration Files") {
                 HStack {
-                    Button("Reveal Settings File") { fileAction(.reveal) }
-                    Button("Edit Settings File…") { fileAction(.open) }
+                    Button("Open Config File") { fileAction(.open) }
+                    Button("Open Style File") { openStyleFile() }
+                    Menu("Open Theme File") {
+                        ForEach(configuration.themes, id: \.self) { name in
+                            if let source = configuration.config.themeFile(named: name) {
+                                Button {
+                                    openThemeFile(source)
+                                } label: {
+                                    if name == configuration.config.themeName {
+                                        Label(ShellStyleText.paletteTitle(name), systemImage: "checkmark")
+                                    } else {
+                                        Text(ShellStyleText.paletteTitle(name))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .fixedSize()
                 }
+                Button("Reveal Settings File") { fileAction(.reveal) }
+                    .buttonStyle(.link)
                 if let fileStatus {
                     Label(fileStatus.message, systemImage: fileStatus.icon).foregroundStyle(fileStatus.color)
                 }
@@ -39,26 +53,12 @@ struct AdvancedSettingsPage: View {
                         Link("Shell Documentation", destination: documentation)
                     }
                 }
-                let widgets =
-                    Array(Set(configuration.config.directories
-                            .flatMap { ShellConfig.widgetFolders(in: $0).map(\.lastPathComponent) })).sorted()
-                Picker("Widget Source", selection: $widget) {
-                    Text("Choose a widget").tag(String?.none)
-                    ForEach(widgets, id: \.self) { name in
-                        Text(ShellBarLayout.title(of: name)).tag(String?.some(name))
-                    }
-                }
-                Button("Edit Widget Source…", action: editSource).disabled(widget == nil || editingSource)
-                SettingsCaption(
-                    localized: "Opens a persistent copy in your external editor. Visual options are in Styles & Widgets."
-                )
-                if let sourceError { Label(sourceError, systemImage: "exclamationmark.triangle").foregroundStyle(.red) }
             }
             .id("Shell Development")
             if let menu, menu.ipcMenuEnabled {
                 Section("Automation") {
                     Toggle("Enable IPC", isOn: $settings.ipcEnabled)
-                    SettingsCaption(localized: "Allows local commands and scripts to control OmniWM.")
+                    SettingsCaption(localized: "Allows local commands and scripts to control tinyvm.")
                 }
                 .id("Automation")
                 Section("Command-Line Tools") {
@@ -90,40 +90,43 @@ struct AdvancedSettingsPage: View {
         }
         .formStyle(.grouped)
         .task {
-            do { try await configuration.refresh() }
-            catch { sourceError = error.localizedDescription }
+            do { try await configuration.ensureLoaded() }
+            catch { fileStatus = .error(error.localizedDescription) }
+        }
+        .onAppear {
             menu?.refreshCLIStatus()
         }
+    }
+
+    private func openStyleFile() {
+        let url = configuration.shellDirectory.appendingPathComponent("shell.toml")
+        do {
+            if !FileManager.default.fileExists(atPath: url.path) {
+                try Data().write(to: url, options: .withoutOverwriting)
+            }
+            openFile(url)
+        } catch { fileStatus = .error(error.localizedDescription) }
+    }
+
+    private func openThemeFile(_ source: URL) {
+        // Local overrides take precedence over managed and bundled palettes.
+        let directory = configuration.shellDirectory.appendingPathComponent("themes", isDirectory: true)
+        let target = directory.appendingPathComponent(source.lastPathComponent)
+        do {
+            if !FileManager.default.fileExists(atPath: target.path) {
+                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+                try FileManager.default.copyItem(at: source, to: target)
+            }
+            openFile(target)
+        } catch { fileStatus = .error(error.localizedDescription) }
+    }
+
+    private func openFile(_ url: URL) {
+        fileStatus = NSWorkspace.shared.open(url) ? nil : .error("Could not open \(url.lastPathComponent).")
     }
 
     private func fileAction(_ action: SettingsFileAction) {
         do { fileStatus = try SettingsFileWorkflow.perform(action, settings: settings) }
         catch { fileStatus = .error(error.localizedDescription) }
-    }
-
-    private func editSource() {
-        guard let widget else { return }
-        editingSource = true
-        Task {
-            defer { editingSource = false }
-            do {
-                _ = try await configuration.editFile { directory in
-                    var problems: [String] = []
-                    guard let config = ShellConfig.load(shellDirectory: directory, problems: &problems) else {
-                        throw CocoaError(.fileReadCorruptFile)
-                    }
-                    return try ShellProfiles.eject(widget, config: config, shellDirectory: directory) != nil
-                }
-                let config = configuration.config
-                let target = config.widget(widget)?.deletingLastPathComponent()
-                    ?? config.file("widgets/\(widget)/component.luau")?.deletingLastPathComponent()
-                guard let target else { throw CocoaError(.fileNoSuchFile) }
-                let root = target.appendingPathComponent("init.luau")
-                let source = FileManager.default.fileExists(atPath: root.path) ? root : target
-                    .appendingPathComponent("component.luau")
-                guard NSWorkspace.shared.open(source) else { throw CocoaError(.fileNoSuchFile) }
-                sourceError = nil
-            } catch { sourceError = error.localizedDescription }
-        }
     }
 }

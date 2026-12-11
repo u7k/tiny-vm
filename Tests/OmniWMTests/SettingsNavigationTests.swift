@@ -21,13 +21,13 @@ final class SettingsNavigationTests: XCTestCase {
 
     func testEveryVisibleDestinationAppearsInExactlyOneSidebarGroup() {
         let destinations = SettingsSectionGroup.allCases.flatMap(\.sections)
-        XCTAssertEqual(Set(destinations), Set(SettingsSection.allCases).subtracting([.windowSwitcher]))
+        XCTAssertEqual(Set(destinations), Set(SettingsSection.allCases).subtracting([.launcher]))
         XCTAssertEqual(destinations.count, Set(destinations).count)
         XCTAssertEqual(SettingsSectionGroup.desktop.sections, [.styles, .menuBar, .network])
     }
 
     func testSearchFindsShellTasksAndIndividualControls() throws {
-        XCTAssertTrue(SettingsSearchIndex.results(for: "custom bar").contains { $0.route.section == .styles })
+        XCTAssertTrue(SettingsSearchIndex.results(for: "workspace bar").contains { $0.route.section == .styles })
         XCTAssertTrue(SettingsSearchIndex.results(for: "dynamic island").contains { $0.route.section == .styles })
         let border = try XCTUnwrap(SettingsSearchIndex.results(for: "Border Width")
             .first { $0.title == String(localized: "Border Width") })
@@ -67,7 +67,7 @@ final class SettingsNavigationTests: XCTestCase {
 
     func testIslandSearchTargetsTheEditorSurfaceAndPreservesItsGroups() throws {
         for (title, anchor) in [
-            ("Show Dynamic Island", "placement"), ("Island Widgets", nil), ("Component Regions", nil),
+            ("Show Dynamic Island", "placement"),
             ("Island Appearance", "appearance"), ("Island Interaction", "interaction"),
             ("Island Motion", "interaction")
         ] as [(String, String?)] {
@@ -75,25 +75,16 @@ final class SettingsNavigationTests: XCTestCase {
             XCTAssertEqual(result.route, SettingsRoute(section: .styles, tab: "island", anchor: anchor))
         }
         XCTAssertEqual(SettingsSearchIndex.tabTitle("island"), String(localized: "Dynamic Island"))
-        for tab in ["lanes", "placement", "appearance", "behavior", "apps"] {
+        for tab in ["placement", "appearance", "behavior", "apps"] {
             XCTAssertTrue(SettingsSearchIndex.entries.contains { $0.route.section == .styles && $0.route.tab == tab })
         }
     }
 
-    func testWidgetSearchCarriesItsConfiguredItemTarget() throws {
-        for (query, item) in [
-            ("Clock", "clock"),
-            ("World Clock", "world-clock"),
-            ("Weather", "weather"),
-            ("Volume", "volume")
-        ] {
-            let result = try XCTUnwrap(SettingsSearchIndex.results(for: query)
-                .first { $0.route.section == .styles && $0.route.itemID == item })
-            XCTAssertEqual(result.route.itemID, item)
+    func testRemovedSettingsAreAbsentFromSearch() {
+        for query in ["widget", "custom bar", "hidden bar", "window switcher", "launcher", "drawer", "world clock"] {
+            XCTAssertTrue(SettingsSearchIndex.results(for: query).isEmpty, query)
         }
         XCTAssertEqual(Set(SettingsSearchIndex.entries.map(\.id)).count, SettingsSearchIndex.entries.count)
-        XCTAssertFalse(SettingsSearchIndex.results(for: "Clock").contains { $0.route.itemID == "weather" })
-        XCTAssertFalse(SettingsSearchIndex.results(for: "Drawer").contains { $0.route.section == .styles })
     }
 
     func testDirtyRuleBlocksNavigationAndCancelKeepsTheDraft() {

@@ -41,7 +41,7 @@ final class ShellPermissionPromptPanel {
             answer(allowed)
         }
         let content = NSHostingView(rootView: view)
-        panel.title = "OmniWM"
+        panel.title = "tinyvm"
         panel.contentView = content
         panel.setContentSize(content.fittingSize)
         panel.isReleasedWhenClosed = false
@@ -76,7 +76,7 @@ struct ShellPermissionPromptView: View {
                 }
             }
             SettingsCaption(
-                localized: "OmniWM remembers your choice. You can change it in Settings › Network & Permissions."
+                localized: "tinyvm remembers your choice. You can change it in Settings › Network & Permissions."
             )
             HStack {
                 Spacer()

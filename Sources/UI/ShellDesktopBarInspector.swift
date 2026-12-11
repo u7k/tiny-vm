@@ -33,7 +33,7 @@ struct ShellDesktopBarInspector: View {
         .confirmationDialog("Reset this style’s bar settings?", isPresented: $confirmingReset) {
             Button("Reset Bar Settings", role: .destructive) { editor.reset() }
         } message: {
-            Text("Widget layout, display overrides, effects and All styles settings are kept.")
+            Text("Display overrides, effects and All styles settings are kept.")
         }
     }
 

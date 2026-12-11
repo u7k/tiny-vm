@@ -33,9 +33,9 @@ extension StatusBarController {
     static func keyboardModeToolTip(_ kind: KeyboardModeKind) -> String? {
         switch kind {
         case .normal: nil
-        case .paused: String(localized: "OmniWM shortcuts are paused.")
-        case .prefix: String(localized: "Prefix: the next key runs an OmniWM command. Escape cancels.")
-        case .window: String(localized: "Window mode: keys run OmniWM commands until you press Escape.")
+        case .paused: String(localized: "tinyvm shortcuts are paused.")
+        case .prefix: String(localized: "Prefix: the next key runs a tinyvm command. Escape cancels.")
+        case .window: String(localized: "Window mode: keys run tinyvm commands until you press Escape.")
         }
     }
 }

@@ -24,7 +24,7 @@ enum WorkspaceConfigurationDeletePolicy {
         workspaceManager: WorkspaceManager
     ) -> String {
         if settings.workspaces.configurations.count <= 1 {
-            return String(localized: "OmniWM requires at least one configured workspace")
+            return String(localized: "tinyvm requires at least one configured workspace")
         }
         guard let workspaceId = workspaceManager.workspaceId(named: config.name) else {
             return String(localized: "Delete workspace")

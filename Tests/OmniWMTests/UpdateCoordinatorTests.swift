@@ -14,7 +14,7 @@ private func makeRelease(_ tag: String, published: Double, draft: Bool = false) 
         tagName: tag,
         name: tag,
         body: "Release notes",
-        releasePageURL: URL(string: "https://github.com/u7k/tiny-vm/releases/tag/\(tag)")!,
+        releasePageURL: URL(string: "https://github.com/u7k/tinyvm/releases/tag/\(tag)")!,
         publishedAt: Date(timeIntervalSince1970: published),
         isPrerelease: tag.hasPrefix("canary-") || tag.hasPrefix("beta-"),
         isDraft: draft

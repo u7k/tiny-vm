@@ -163,7 +163,7 @@ extension WorkspaceBarManager {
         vertical: Bool,
         permissions: Bool
     ) -> [WorkspaceBarMenuItem] {
-        var links = [WorkspaceBarMenuItem.action(String(localized: "Bar Widgets…"), .openBarWidgetSettings)]
+        var links = [WorkspaceBarMenuItem.action(String(localized: "Workspace Bar Settings…"), .openBarWidgetSettings)]
         if permissions {
             links.append(.action(String(localized: "Network & Permissions…"), .openNetworkPermissions(name)))
         }

@@ -109,10 +109,7 @@ import XCTest
         }
 
         private enum IslandEditorState: String, CaseIterable {
-            case widgets
             case inspector
-            case component
-            case componentOptions = "component-options"
             case dirtyDraft = "dirty-draft"
             case focusRibbon = "focus-ribbon"
             case absent
@@ -121,14 +118,11 @@ import XCTest
             case bar
 
             var componentSelected: Bool {
-                self == .component || self == .componentOptions || self == .dirtyDraft
+                self == .dirtyDraft
             }
 
             func scrollOffset(dark: Bool) -> CGFloat? {
                 switch self {
-                case .inspector,
-                     .component: dark ? 415 : 390
-                case .componentOptions: dark ? 570 : 430
                 case .styleDefined: 160
                 default: nil
                 }
@@ -145,16 +139,13 @@ import XCTest
 
             var labels: [String] {
                 let stateLabels = switch self {
-                case .widgets: [String(localized: "Island Widgets")]
                 case .inspector: [String(localized: "Appearance"), String(localized: "Expanded width")]
-                case .component: ["Clock", String(localized: "Enabled"), String(localized: "Placement")]
-                case .componentOptions: [String(localized: "Options"), "London"]
                 case .dirtyDraft: [String(localized: "Save"), String(localized: "Discard"), String(localized: "Cancel")]
                 case .focusRibbon: [String(localized: "Focus Ribbon")]
                 case .absent: [String(localized: "This style has no Dynamic Island.")]
                 case .styleDefined: [String(localized: "Placement")]
                 case .unavailable: [String(localized: "Island settings unavailable")]
-                case .bar: [String(localized: "Bar Widgets")]
+                case .bar: [String(localized: "Position & Level")]
                 }
                 return stateLabels + (fixtureCaption.map { [$0] } ?? [])
             }

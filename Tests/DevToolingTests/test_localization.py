@@ -329,7 +329,11 @@ class LocalizationTests(unittest.TestCase):
             (source / "InfoPlist.strings").write_text('"NSMicrophoneUsageDescription" = "Microphone";')
             app = root / "OmniWM.app"
             (app / "Contents/Resources").mkdir(parents=True)
+            (source / "Shell.strings").write_text('"hello" = "Hello";')
             localization.package(bundle, app)
+            self.assertFalse((source / "Localizable.strings").exists())
+            self.assertTrue((source / "Shell.strings").is_file())
+            self.assertFalse((app / "Contents/Resources/en.lproj/Shell.strings").exists())
             copied = app / "Contents/Resources/en.lproj/Localizable.strings"
             self.assertEqual(copied.read_text(), '"Open" = "Open";')
             self.assertFalse((app / "Contents/Resources/fr.lproj").exists())

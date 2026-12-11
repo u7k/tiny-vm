@@ -134,7 +134,7 @@ enum StatusMenuControl: String, CaseIterable, Identifiable {
         case .mouseWarpEnabled:
             "Move the pointer between matching edges in your display arrangement."
         case .hiddenBarEnabled:
-            "Hides the menu-bar items selected in Settings. Right-click or Option-click OmniWM’s icon to reveal the hidden-icons bar."
+            "Hides the menu-bar items selected in Settings. Right-click or Option-click tinyvm’s icon to reveal the hidden-icons bar."
         }
     }
 

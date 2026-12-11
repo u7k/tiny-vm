@@ -160,7 +160,7 @@ struct MonitorSettingsTab: View {
         }
         .id("macOS Arrangement")
 
-        Section("OmniWM Routing Arrangement") {
+        Section("tinyvm Routing Arrangement") {
             Picker("Arrangement", selection: routingModeSelection) {
                 Text("Use macOS Arrangement").tag(MonitorRoutingMode.macOS)
                 Text("Custom Arrangement").tag(MonitorRoutingMode.custom)
@@ -216,7 +216,7 @@ struct MonitorSettingsTab: View {
                     .id("Reset Custom Arrangement to macOS Layout")
 
                 SettingsCaption(
-                    localized: "Make this look like your real desk. Displays in the same row or column can exchange focus, windows, and the pointer. OmniWM remembers an arrangement for each set of connected displays. This does not change where macOS places windows."
+                    localized: "Make this look like your real desk. Displays in the same row or column can exchange focus, windows, and the pointer. tinyvm remembers an arrangement for each set of connected displays. This does not change where macOS places windows."
                 )
             } else {
                 SettingsCaption(
@@ -224,7 +224,7 @@ struct MonitorSettingsTab: View {
                 )
             }
         }
-        .id("OmniWM Routing Arrangement")
+        .id("tinyvm Routing Arrangement")
 
         MonitorRolesSection(
             settings: settings.monitors,
@@ -263,7 +263,7 @@ struct MonitorSettingsTab: View {
             .disabled(!settings.pointer.enabled)
 
             SettingsCaption(
-                localized: "Mouse Warp moves the pointer across matching display edges using the OmniWM routing arrangement. It is recommended when the macOS displays touch only at their corners."
+                localized: "Mouse Warp moves the pointer across matching display edges using the tinyvm routing arrangement. It is recommended when the macOS displays touch only at their corners."
             )
         }
         .id("Cross-Monitor Behavior")

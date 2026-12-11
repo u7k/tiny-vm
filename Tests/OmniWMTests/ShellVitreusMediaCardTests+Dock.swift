@@ -45,8 +45,9 @@ extension ShellVitreusMediaCardTests {
                 let pivot = CGPoint(
                     x: frame.minX + frame.width * morph.anchor.x, y: frame.minY + frame.height * morph.anchor.y
                 )
-                return [plate.minX, plate.maxX].map { pivot.x + stop.dx + ($0 - pivot.x) * stop.scale }
-                    + [plate.minY, plate.maxY].map { pivot.y + stop.dy + ($0 - pivot.y) * stop.scale }
+                let x: [CGFloat] = [plate.minX, plate.maxX].map { pivot.x + stop.dx + ($0 - pivot.x) * stop.scale }
+                let y: [CGFloat] = [plate.minY, plate.maxY].map { pivot.y + stop.dy + ($0 - pivot.y) * stop.scale }
+                return x + y
             }
             let progress = edge == "island" ? [0.0625, 0.3, 0.625, 0.8, 1, 1.2, 1.5]
                 : [0.0201, 0.03125, 0.0625, 0.3, 0.625, 0.8, 1, 1.2, 1.5]

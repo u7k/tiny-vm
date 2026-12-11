@@ -9,7 +9,7 @@ import Security
 import Synchronization
 
 struct ReleaseArchive: Equatable {
-    static let downloadPrefix = "https://github.com/u7k/tiny-vm/releases/download/"
+    static let downloadPrefix = "https://github.com/u7k/tinyvm/releases/download/"
 
     let url: URL
     let sha256: String
@@ -47,7 +47,7 @@ enum AppSelfUpdateError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingArchive:
-            return String(localized: "This release has no OmniWM download to install.")
+            return String(localized: "This release has no tinyvm download to install.")
         case let .badStatus(statusCode):
             return String(localized: "GitHub returned HTTP \(statusCode) while downloading the update.")
         case .digestMismatch:
@@ -62,7 +62,7 @@ enum AppSelfUpdateError: LocalizedError {
             )
         case let .untrustedSignature(status):
             return String(
-                localized: "The downloaded update is not signed and notarized like this copy of OmniWM (error \(status))."
+                localized: "The downloaded update is not signed and notarized like this copy of tinyvm (error \(status))."
             )
         }
     }

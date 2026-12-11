@@ -10,12 +10,7 @@ struct ShellDesktopEditorForm: View {
         Form {
             ShellDesktopEditorMessages(editor: editor)
             if editor.snapshot != nil {
-                ShellDesktopLanes(editor: editor)
-                if let widget = editor.selectedWidget {
-                    ShellDesktopWidgetInspector(editor: editor, widget: widget)
-                } else {
-                    ShellDesktopBarInspector(editor: editor)
-                }
+                ShellDesktopBarInspector(editor: editor)
             } else if editor.problem == nil {
                 Section {
                     ProgressView("Loading style…").frame(maxWidth: .infinity)

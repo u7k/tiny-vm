@@ -24,6 +24,7 @@ if [[ "${3:-}" == "xcode" ]]; then
   APP_DIR="$TARGET_TEMP_DIR/Packaged/$APP_NAME.app"
 fi
 GHOSTTY_LIBRARY_DIR="$("$ROOT_DIR/Scripts/ghostty-preflight.sh" print-library-dir)"
+SWIFT_SCRATCH="$ROOT_DIR/.build"
 SWIFT_BUILD_ARGS=(-c "$CONFIG" --arch arm64)
 
 # Signing identity and notarization profile
@@ -32,6 +33,7 @@ NOTARIZE_PROFILE="${OMNIWM_NOTARIZE_PROFILE:-tinyvm-Notarize}"
 ENTITLEMENTS="$ROOT_DIR/OmniWM.entitlements"
 
 if [[ "${3:-}" == "xcode" ]]; then
+  SWIFT_SCRATCH="$PROJECT_TEMP_DIR/SwiftPM"
   SWIFT_BUILD_ARGS+=(--scratch-path "$PROJECT_TEMP_DIR/SwiftPM")
 else
   echo "Running release checks..."
@@ -77,18 +79,33 @@ mkdir -p "$APP_DIR/Contents/Resources/Licenses"
 cp "$ROOT_DIR/Sources/OmniWMLuau/LICENSE.txt" "$APP_DIR/Contents/Resources/Licenses/Luau-LICENSE.txt"
 cp "$ROOT_DIR/Sources/OmniWMLuau/lua_LICENSE.txt" "$APP_DIR/Contents/Resources/Licenses/Lua-LICENSE.txt"
 cp "$ROOT_DIR/Resources/Licenses/"*.txt "$APP_DIR/Contents/Resources/Licenses/"
+# SwiftPM can retain removed top-level artwork in incremental builds. Keep nested widget assets.
 /usr/bin/rsync -a --include='en.lproj/' --exclude='*.lproj/' \
+  --exclude='/Contents/Resources/*.jpg' --exclude='/Contents/Resources/*.png' --exclude='/Contents/Resources/*.pdf' \
   "$BUILD_DIR/tinyvm_OmniWM.bundle/" "$APP_DIR/Contents/Resources/tinyvm_OmniWM.bundle/"
 mkdir -p "$APP_DIR/Contents/Frameworks"
+SPARKLE="$APP_DIR/Contents/Frameworks/Sparkle.framework"
+/usr/bin/rsync -a --exclude='Headers' --exclude='PrivateHeaders' --exclude='Modules' \
+  --include='Base.lproj/' --include='en.lproj/' --exclude='*.lproj/' \
+  "$BUILD_DIR/Sparkle.framework/" "$SPARKLE/"
+cp "$SWIFT_SCRATCH/artifacts/sparkle/Sparkle/LICENSE" "$APP_DIR/Contents/Resources/Licenses/Sparkle.txt"
 cp "$BUILD_DIR/libOmniWMNowPlaying.dylib" "$APP_DIR/Contents/Frameworks/libOmniWMNowPlaying.dylib"
 python3 "$ROOT_DIR/Scripts/localization.py" package \
-  --bundle "$BUILD_DIR/tinyvm_OmniWM.bundle" --app "$APP_DIR"
+  --bundle "$APP_DIR/Contents/Resources/tinyvm_OmniWM.bundle" --app "$APP_DIR"
 
 if command -v plutil >/dev/null 2>&1; then
   plutil -lint "$APP_DIR/Contents/Info.plist" >/dev/null
 fi
 
+sign_sparkle() {
+  local version="$SPARKLE/Versions/Current"
+  for component in "$version"/XPCServices/*.xpc "$version/Autoupdate" "$version/Updater.app" "$SPARKLE"; do
+    codesign --force --options runtime --sign "$@" "$component"
+  done
+}
+
 if [ "$SIGN_AND_NOTARIZE" = "true" ]; then
+  sign_sparkle "$SIGNING_IDENTITY" --timestamp
   echo "Signing $APP_DIR with hardened runtime..."
   codesign --force --options runtime --sign "$SIGNING_IDENTITY" --timestamp "$APP_DIR/Contents/Frameworks/libOmniWMNowPlaying.dylib"
   codesign --force --options runtime --sign "$SIGNING_IDENTITY" --timestamp "$APP_DIR/Contents/MacOS/omniwmctl"
@@ -127,6 +144,7 @@ elif [ "$SIGN_AND_NOTARIZE" = "dev" ]; then
     IDENTITY="-"
     echo "No '$SIGNING_IDENTITY' certificate found; using ad-hoc signing. macOS may request permissions again after rebuilding." >&2
   fi
+  sign_sparkle "$IDENTITY"
   echo "Signing $APP_DIR for development (identity: $IDENTITY)..."
   codesign --force --sign "$IDENTITY" "$APP_DIR/Contents/Frameworks/libOmniWMNowPlaying.dylib"
   codesign --force --sign "$IDENTITY" "$APP_DIR/Contents/MacOS/omniwmctl"

@@ -58,7 +58,7 @@ struct AppearanceSettingsPage: View {
                 SettingsCaption(
                     controller.motionPolicy.systemReducesMotion
                         ? String(localized: "Off while macOS Reduce Motion is on.")
-                        : String(localized: "Turns OmniWM-authored animations on or off live without relaunching.")
+                        : String(localized: "Turns tinyvm animations on or off live without relaunching.")
                 )
 
                 SettingsSliderRow(

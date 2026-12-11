@@ -28,7 +28,7 @@ import XCTest
                         fixture: fixture, windowClass: windowClass,
                         name: "welcome-\(windowClass.suffix)",
                         requiredText: [
-                            String(localized: "Welcome to OmniWM"),
+                            String(localized: "Welcome to tinyvm"),
                             String(localized: "Bar Menus"),
                             String(localized: "Command Palette"),
                             String(localized: "Quake Terminal"),
@@ -36,7 +36,7 @@ import XCTest
                             String(localized: "Learn More"),
                             String(localized: "Network & Permissions…"),
                             String(
-                                localized: "Open this window again from the OmniWM menu: Help & Links > Welcome to OmniWM."
+                                localized: "Open this window again from the tinyvm menu: Help & Links > Welcome to tinyvm."
                             ),
                             String(localized: "Choose a Style…"),
                             String(localized: "Get Started")

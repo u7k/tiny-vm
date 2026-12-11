@@ -70,7 +70,7 @@ final class ShellStyleGallery: Identifiable {
         if let repositoryName, status != .update {
             lines
                 .append(
-                    String(localized: "This style runs code in OmniWM. Install only if you trust \(repositoryName).")
+                    String(localized: "This style runs code in tinyvm. Install only if you trust \(repositoryName).")
                 )
         }
         if status != .available {

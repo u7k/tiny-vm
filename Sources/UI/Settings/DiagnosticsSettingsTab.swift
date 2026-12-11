@@ -107,7 +107,7 @@ struct DiagnosticsSettingsTab: View {
                     .buttonStyle(.borderedProminent)
                     .controlSize(.small)
                 } label: {
-                    Label("OmniWM recovered from a crash", systemImage: "exclamationmark.triangle.fill")
+                    Label("tinyvm recovered from a crash", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
                 }
                 Text(crash.reason)

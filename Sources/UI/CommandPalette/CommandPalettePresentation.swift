@@ -62,7 +62,7 @@ enum CommandPalettePresentation {
         switch mode {
         case .windows: String(localized: "Search windows...")
         case .menu: String(localized: "Search menu items...")
-        case .commands: String(localized: "Search OmniWM commands...")
+        case .commands: String(localized: "Search tinyvm commands...")
         case .applications: String(localized: "Search apps and saved entries...")
         case .files: String(localized: "Search files...")
         }

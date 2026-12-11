@@ -125,10 +125,10 @@ struct DiagnosticsIssue: Identifiable, Equatable {
     var message: String {
         switch kind {
         case .accessibilityNotGranted:
-            "OmniWM needs Accessibility access to observe and manage windows."
+            "tinyvm needs Accessibility access to observe and manage windows."
         case let .hotkeyRegistration(_, reason):
             switch reason {
-            case .duplicateBinding: "Two OmniWM commands are bound to this shortcut."
+            case .duplicateBinding: "Two tinyvm commands are bound to this shortcut."
             case .systemReserved: "macOS or another app already uses this shortcut."
             case .requiresInputMonitoring: "This shortcut needs Input Monitoring permission."
             }
@@ -167,7 +167,7 @@ struct DiagnosticsIssue: Identifiable, Equatable {
     var remediation: String {
         switch kind {
         case .accessibilityNotGranted:
-            "Open System Settings → Privacy & Security → Accessibility and enable OmniWM."
+            "Open System Settings → Privacy & Security → Accessibility and enable tinyvm."
         case let .hotkeyRegistration(_, reason):
             switch reason {
             case .duplicateBinding: "Assign a unique chord to one of the commands in Hotkeys."
@@ -271,11 +271,11 @@ extension DiagnosticsIssue {
     var localizedMessage: String {
         switch kind {
         case .accessibilityNotGranted:
-            return String(localized: "OmniWM needs Accessibility access to observe and manage windows.")
+            return String(localized: "tinyvm needs Accessibility access to observe and manage windows.")
         case let .hotkeyRegistration(_, reason):
             switch reason {
             case .duplicateBinding:
-                return String(localized: "Two OmniWM commands are bound to this shortcut.")
+                return String(localized: "Two tinyvm commands are bound to this shortcut.")
             case .systemReserved:
                 return String(localized: "macOS or another app already uses this shortcut.")
             case .requiresInputMonitoring:
@@ -310,33 +310,33 @@ extension DiagnosticsIssue {
             )
         case let .unknownConfigKeys(keyPaths):
             return String(
-                localized: "settings.toml contains keys OmniWM does not recognize: \(keyPaths.joined(separator: ", ")). They are ignored."
+                localized: "settings.toml contains keys tinyvm does not recognize: \(keyPaths.joined(separator: ", ")). They are ignored."
             )
         case .settingsFileCorrupt:
             return String(
-                localized: "OmniWM preserved settings data it could not parse as settings.toml.corrupt or settings.toml.corrupt.1."
+                localized: "tinyvm preserved settings data it could not parse as settings.toml.corrupt or settings.toml.corrupt.1."
             )
         case let .settingsMigrated(report, backupURL):
             return String(
-                localized: "OmniWM upgraded \(configPath) from schema version \(report.fromVersion) to \(report.toVersion). The exact original bytes were preserved at \(backupURL.path). \(report.messages.joined(separator: " "))"
+                localized: "tinyvm upgraded \(configPath) from schema version \(report.fromVersion) to \(report.toVersion). The exact original bytes were preserved at \(backupURL.path). \(report.messages.joined(separator: " "))"
             )
         case let .settingsRecovered(reason, backupURL):
             return String(
-                localized: "OmniWM could not decode \(configPath): \(reason) The exact rejected bytes were preserved at \(backupURL.path)."
+                localized: "tinyvm could not decode \(configPath): \(reason) The exact rejected bytes were preserved at \(backupURL.path)."
             )
         case let .settingsPersistenceBlocked(reason, backupURL):
             if let backupURL {
                 return String(
-                    localized: "OmniWM left \(configPath) untouched and blocked configuration writes: \(reason) The exact original bytes are at \(backupURL.path)."
+                    localized: "tinyvm left \(configPath) untouched and blocked configuration writes: \(reason) The exact original bytes are at \(backupURL.path)."
                 )
             } else {
                 return String(
-                    localized: "OmniWM left \(configPath) untouched and blocked configuration writes: \(reason)"
+                    localized: "tinyvm left \(configPath) untouched and blocked configuration writes: \(reason)"
                 )
             }
         case let .settingsInvalidRejected(reason):
             return String(
-                localized: "OmniWM could not decode \(configPath) and left the file untouched: \(reason) The active settings were not changed."
+                localized: "tinyvm could not decode \(configPath) and left the file untouched: \(reason) The active settings were not changed."
             )
         }
     }
@@ -344,7 +344,7 @@ extension DiagnosticsIssue {
     var localizedRemediation: String {
         switch kind {
         case .accessibilityNotGranted:
-            String(localized: "Open System Settings → Privacy & Security → Accessibility and enable OmniWM.")
+            String(localized: "Open System Settings → Privacy & Security → Accessibility and enable tinyvm.")
         case let .hotkeyRegistration(_, reason):
             switch reason {
             case .duplicateBinding:
@@ -386,11 +386,11 @@ extension DiagnosticsIssue {
             )
         case .settingsPersistenceBlocked:
             String(
-                localized: "Resolve the reported schema or backup problem at \(configPath), then reload or restart OmniWM."
+                localized: "Resolve the reported schema or backup problem at \(configPath), then reload or restart tinyvm."
             )
         case .settingsInvalidRejected:
             String(
-                localized: "Correct the reported value at \(configPath); OmniWM applies the file once it decodes. Saving from the Settings window first secures the rejected bytes as a recovery file."
+                localized: "Correct the reported value at \(configPath); tinyvm applies the file once it decodes. Saving from the Settings window first secures the rejected bytes as a recovery file."
             )
         }
     }

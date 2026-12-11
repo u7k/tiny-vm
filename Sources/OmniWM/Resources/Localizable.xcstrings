@@ -143,19 +143,6 @@
         }
       }
     },
-    "%@ · %lld widgets" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ · %2$lld widgets"
-          }
-        }
-      }
-    },
-    "%@ · 1 widget" : {
-
-    },
     "%@ · Full Screen" : {
 
     },
@@ -365,9 +352,6 @@
     "1× is the default. Higher values make window and workspace transitions faster." : {
 
     },
-    "@%@" : {
-
-    },
     "A change could not be saved. Retry or discard it first." : {
 
     },
@@ -407,7 +391,7 @@
     "A performance capture is starting." : {
 
     },
-    "A program runs as you, with full access to your files and network. OmniWM asks before it first runs and again whenever it changes." : {
+    "A program runs as you, with full access to your files and network. tinyvm asks before it first runs and again whenever it changes." : {
 
     },
     "A recording is already running" : {
@@ -518,9 +502,6 @@
     "Add Widget" : {
 
     },
-    "Add Widget…" : {
-
-    },
     "Add Workspace" : {
 
     },
@@ -626,7 +607,7 @@
     "All Workspaces" : {
 
     },
-    "All hotkey bindings will be restored to OmniWM defaults." : {
+    "All hotkey bindings will be restored to tinyvm defaults." : {
 
     },
     "All styles" : {
@@ -659,7 +640,7 @@
     "Allowed by your organization" : {
 
     },
-    "Allows local commands and scripts to control OmniWM." : {
+    "Allows local commands and scripts to control tinyvm." : {
 
     },
     "Also match by app name" : {
@@ -744,9 +725,6 @@
 
     },
     "Apps" : {
-
-    },
-    "Apps to Hide" : {
 
     },
     "Apps turn it on to protect what you type: Terminal or iTerm with Secure Keyboard Entry, password managers, and browser password fields. If it stays on, quit the app that turned it on." : {
@@ -860,16 +838,7 @@
     "Bar Menus" : {
 
     },
-    "Bar Settings" : {
-
-    },
     "Bar Thickness" : {
-
-    },
-    "Bar Widgets" : {
-
-    },
-    "Bar Widgets…" : {
 
     },
     "Battery" : {
@@ -879,15 +848,6 @@
 
     },
     "Battery charge and power information." : {
-
-    },
-    "Become a Sponsor" : {
-
-    },
-    "Become a sponsor" : {
-
-    },
-    "Become a sponsor on GitHub" : {
 
     },
     "Behavior" : {
@@ -1026,7 +986,7 @@
     "Change mode key for %@" : {
 
     },
-    "Changes standard Mac app windows system-wide, including windows OmniWM doesn’t manage. Apps that draw their own window chrome may ignore it." : {
+    "Changes standard Mac app windows system-wide, including windows tinyvm doesn’t manage. Apps that draw their own window chrome may ignore it." : {
 
     },
     "Changes standard Mac app windows system-wide. Fully quit and reopen affected apps to apply." : {
@@ -1045,9 +1005,6 @@
 
     },
     "Check the highlighted values before saving." : {
-
-    },
-    "Checking widget panels…" : {
 
     },
     "Checkout at %@" : {
@@ -1080,16 +1037,13 @@
     "Choose a style and customize its bar and island." : {
 
     },
-    "Choose a widget" : {
-
-    },
     "Choose an App-Provided Icon" : {
 
     },
     "Choose an application" : {
 
     },
-    "Choose an icon packaged inside an app, or select an image file. Runtime-generated Dock icons may not be available. Other OmniWM surfaces keep the standard icon." : {
+    "Choose an icon packaged inside an app, or select an image file. Runtime-generated Dock icons may not be available. Other tinyvm surfaces keep the standard icon." : {
 
     },
     "Choose an image file instead." : {
@@ -1098,10 +1052,10 @@
     "Choose fingers for each action. You can configure a gesture before turning it on." : {
 
     },
-    "Choose how OmniWM looks and moves." : {
+    "Choose how particular apps and windows are managed." : {
 
     },
-    "Choose how particular apps and windows are managed." : {
+    "Choose how tinyvm looks and moves." : {
 
     },
     "Choose what a modifier drag of a Dwindle tab group moves when you drop it on another display. A whole group dropped into Niri becomes one tabbed column." : {
@@ -1137,7 +1091,7 @@
     "Clear this hotkey" : {
 
     },
-    "Click \"Record a Trace\" below, then reproduce the bug so OmniWM captures what happened." : {
+    "Click \"Record a Trace\" below, then reproduce the bug so tinyvm captures what happened." : {
 
     },
     "Click a segment to select that tab." : {
@@ -1156,9 +1110,6 @@
 
     },
     "Close" : {
-
-    },
-    "Close When Pointer Leaves" : {
 
     },
     "Close Window" : {
@@ -1197,9 +1148,6 @@
     "Command-Line Tools" : {
 
     },
-    "Command-Tab" : {
-
-    },
     "Commands" : {
 
     },
@@ -1218,9 +1166,6 @@
           }
         }
       }
-    },
-    "Component Regions" : {
-
     },
     "Configuration Files" : {
 
@@ -1249,7 +1194,7 @@
     "Configure your island before turning it on. The Workspace Bar has its own switch." : {
 
     },
-    "Confirms the physical size and corner placement that OmniWM cannot verify." : {
+    "Confirms the physical size and corner placement that tinyvm cannot verify." : {
 
     },
     "Conflicting Window Managers Detected" : {
@@ -1309,7 +1254,7 @@
     "Controls Grid" : {
 
     },
-    "Controls OmniWM’s item in the macOS menu bar. Show Workspace adds the active workspace and enables the app name and icon options." : {
+    "Controls tinyvm’s item in the macOS menu bar. Show Workspace adds the active workspace and enables the app name and icon options." : {
 
     },
     "Coordinates" : {
@@ -1342,7 +1287,7 @@
     "Corner Radius" : {
 
     },
-    "Correct the reported value at %@; OmniWM applies the file once it decodes. Saving from the Settings window first secures the rejected bytes as a recovery file." : {
+    "Correct the reported value at %@; tinyvm applies the file once it decodes. Saving from the Settings window first secures the rejected bytes as a recovery file." : {
 
     },
     "Could Not Check for Updates" : {
@@ -1420,9 +1365,6 @@
     "Custom Arrangement" : {
 
     },
-    "Custom Bar" : {
-
-    },
     "Custom Shell Executable" : {
 
     },
@@ -1444,7 +1386,10 @@
     "Customize %@" : {
 
     },
-    "Customize terminal tab and pane shortcuts in ~/.config/ghostty/config.ghostty. Reload with Cmd + Shift + , or relaunch OmniWM." : {
+    "Customize terminal tab and pane shortcuts in ~/.config/ghostty/config.ghostty. Reload with Cmd + Shift + , or relaunch tinyvm." : {
+
+    },
+    "Customize the tinyvm menu bar item." : {
 
     },
     "Customize the workspace overview and its controls." : {
@@ -1519,9 +1464,6 @@
     "Delete the rule for %@?" : {
 
     },
-    "Delete the “%@” drawer? Its shortcut binding will be kept." : {
-
-    },
     "Delete workspace" : {
 
     },
@@ -1550,6 +1492,9 @@
     "Describe it" : {
 
     },
+    "Description" : {
+
+    },
     "Desktop" : {
 
     },
@@ -1559,7 +1504,7 @@
     "Diagnostic log revealed in Finder — drag %@ into the issue to attach it." : {
 
     },
-    "Diagnostic logs may include OmniWM settings, app and window titles, and title-based rule matchers. Review the .log in Finder before attaching it to a public GitHub issue." : {
+    "Diagnostic logs may include tinyvm settings, app and window titles, and title-based rule matchers. Review the .log in Finder before attaching it to a public GitHub issue." : {
 
     },
     "Diagnostics" : {
@@ -1626,6 +1571,9 @@
     "Display Overrides" : {
 
     },
+    "Display overrides, effects and All styles settings are kept." : {
+
+    },
     "Display settings are saved while the global Workspace Bar is off." : {
 
     },
@@ -1686,9 +1634,6 @@
     "Drawer names can't contain spaces." : {
 
     },
-    "Drop widget here" : {
-
-    },
     "Dwindle" : {
 
     },
@@ -1710,9 +1655,6 @@
     "Each setting comes from the most specific matching rule that sets it; ties break by order — drag to reorder." : {
 
     },
-    "Each shortcut opens its assigned workspace scope. Last Used Scope remembers your choice." : {
-
-    },
     "Edge navigation interval" : {
 
     },
@@ -1723,12 +1665,6 @@
 
     },
     "Edit Settings File" : {
-
-    },
-    "Edit Settings File…" : {
-
-    },
-    "Edit Widget Source…" : {
 
     },
     "Edit Workspace" : {
@@ -1767,9 +1703,6 @@
     "Enable Focus Follows Mouse" : {
 
     },
-    "Enable Hidden Bar" : {
-
-    },
     "Enable IPC" : {
 
     },
@@ -1777,9 +1710,6 @@
 
     },
     "Enable Quake Terminal" : {
-
-    },
-    "Enable Window Switcher" : {
 
     },
     "Enable Workspace Bar" : {
@@ -1845,7 +1775,7 @@
     "Excluded Apps — All Monitors" : {
 
     },
-    "Excluded apps stay running and fully managed by OmniWM. Only their workspace-bar representation is removed on every monitor." : {
+    "Excluded apps stay running and fully managed by tinyvm. Only their workspace-bar representation is removed on every monitor." : {
 
     },
     "Execution Defaults" : {
@@ -1878,7 +1808,7 @@
     "Failed" : {
 
     },
-    "Failed to register: this key combination is already assigned to another OmniWM command" : {
+    "Failed to register: this key combination is already assigned to another tinyvm command" : {
 
     },
     "Failed to register: this key combination may be reserved by the system" : {
@@ -1933,9 +1863,6 @@
 
     },
     "Finish the performance capture before submitting. Performance artifacts are not attached as problem traces." : {
-
-    },
-    "First Widget" : {
 
     },
     "First, make a technical staircase" : {
@@ -2061,9 +1988,6 @@
     "GitHub" : {
 
     },
-    "GitHub profile unknown" : {
-
-    },
     "GitHub returned HTTP %lld while checking for updates." : {
 
     },
@@ -2073,7 +1997,7 @@
     "GitHub returned an invalid response." : {
 
     },
-    "GitHub returned an update tag OmniWM could not parse." : {
+    "GitHub returned an update tag tinyvm could not parse." : {
 
     },
     "Give Every Display a Workspace" : {
@@ -2151,16 +2075,7 @@
     "Help & Links" : {
 
     },
-    "Hidden Bar" : {
-
-    },
     "Hidden Bar Menu" : {
-
-    },
-    "Hidden Bar requires macOS 27 or later and Full Disk Access. After turning on OmniWM in Full Disk Access, quit and reopen OmniWM." : {
-
-    },
-    "Hidden Icons Bar" : {
 
     },
     "Hide Empty Workspaces" : {
@@ -2181,7 +2096,7 @@
     "Hide in Native Fullscreen" : {
 
     },
-    "Hide individual OmniWM items from the status menu. Turn off Show OmniWM Items to hide the whole group at once." : {
+    "Hide individual tinyvm items from the status menu. Turn off Show tinyvm Items to hide the whole group at once." : {
 
     },
     "Hide the bar on a monitor while it shows a native fullscreen window" : {
@@ -2190,16 +2105,7 @@
     "Hide the workspace bar material, tint, and border while keeping its contents interactive." : {
 
     },
-    "Hides the menu-bar items selected in Settings. Right-click or Option-click OmniWM’s icon to reveal the hidden-icons bar." : {
-
-    },
-    "Hides the selected menu-bar items while enabled. Click an icon in the hidden icons bar to reveal it temporarily." : {
-
-    },
-    "Hold Command or Option and press Tab to cycle windows. Shift reverses, release selects, and Escape cancels." : {
-
-    },
-    "Hold a shortcut to cycle through window previews." : {
+    "Hides the menu-bar items selected in Settings. Right-click or Option-click tinyvm’s icon to reveal the hidden-icons bar." : {
 
     },
     "Hold this key or button to act as %@ (Hyper). Needs Input Monitoring permission. Leave as None to use a Hyper key set up elsewhere, such as Karabiner." : {
@@ -2244,9 +2150,6 @@
     "Hotkey unavailable: %@" : {
 
     },
-    "Hover" : {
-
-    },
     "Hover and Swipe" : {
 
     },
@@ -2263,9 +2166,6 @@
 
     },
     "How a lone window is sized: Full Screen fills the work area; Custom uses a fixed width × height; Container Primary Span keeps the configured primary span." : {
-
-    },
-    "How long a clicked icon stays revealed. The countdown pauses while its menu is open." : {
 
     },
     "How reporting works" : {
@@ -2423,7 +2323,7 @@
     "Install and Relaunch" : {
 
     },
-    "Install and Relaunch downloads this release from GitHub, checks its signature, replaces this copy of OmniWM and relaunches it." : {
+    "Install and Relaunch downloads this release from GitHub, checks its signature, replaces this copy of tinyvm and relaunches it." : {
 
     },
     "Installed" : {
@@ -2471,12 +2371,6 @@
     "Island Motion" : {
 
     },
-    "Island Settings" : {
-
-    },
-    "Island Widgets" : {
-
-    },
     "Island settings unavailable" : {
 
     },
@@ -2510,7 +2404,7 @@
     "Keep window on same screen side when moving to root" : {
 
     },
-    "Keeps these margins for OmniWM Full Screen and the Single Window ‘Full Screen’ fit. Any active Workspace Bar reservation is also kept; native macOS Full Screen is unchanged." : {
+    "Keeps these margins for tinyvm Full Screen and the Single Window ‘Full Screen’ fit. Any active Workspace Bar reservation is also kept; native macOS Full Screen is unchanged." : {
 
     },
     "Keyboard Modes" : {
@@ -2531,13 +2425,7 @@
     "Last Opened" : {
 
     },
-    "Last Used" : {
-
-    },
     "Last Used Palette Mode" : {
-
-    },
-    "Last Used Scope" : {
 
     },
     "Last working version/build" : {
@@ -2604,9 +2492,6 @@
 
     },
     "Left/Right-specific shortcuts need Input Monitoring permission to work" : {
-
-    },
-    "Length" : {
 
     },
     "Let the pointer follow your real desk" : {
@@ -2693,13 +2578,13 @@
     "Make the Pointer Feel Natural" : {
 
     },
-    "Make this look like your real desk. Displays in the same row or column can exchange focus, windows, and the pointer. OmniWM remembers an arrangement for each set of connected displays. This does not change where macOS places windows." : {
+    "Make this look like your real desk. Displays in the same row or column can exchange focus, windows, and the pointer. tinyvm remembers an arrangement for each set of connected displays. This does not change where macOS places windows." : {
 
     },
     "Manage Launcher…" : {
 
     },
-    "Manage OmniWM’s status item and hidden menu-bar apps." : {
+    "Manage network access and program permissions." : {
 
     },
     "Managed by Homebrew" : {
@@ -2852,7 +2737,7 @@
     "Mouse Warp Margin" : {
 
     },
-    "Mouse Warp moves the pointer across matching display edges using the OmniWM routing arrangement. It is recommended when the macOS displays touch only at their corners." : {
+    "Mouse Warp moves the pointer across matching display edges using the tinyvm routing arrangement. It is recommended when the macOS displays touch only at their corners." : {
 
     },
     "Mouse Wheel Speed" : {
@@ -2901,16 +2786,10 @@
     "Move Dragged Window" : {
 
     },
-    "Move Earlier" : {
-
-    },
     "Move Edge" : {
 
     },
     "Move Focused Window Here" : {
-
-    },
-    "Move Later" : {
 
     },
     "Move Left" : {
@@ -2947,9 +2826,6 @@
 
     },
     "Move the tiles so every display connects through a left, right, up, or down path." : {
-
-    },
-    "Move to" : {
 
     },
     "Move to %@" : {
@@ -3054,9 +2930,6 @@
     "No Island in This Style" : {
 
     },
-    "No OmniWM-managed CLI symlink was found at %@." : {
-
-    },
     "No additional evidence" : {
 
     },
@@ -3087,12 +2960,6 @@
     "No focused window is available for inspection." : {
 
     },
-    "No installed widget declares a network server." : {
-
-    },
-    "No installed widget includes a native program." : {
-
-    },
     "No issues detected" : {
 
     },
@@ -3120,9 +2987,6 @@
     "No menu items found" : {
 
     },
-    "No menu-bar apps detected." : {
-
-    },
     "No monitors detected." : {
 
     },
@@ -3147,13 +3011,10 @@
     "No tabs" : {
 
     },
+    "No tinyvm-managed CLI symlink was found at %@." : {
+
+    },
     "No valid saved arrangement covers the connected displays. The macOS arrangement is shown without changing your saved arrangements. Dragging a monitor or using the arrow controls saves an arrangement for these displays." : {
-
-    },
-    "No widgets added." : {
-
-    },
-    "No widgets with panels are available in this style." : {
 
     },
     "No windows available" : {
@@ -3210,7 +3071,7 @@
     "Now Playing and playback controls." : {
 
     },
-    "Now show OmniWM where the displays really are" : {
+    "Now show tinyvm where the displays really are" : {
 
     },
     "Numbers" : {
@@ -3222,166 +3083,10 @@
     "Off" : {
 
     },
-    "Off in System Settings" : {
-
-    },
     "Off while macOS Reduce Motion is on." : {
 
     },
     "Off · %@" : {
-
-    },
-    "Omni Layout" : {
-
-    },
-    "Omni Sponsors" : {
-
-    },
-    "OmniWM" : {
-
-    },
-    "OmniWM %@ is already the latest available release." : {
-
-    },
-    "OmniWM Controls" : {
-
-    },
-    "OmniWM Items" : {
-
-    },
-    "OmniWM Routing Arrangement" : {
-
-    },
-    "OmniWM Update Available" : {
-
-    },
-    "OmniWM arranges your windows. OmniShell draws the bar, its menus and widgets, and you can restyle all of it." : {
-
-    },
-    "OmniWM cannot measure physical screen size, so choose the display yourself." : {
-
-    },
-    "OmniWM could not decode %@ and left the file untouched: %@ The active settings were not changed." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "OmniWM could not decode %1$@ and left the file untouched: %2$@ The active settings were not changed."
-          }
-        }
-      }
-    },
-    "OmniWM could not decode %@: %@ The exact rejected bytes were preserved at %@." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "OmniWM could not decode %1$@: %2$@ The exact rejected bytes were preserved at %3$@."
-          }
-        }
-      }
-    },
-    "OmniWM could not determine its current version." : {
-
-    },
-    "OmniWM creates one fresh diagnostic log with any evidence you selected, then opens GitHub." : {
-
-    },
-    "OmniWM has not started because it could not identify process %d (see `ps -p %d`). It retries every second; click Check Again to retry now, or quit OmniWM." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "OmniWM has not started because it could not identify process %1$d (see `ps -p %2$d`). It retries every second; click Check Again to retry now, or quit OmniWM."
-          }
-        }
-      }
-    },
-    "OmniWM has not started because it could not safely inspect every running process. It retries every second; click Check Again to retry now, or quit OmniWM." : {
-
-    },
-    "OmniWM has not started. Quit these window managers or stop their background services. OmniWM continues automatically once they are gone, or click Check Again:\n\n%@" : {
-
-    },
-    "OmniWM left %@ untouched and blocked configuration writes: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "OmniWM left %1$@ untouched and blocked configuration writes: %2$@"
-          }
-        }
-      }
-    },
-    "OmniWM left %@ untouched and blocked configuration writes: %@ The exact original bytes are at %@." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "OmniWM left %1$@ untouched and blocked configuration writes: %2$@ The exact original bytes are at %3$@."
-          }
-        }
-      }
-    },
-    "OmniWM needs Accessibility access to observe and manage windows." : {
-
-    },
-    "OmniWM preserved settings data it could not parse as settings.toml.corrupt or settings.toml.corrupt.1." : {
-
-    },
-    "OmniWM recovered from a crash" : {
-
-    },
-    "OmniWM remembers your choice. You can change it in Settings › Network & Permissions." : {
-
-    },
-    "OmniWM requires at least one configured workspace" : {
-
-    },
-    "OmniWM requires the macOS setting “Displays have separate Spaces.” Turn it on in System Settings > Desktop & Dock > Mission Control, then log out and back in. Window management stays paused until it is enabled." : {
-
-    },
-    "OmniWM routing arrangement" : {
-
-    },
-    "OmniWM shortcuts are paused." : {
-
-    },
-    "OmniWM updated its default shell files" : {
-
-    },
-    "OmniWM upgraded %@ from schema version %lld to %lld. The exact original bytes were preserved at %@. %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "OmniWM upgraded %1$@ from schema version %2$lld to %3$lld. The exact original bytes were preserved at %4$@. %5$@"
-          }
-        }
-      }
-    },
-    "OmniWM version, macOS, your settings, and explicitly selected evidence are included in the diagnostic log — no need to type them." : {
-
-    },
-    "OmniWM will create a symlink at %@ pointing to its bundled omniwmctl binary." : {
-
-    },
-    "OmniWM will remove the symlink it created for `omniwmctl`." : {
-
-    },
-    "OmniWM — measuring performance (auto-stops in 10 min)" : {
-
-    },
-    "OmniWM — recording diagnostics (auto-stops in 10 min)" : {
-
-    },
-    "OmniWM, Secure Input is on" : {
-
-    },
-    "OmniWM, measuring performance" : {
-
-    },
-    "OmniWM, recording diagnostics" : {
 
     },
     "On" : {
@@ -3411,13 +3116,13 @@
     "Open %@ settings" : {
 
     },
+    "Open Config File" : {
+
+    },
     "Open Display Settings" : {
 
     },
     "Open Full Controls and Commands…" : {
-
-    },
-    "Open Full Disk Access Settings" : {
 
     },
     "Open Hotkeys Settings" : {
@@ -3441,10 +3146,16 @@
     "Open Shell Folder…" : {
 
     },
+    "Open Style File" : {
+
+    },
     "Open System Settings for %@" : {
 
     },
-    "Open System Settings → Privacy & Security → Accessibility and enable OmniWM." : {
+    "Open System Settings → Privacy & Security → Accessibility and enable tinyvm." : {
+
+    },
+    "Open Theme File" : {
 
     },
     "Open Trackpad Settings" : {
@@ -3453,16 +3164,13 @@
     "Open Troubleshooting…" : {
 
     },
-    "Open on Hover" : {
-
-    },
     "Open the command palette." : {
 
     },
     "Open the palette while another app is frontmost to search its menus." : {
 
     },
-    "Open this window again from the OmniWM menu: Help & Links > Welcome to OmniWM." : {
+    "Open this window again from the tinyvm menu: Help & Links > Welcome to tinyvm." : {
 
     },
     "Opened GitHub in your browser. Review it, then click \"Submit new issue\"." : {
@@ -3471,10 +3179,7 @@
     "Opening tinyvm Settings…" : {
 
     },
-    "Opens a persistent copy in your external editor. Visual options are in Styles & Widgets." : {
-
-    },
-    "Opens a pre-filled new-issue page in your browser; you review and post it with your own GitHub account. OmniWM never sees your GitHub login." : {
+    "Opens a pre-filled new-issue page in your browser; you review and post it with your own GitHub account. tinyvm never sees your GitHub login." : {
 
     },
     "Opens macOS Trackpad settings. Select More Gestures to review system gestures." : {
@@ -3489,9 +3194,6 @@
     "Option+Shift (⌥⇧)" : {
 
     },
-    "Option-Tab" : {
-
-    },
     "Optional search terms" : {
 
     },
@@ -3499,9 +3201,6 @@
 
     },
     "Options…" : {
-
-    },
-    "Order, placement and options are saved for this style." : {
 
     },
     "Organize workspaces and choose their layouts and home displays." : {
@@ -3628,7 +3327,7 @@
     "Prefix · Escape cancels" : {
 
     },
-    "Prefix: the next key runs an OmniWM command. Escape cancels." : {
+    "Prefix: the next key runs a tinyvm command. Escape cancels." : {
 
     },
     "Prepare a report and choose the evidence you want to share." : {
@@ -3664,10 +3363,10 @@
     "Press keys or a mouse button..." : {
 
     },
-    "Press to open OmniWM controls." : {
+    "Press to open or close Overview. Buttons assigned to System Hyper or a hotkey are unavailable." : {
 
     },
-    "Press to open or close Overview. Buttons assigned to System Hyper or a hotkey are unavailable." : {
+    "Press to open tinyvm controls." : {
 
     },
     "Press to switch Spaces. The tiling position remains reserved." : {
@@ -3689,9 +3388,6 @@
 
     },
     "Previewing %@" : {
-
-    },
-    "Previews require Screen Recording permission. Disable matching shortcuts in AltTab." : {
 
     },
     "Previous Widget" : {
@@ -3755,9 +3451,6 @@
 
     },
     "Rank %lld" : {
-
-    },
-    "Ranks reflect sponsorship order, not donation amounts" : {
 
     },
     "Ready to apply" : {
@@ -3841,16 +3534,10 @@
     "Regular Glass" : {
 
     },
-    "Rehide Delay" : {
-
-    },
     "Release Notes" : {
 
     },
     "Remember this choice for the session" : {
-
-    },
-    "Remembered Scope" : {
 
     },
     "Remove" : {
@@ -3904,10 +3591,10 @@
     "Remove “%@”?" : {
 
     },
-    "Removed OmniWM's CLI symlink at %@." : {
+    "Removed mark ‘%@’ from the selected window." : {
 
     },
-    "Removed mark ‘%@’ from the selected window." : {
+    "Removed tinyvm's CLI symlink at %@." : {
 
     },
     "Rename Workspace" : {
@@ -3964,12 +3651,6 @@
     "Reserve tiled layout space at the selected edge. Overlapping bars reserve only the portion below the menu bar." : {
 
     },
-    "Reserved for company sponsors" : {
-
-    },
-    "Reserved for company sponsors — become a sponsor" : {
-
-    },
     "Reset" : {
 
     },
@@ -4001,9 +3682,6 @@
 
     },
     "Reset Effect to Style Defaults" : {
-
-    },
-    "Reset Hidden Bar to Style Defaults" : {
 
     },
     "Reset Hotkeys" : {
@@ -4052,7 +3730,7 @@
     "Resize windows" : {
 
     },
-    "Resolve the reported schema or backup problem at %@, then reload or restart OmniWM." : {
+    "Resolve the reported schema or backup problem at %@, then reload or restart tinyvm." : {
 
     },
     "Restart with Current Displays" : {
@@ -4115,9 +3793,6 @@
     "Review conflicting assignments and choose which gestures to turn off." : {
 
     },
-    "Review what OmniShell widgets, native programs, and built-in services can reach." : {
-
-    },
     "Revoke" : {
 
     },
@@ -4146,9 +3821,6 @@
 
     },
     "Right side" : {
-
-    },
-    "Right-click or Option-click the OmniWM menu-bar icon to show the hidden icons below the workspace bar. Click an icon to open its menu." : {
 
     },
     "Routing" : {
@@ -4187,7 +3859,7 @@
     "Running application" : {
 
     },
-    "Runs this OmniWM command" : {
+    "Runs this tinyvm command" : {
 
     },
     "Run…" : {
@@ -4254,9 +3926,6 @@
     "Scratchpads" : {
 
     },
-    "Screen Edge" : {
-
-    },
     "Screen Placement" : {
 
     },
@@ -4299,9 +3968,6 @@
     "Search Keywords" : {
 
     },
-    "Search OmniWM commands..." : {
-
-    },
     "Search apps and saved entries..." : {
 
     },
@@ -4321,6 +3987,9 @@
 
     },
     "Search settings" : {
+
+    },
+    "Search tinyvm commands..." : {
 
     },
     "Search widgets" : {
@@ -4412,12 +4081,6 @@
     "Settings" : {
 
     },
-    "Settings File" : {
-
-    },
-    "Settings are saved for the “%@” style." : {
-
-    },
     "Settings file opened" : {
 
     },
@@ -4472,9 +4135,6 @@
     "Shift-Enter unavailable without an anchor." : {
 
     },
-    "Shortcut" : {
-
-    },
     "Shortcut %@" : {
 
     },
@@ -4487,9 +4147,6 @@
     "Shortcuts paused" : {
 
     },
-    "Shortcuts register while this style is active." : {
-
-    },
     "Show Accent Highlights" : {
 
     },
@@ -4499,7 +4156,7 @@
     "Show Controls" : {
 
     },
-    "Show Controls is the master switch for the controls grid. OmniWM Items are Settings, App Rules, updates, and the Advanced, Diagnostics, and Help pages; Quit always stays available." : {
+    "Show Controls is the master switch for the controls grid. tinyvm Items are Settings, App Rules, updates, and the Advanced, Diagnostics, and Help pages; Quit always stays available." : {
 
     },
     "Show Dynamic Island" : {
@@ -4526,19 +4183,10 @@
     "Show Numbers on Screens" : {
 
     },
-    "Show OmniWM Items" : {
-
-    },
     "Show On" : {
 
     },
-    "Show Panel Background" : {
-
-    },
     "Show Scratchpad" : {
-
-    },
-    "Show Switcher Footer" : {
 
     },
     "Show Workspace" : {
@@ -4572,6 +4220,9 @@
 
     },
     "Show the menu-bar items you have hidden." : {
+
+    },
+    "Show tinyvm Items" : {
 
     },
     "Shows the focused app, workspace, and windows automatically. It expands as you switch workspaces or focus Niri windows." : {
@@ -4639,12 +4290,6 @@
 
     },
     "Split — Active Right" : {
-
-    },
-    "Sponsor on GitHub" : {
-
-    },
-    "Sponsor on PayPal" : {
 
     },
     "Spreadsheets" : {
@@ -4762,7 +4407,7 @@
     "Style default" : {
 
     },
-    "Styles & Widgets" : {
+    "Styles" : {
 
     },
     "Styles change how the bar and island look." : {
@@ -4886,9 +4531,6 @@
     "Text Color" : {
 
     },
-    "Thank you to our amazing supporters!" : {
-
-    },
     "That mark changed while the chooser was open. Choose a current mark and try again." : {
 
     },
@@ -4947,19 +4589,16 @@
     "The downloaded update does not match the checksum GitHub published for it." : {
 
     },
-    "The downloaded update is not signed and notarized like this copy of OmniWM (error %d)." : {
+    "The downloaded update is not signed and notarized like this copy of tinyvm (error %d)." : {
 
     },
-    "The existing macOS corner value is outside OmniWM’s supported range." : {
+    "The existing macOS corner value is outside tinyvm’s supported range." : {
 
     },
     "The file is not executable. Choose an interpreter or an executable script." : {
 
     },
     "The focused app and window title." : {
-
-    },
-    "The footer shows the scope button and window count. S changes scope; W closes the selected window." : {
 
     },
     "The island root changed before this draft was saved" : {
@@ -4980,7 +4619,7 @@
     "The launcher environment connection path is too long." : {
 
     },
-    "The macOS staircase leaves only corner contact between displays. Mouse Warp uses your OmniWM arrangement to move the pointer across the matching display edge." : {
+    "The macOS staircase leaves only corner contact between displays. Mouse Warp uses your tinyvm arrangement to move the pointer across the matching display edge." : {
 
     },
     "The macOS window corner setting differs from the requested value. The current value was reloaded." : {
@@ -5085,9 +4724,6 @@
     "The window is no longer eligible. Reopen the Palette and choose a current managed window." : {
 
     },
-    "The window switcher could not capture keyboard input. Check Input Monitoring permission and restart OmniWM." : {
-
-    },
     "The working directory does not exist: %@" : {
 
     },
@@ -5133,7 +4769,7 @@
     "This key is already the mode key for %@." : {
 
     },
-    "This macOS arrangement is intentionally different from your desk. It keeps OmniWM’s hidden windows from appearing on another display." : {
+    "This macOS arrangement is intentionally different from your desk. It keeps tinyvm’s hidden windows from appearing on another display." : {
 
     },
     "This marked window is no longer available. Search again for a current result." : {
@@ -5151,7 +4787,7 @@
     "This preview updates when you return from Display Settings." : {
 
     },
-    "This release has no OmniWM download to install." : {
+    "This release has no tinyvm download to install." : {
 
     },
     "This removes the saved launcher entry. Your apps and script files stay on disk." : {
@@ -5172,13 +4808,10 @@
     "This style defines its appearance." : {
 
     },
-    "This style does not declare visual widget options." : {
-
-    },
     "This style has no Dynamic Island." : {
 
     },
-    "This style runs code in OmniWM. Install only if you trust %@." : {
+    "This style runs code in tinyvm. Install only if you trust %@." : {
 
     },
     "This widget asks to send requests to the servers below." : {
@@ -5342,13 +4975,13 @@
     "Turn off a control to remove its tile from the status menu. The underlying feature keeps its current state." : {
 
     },
-    "Turns OmniWM-authored animations on or off live without relaunching." : {
-
-    },
-    "Two OmniWM commands are bound to this shortcut." : {
+    "Turns tinyvm animations on or off live without relaunching." : {
 
     },
     "Two displays overlap or may be mirrored. Turn off mirroring before continuing." : {
+
+    },
+    "Two tinyvm commands are bound to this shortcut." : {
 
     },
     "Two-finger gestures can intercept normal scrolling in apps." : {
@@ -5435,7 +5068,7 @@
     "Update Available" : {
 
     },
-    "Updates stay manual. OmniWM can open the release page or copy the Homebrew upgrade command for you." : {
+    "Updates stay manual. tinyvm can open the release page or copy the Homebrew upgrade command for you." : {
 
     },
     "Updating" : {
@@ -5451,12 +5084,6 @@
 
     },
     "Use Style" : {
-
-    },
-    "Use Style Layout" : {
-
-    },
-    "Use Style Layout…" : {
 
     },
     "Use Workspace Number" : {
@@ -5488,9 +5115,6 @@
 
     },
     "Use the selected shell" : {
-
-    },
-    "Use this style’s widget layout?" : {
 
     },
     "Used by saved entries and CLI tools unless an entry overrides them." : {
@@ -5547,7 +5171,7 @@
     "Weather Location" : {
 
     },
-    "Welcome to OmniWM" : {
+    "Welcome to tinyvm" : {
 
     },
     "When enabled, uses the gap values from General settings" : {
@@ -5556,7 +5180,7 @@
     "When sharing fingers with column scrolling in Niri, workspace swipes use the perpendicular direction on each display. The selected axis applies without column scrolling." : {
 
     },
-    "When the pointer reaches a display edge, OmniWM moves it to the matching edge of the neighboring display." : {
+    "When the pointer reaches a display edge, tinyvm moves it to the matching edge of the neighboring display." : {
 
     },
     "While paused, only Pause or Resume Shortcuts and Leave Keyboard Mode keep working." : {
@@ -5565,28 +5189,10 @@
     "Wi-Fi" : {
 
     },
-    "Widget Lanes" : {
-
-    },
-    "Widget Network Access" : {
-
-    },
     "Widget Permissions" : {
 
     },
-    "Widget Source" : {
-
-    },
-    "Widget layout, display overrides, effects and All styles settings are kept." : {
-
-    },
-    "Widgets" : {
-
-    },
     "Widgets ask the first time they contact a server, and programs ask before they run. Weather and Lyrics have their own switches." : {
-
-    },
-    "Widgets can reach only the servers they declare. OmniWM asks the first time a widget connects to a server you haven’t decided on. Changes take effect on the widget’s next request." : {
 
     },
     "Width" : {
@@ -5613,9 +5219,6 @@
     "Window Mode" : {
 
     },
-    "Window Order" : {
-
-    },
     "Window Size" : {
 
     },
@@ -5637,7 +5240,7 @@
     "Window mode · Escape exits" : {
 
     },
-    "Window mode: keys run OmniWM commands until you press Escape." : {
+    "Window mode: keys run tinyvm commands until you press Escape." : {
 
     },
     "Window moved to the empty workspace." : {
@@ -5677,6 +5280,9 @@
 
     },
     "Workspace Bar Behavior" : {
+
+    },
+    "Workspace Bar Settings…" : {
 
     },
     "Workspace Configurations" : {
@@ -5754,7 +5360,7 @@
     "Your current macOS arrangement" : {
 
     },
-    "Your organization’s policy for OmniWM has invalid values for %@. OmniWM applies the most restrictive setting until the policy is fixed." : {
+    "Your organization’s policy for tinyvm has invalid values for %@. tinyvm applies the most restrictive setting until the policy is fixed." : {
 
     },
     "Your previous copy is in %@." : {
@@ -5773,9 +5379,6 @@
 
     },
     "Your unsaved changes stay here until you save or discard them." : {
-
-    },
-    "Your widget options are kept." : {
 
     },
     "Zoom" : {
@@ -5890,7 +5493,7 @@
     "macOS is still updating the display layout. Wait a moment and try again." : {
 
     },
-    "macOS keeps the technical staircase. In OmniWM, arrange the numbered tiles to match which display is left, right, above, or below on your desk." : {
+    "macOS keeps the technical staircase. In tinyvm, arrange the numbered tiles to match which display is left, right, above, or below on your desk." : {
 
     },
     "macOS needs your approval before tinyvm can start at login. Approve it under System Settings > General > Login Items." : {
@@ -5965,13 +5568,160 @@
     "px" : {
 
     },
-    "settings.toml contains keys OmniWM does not recognize: %@. They are ignored." : {
+    "settings.toml contains keys tinyvm does not recognize: %@. They are ignored." : {
+
+    },
+    "tinyvm" : {
+
+    },
+    "tinyvm %@ is already the latest available release." : {
+
+    },
+    "tinyvm Controls" : {
+
+    },
+    "tinyvm Items" : {
 
     },
     "tinyvm Permissions" : {
 
     },
+    "tinyvm Routing Arrangement" : {
+
+    },
     "tinyvm Settings" : {
+
+    },
+    "tinyvm Update Available" : {
+
+    },
+    "tinyvm arranges your windows. OmniShell draws the bar, its menus and widgets, and you can restyle all of it." : {
+
+    },
+    "tinyvm cannot measure physical screen size, so choose the display yourself." : {
+
+    },
+    "tinyvm could not decode %@ and left the file untouched: %@ The active settings were not changed." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "tinyvm could not decode %1$@ and left the file untouched: %2$@ The active settings were not changed."
+          }
+        }
+      }
+    },
+    "tinyvm could not decode %@: %@ The exact rejected bytes were preserved at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "tinyvm could not decode %1$@: %2$@ The exact rejected bytes were preserved at %3$@."
+          }
+        }
+      }
+    },
+    "tinyvm could not determine its current version." : {
+
+    },
+    "tinyvm creates one fresh diagnostic log with any evidence you selected, then opens GitHub." : {
+
+    },
+    "tinyvm has not started because it could not identify process %d (see `ps -p %d`). It retries every second; click Check Again to retry now, or quit tinyvm." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "tinyvm has not started because it could not identify process %1$d (see `ps -p %2$d`). It retries every second; click Check Again to retry now, or quit tinyvm."
+          }
+        }
+      }
+    },
+    "tinyvm has not started because it could not safely inspect every running process. It retries every second; click Check Again to retry now, or quit tinyvm." : {
+
+    },
+    "tinyvm has not started. Quit these window managers or stop their background services. tinyvm continues automatically once they are gone, or click Check Again:\n\n%@" : {
+
+    },
+    "tinyvm left %@ untouched and blocked configuration writes: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "tinyvm left %1$@ untouched and blocked configuration writes: %2$@"
+          }
+        }
+      }
+    },
+    "tinyvm left %@ untouched and blocked configuration writes: %@ The exact original bytes are at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "tinyvm left %1$@ untouched and blocked configuration writes: %2$@ The exact original bytes are at %3$@."
+          }
+        }
+      }
+    },
+    "tinyvm needs Accessibility access to observe and manage windows." : {
+
+    },
+    "tinyvm preserved settings data it could not parse as settings.toml.corrupt or settings.toml.corrupt.1." : {
+
+    },
+    "tinyvm recovered from a crash" : {
+
+    },
+    "tinyvm remembers your choice. You can change it in Settings › Network & Permissions." : {
+
+    },
+    "tinyvm requires at least one configured workspace" : {
+
+    },
+    "tinyvm requires the macOS setting “Displays have separate Spaces.” Turn it on in System Settings > Desktop & Dock > Mission Control, then log out and back in. Window management stays paused until it is enabled." : {
+
+    },
+    "tinyvm routing arrangement" : {
+
+    },
+    "tinyvm shortcuts are paused." : {
+
+    },
+    "tinyvm updated its default shell files" : {
+
+    },
+    "tinyvm upgraded %@ from schema version %lld to %lld. The exact original bytes were preserved at %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "tinyvm upgraded %1$@ from schema version %2$lld to %3$lld. The exact original bytes were preserved at %4$@. %5$@"
+          }
+        }
+      }
+    },
+    "tinyvm version, macOS, your settings, and explicitly selected evidence are included in the diagnostic log — no need to type them." : {
+
+    },
+    "tinyvm will create a symlink at %@ pointing to its bundled omniwmctl binary." : {
+
+    },
+    "tinyvm will remove the symlink it created for `omniwmctl`." : {
+
+    },
+    "tinyvm — measuring performance (auto-stops in 10 min)" : {
+
+    },
+    "tinyvm — recording diagnostics (auto-stops in 10 min)" : {
+
+    },
+    "tinyvm, Secure Input is on" : {
+
+    },
+    "tinyvm, measuring performance" : {
+
+    },
+    "tinyvm, recording diagnostics" : {
 
     },
     "v%@" : {

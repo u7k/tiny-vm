@@ -23,7 +23,7 @@ import XCTest
                             .appendingPathComponent("shell.toml"))
                         let navigation = SettingsNavigationModel()
                         navigation.proceed(to: SettingsRoute(
-                            section: .styles, itemID: state == .widget ? "clock" : nil
+                            section: .styles
                         ))
                         let ready = EditorReady()
                         let root = SettingsView(
@@ -39,13 +39,11 @@ import XCTest
                         try await render(
                             root, fixture: fixture, windowClass: windowClass, section: .styles,
                             name: "settings-editor-\(state.rawValue)-\(windowClass.suffix)",
-                            requiredText: state.labels, scrollEditorForm: state == .widget || state == .display,
-                            editorFormScrollOffset: state == .widget && windowClass.size.width == 760 ? 340 : nil
+                            requiredText: state.labels, scrollEditorForm: state == .display
                         ) { scale in
                             let editor = try await ready.value()
                             try await self.prepareEditorPreviews(editor, dark: windowClass.dark, scale: scale)
                             XCTAssertEqual(editor.selectedStyle, state.profile)
-                            if state == .widget { XCTAssertEqual(editor.selectedWidget, "clock") }
                             if state == .display { XCTAssertNotNil(editor.selectedMonitor) }
                             if state == .dirtyDraft {
                                 XCTAssertEqual(editor.pendingTransition, .style("default"))
@@ -70,28 +68,19 @@ import XCTest
         private enum EditorState: String, CaseIterable {
             case active
             case previewing
-            case widget
             case display
             case dirtyDraft = "dirty-draft"
 
             var profile: String {
-                self == .active || self == .widget ? "default" : "lake"
+                self == .active ? "default" : "lake"
             }
 
             var labels: [String] {
                 switch self {
                 case .active:
-                    [String(localized: "Active"), String(localized: "Bar Widgets")]
+                    [String(localized: "Active"), String(localized: "Position & Level")]
                 case .previewing:
-                    [String(localized: "Use Style"), String(localized: "Bar Widgets")]
-                case .widget:
-                    [
-                        String(localized: "Active"),
-                        String(localized: "Bar Settings"),
-                        String(localized: "Clock"),
-                        String(localized: "Source"),
-                        String(localized: "Options")
-                    ]
+                    [String(localized: "Use Style"), String(localized: "Position & Level")]
                 case .display:
                     [String(localized: "Use Style"), String(localized: "Display"), String(localized: "Style default")]
                 case .dirtyDraft:
@@ -125,8 +114,7 @@ import XCTest
             }
             switch state {
             case .active,
-                 .previewing,
-                 .widget: break
+                 .previewing: break
             case .display:
                 editor.selectMonitor(try XCTUnwrap(editor.monitors.first, "A native display is required").id)
             case .dirtyDraft:

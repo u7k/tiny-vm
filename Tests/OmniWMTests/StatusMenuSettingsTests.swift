@@ -48,14 +48,14 @@ final class StatusMenuSettingsTests: XCTestCase {
         let settings = StatusMenuSettings()
         settings.setMenuItem(.reportBug, isVisible: false)
         settings.setMenuItem(.settings, isVisible: true)
-        settings.setMenuItem(.sponsors, isVisible: true)
+        settings.setMenuItem(.appRules, isVisible: true)
         settings.showMenuItems = false
         XCTAssertTrue(StatusMenuItem.allCases.allSatisfy { !settings.isMenuItemVisible($0) })
 
         settings.showMenuItems = true
         XCTAssertFalse(settings.isMenuItemVisible(.reportBug))
         XCTAssertTrue(settings.isMenuItemVisible(.settings))
-        XCTAssertTrue(settings.isMenuItemVisible(.sponsors))
+        XCTAssertTrue(settings.isMenuItemVisible(.appRules))
     }
 
     func testHidingEveryMenuItemCollapsesTheSection() {
@@ -84,7 +84,7 @@ final class StatusMenuSettingsTests: XCTestCase {
     func testApplyKeepsOnlyNonEmptyHiddenControls() {
         let settings = StatusMenuSettings()
         let controls = [StatusMenuControl.bordersEnabled.rawValue, StatusMenuControl.hiddenBarEnabled.rawValue]
-        let items = [StatusMenuItem.sponsors.rawValue, StatusMenuItem.reportBug.rawValue]
+        let items = [StatusMenuItem.appRules.rawValue, StatusMenuItem.reportBug.rawValue]
         settings.apply(
             SettingsExport.StatusMenu(
                 showControls: false,
@@ -228,7 +228,7 @@ final class StatusMenuSettingsTOMLTests: XCTestCase {
         let defaults = SettingsExport.StatusMenu.defaults()
         let showControls = !(try XCTUnwrap(defaults.showControls))
         let controls = [StatusMenuControl.bordersEnabled.rawValue, StatusMenuControl.hiddenBarEnabled.rawValue]
-        let items = [StatusMenuItem.diagnostics.rawValue, StatusMenuItem.sponsors.rawValue]
+        let items = [StatusMenuItem.diagnostics.rawValue, StatusMenuItem.appRules.rawValue]
         export.statusMenu.showControls = showControls
         export.statusMenu.hiddenControls = controls
         export.statusMenu.hiddenMenuItems = items

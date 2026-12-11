@@ -9,7 +9,7 @@ extension IPCFullscreenCommand {
     func actionDisplayName() -> LocalizedStringResource {
         switch self {
         case .managed: LocalizedStringResource(
-                "command.fullscreen.toggle", defaultValue: "Toggle OmniWM Fullscreen", table: "Commands",
+                "command.fullscreen.toggle", defaultValue: "Toggle tinyvm Fullscreen", table: "Commands",
                 bundle: .omniWM
             )
         case .native: LocalizedStringResource(

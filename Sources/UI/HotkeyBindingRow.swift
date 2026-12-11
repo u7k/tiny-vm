@@ -139,7 +139,7 @@ struct HotkeyBindingRow: View {
         switch reason {
         case .duplicateBinding:
             return String(
-                localized: "Failed to register: this key combination is already assigned to another OmniWM command"
+                localized: "Failed to register: this key combination is already assigned to another tinyvm command"
             )
         case .systemReserved:
             return String(localized: "Failed to register: this key combination may be reserved by the system")

@@ -84,7 +84,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "tinyvm uses screen capture for Overview thumbnails, window drag previews, and Hidden Bar icons."
+            "value": "tinyvm uses screen capture for Overview thumbnails and window drag previews."
           }
         }
       }

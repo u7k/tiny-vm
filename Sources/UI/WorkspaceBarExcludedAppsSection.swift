@@ -38,7 +38,7 @@ struct WorkspaceBarExcludedAppsSection: View {
         Section("Excluded Apps — All Monitors") {
             SettingsCaption(localized: "Shared by all styles")
             SettingsCaption(
-                localized: "Excluded apps stay running and fully managed by OmniWM. Only their workspace-bar representation is removed on every monitor."
+                localized: "Excluded apps stay running and fully managed by tinyvm. Only their workspace-bar representation is removed on every monitor."
             )
 
             if candidates.isEmpty {

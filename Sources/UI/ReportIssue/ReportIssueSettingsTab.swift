@@ -111,7 +111,7 @@ struct ReportIssueSettingsTab: View {
                     .textFieldStyle(.roundedBorder)
             }
             SettingsCaption(
-                localized: "OmniWM version, macOS, your settings, and explicitly selected evidence are included in the diagnostic log — no need to type them."
+                localized: "tinyvm version, macOS, your settings, and explicitly selected evidence are included in the diagnostic log — no need to type them."
             )
         }
         .id("Context (optional)")
@@ -173,7 +173,7 @@ struct ReportIssueSettingsTab: View {
                 localized: "A fresh diagnostic snapshot is always prepared. Explicitly selected crash or trace evidence is appended to that same .log."
             )
             SettingsCaption(
-                localized: "Diagnostic logs may include OmniWM settings, app and window titles, and title-based rule matchers. Review the .log in Finder before attaching it to a public GitHub issue."
+                localized: "Diagnostic logs may include tinyvm settings, app and window titles, and title-based rule matchers. Review the .log in Finder before attaching it to a public GitHub issue."
             )
             HStack {
                 Button("Submit to GitHub") { Task { await model.submit() } }
@@ -207,7 +207,7 @@ struct ReportIssueSettingsTab: View {
                 SettingsCaption(hint)
             }
             SettingsCaption(
-                localized: "Opens a pre-filled new-issue page in your browser; you review and post it with your own GitHub account. OmniWM never sees your GitHub login."
+                localized: "Opens a pre-filled new-issue page in your browser; you review and post it with your own GitHub account. tinyvm never sees your GitHub login."
             )
             draftFooter
         }

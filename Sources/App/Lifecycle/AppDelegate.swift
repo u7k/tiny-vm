@@ -74,6 +74,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
     public func applicationDidFinishLaunching(_: Notification) {
         NSApplication.shared.setActivationPolicy(.accessory)
+        AppUpdates.checkAtLaunch()
         _ = OmniWMBuildInfo.executableSHA256
         bootstrapApplication()
     }
@@ -320,17 +321,17 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             alert.messageText = String(localized: "Conflicting Window Managers Detected")
             let conflictList = conflicts.map { "• \($0.displayName)" }.joined(separator: "\n")
             alert.informativeText = String(localized:
-                "OmniWM has not started. Quit these window managers or stop their background services. OmniWM continues automatically once they are gone, or click Check Again:\n\n\(conflictList)"
+                "tinyvm has not started. Quit these window managers or stop their background services. tinyvm continues automatically once they are gone, or click Check Again:\n\n\(conflictList)"
             )
         case let .unidentifiedProcess(pid):
             alert.messageText = String(localized: "Couldn’t Identify a Running Process")
             alert.informativeText = String(localized:
-                "OmniWM has not started because it could not identify process \(pid) (see `ps -p \(pid)`). It retries every second; click Check Again to retry now, or quit OmniWM."
+                "tinyvm has not started because it could not identify process \(pid) (see `ps -p \(pid)`). It retries every second; click Check Again to retry now, or quit tinyvm."
             )
         case .scanUnavailable:
             alert.messageText = String(localized: "Couldn’t Check Running Processes")
             alert.informativeText = String(localized:
-                "OmniWM has not started because it could not safely inspect every running process. It retries every second; click Check Again to retry now, or quit OmniWM."
+                "tinyvm has not started because it could not safely inspect every running process. It retries every second; click Check Again to retry now, or quit tinyvm."
             )
         }
         alert.addButton(withTitle: String(localized: "Check Again"))

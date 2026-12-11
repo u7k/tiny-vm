@@ -9,6 +9,21 @@ struct GeneralSettingsTab: View {
     @Bindable var controller: WMController
     @State private var loginItems = LoginItemManager()
 
+    @State private var checkingUpdates = false
+    @State private var updateMessage: String?
+
+    private func checkForUpdates() async {
+        defer { checkingUpdates = false }
+        do {
+            _ = try await GitHubReleaseService().fetchLatestRelease(forCanary: false)
+            AppUpdates.checkManually()
+        } catch UpdateCoordinatorError.badStatus(404) {
+            updateMessage = "No releases yet."
+        } catch {
+            updateMessage = "Could not check for updates. " + error.localizedDescription
+        }
+    }
+
     var body: some View {
         let startAtLogin = Binding(get: { loginItems.isEnabled }, set: { loginItems.setEnabled($0) })
         Form {
@@ -34,6 +49,18 @@ struct GeneralSettingsTab: View {
                     SettingsCaption(localized: "Could not update the login item: \(loginItemError)")
                 }
                 SettingsCaption(localized: "Launches tinyvm automatically when you log in.")
+                Button("Check for Updates...") {
+                    checkingUpdates = true
+                    updateMessage = nil
+                    Task { await checkForUpdates() }
+                }
+                .id("Check for Updates")
+                .disabled(checkingUpdates)
+                if checkingUpdates {
+                    ProgressView().controlSize(.small)
+                } else if let updateMessage {
+                    Text(updateMessage).font(.caption).foregroundStyle(.secondary)
+                }
             }
             .id("Startup")
 

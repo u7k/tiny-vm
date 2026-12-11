@@ -7,7 +7,7 @@ GHOSTTYKIT := Frameworks/GhosttyKit.xcframework
 SWIFTFORMAT := $(CURDIR)/.cache/flake-tools/bin/swiftformat
 SWIFTLINT := $(CURDIR)/.cache/flake-tools/bin/swiftlint
 SWIFT_WITH_GHOSTTY = LIBRARY_PATH="$$(./Scripts/ghostty-preflight.sh print-library-dir)$${LIBRARY_PATH:+:$$LIBRARY_PATH}"
-SWIFT := $(or $(SWIFTLY_HOME_DIR),$(HOME)/.swiftly)/bin/swift
+SWIFT := $(or $(wildcard $(or $(SWIFTLY_HOME_DIR),$(HOME)/.swiftly)/bin/swift),swift)
 
 setup: setup-tools
 	@if [ -e "$(GHOSTTYKIT)" ] && ! readlink "$(GHOSTTYKIT)" | grep -q '^/nix/store/'; then \
@@ -90,3 +90,7 @@ release-check: localization-check
 verify: format-check lint localization-check
 
 check: verify
+
+.PHONY: dmg
+dmg:
+	bash Scripts/package-dmg.sh

@@ -20,11 +20,9 @@ struct MenuBarSettingsPage: View {
             tabs: [
                 ("macOS Status Item", "status"),
                 ("Status Menu", "statusMenu")
-            ] + (settings.supportsLegacyWindowUtilities ? [("Hidden Bar", "hidden")] : [])
+            ]
         ) { tab in
-            if tab == "hidden", settings.supportsLegacyWindowUtilities {
-                HiddenBarSettingsTab(settings: settings, controller: controller)
-            } else if tab == "statusMenu" {
+            if tab == "statusMenu" {
                 VStack {
                     Button("Open Full Controls and Commands…") {
                         controller.statusBarController?.showFullMenu()
@@ -58,7 +56,7 @@ struct MenuBarSettingsPage: View {
                             }
                             .disabled(!settings.statusBar.showWorkspaceName)
                         SettingsCaption(
-                            localized: "Controls OmniWM’s item in the macOS menu bar. Show Workspace adds the active workspace and enables the app name and icon options."
+                            localized: "Controls tinyvm’s item in the macOS menu bar. Show Workspace adds the active workspace and enables the app name and icon options."
                         )
                     }
                     .id("Status Bar")

@@ -4,6 +4,23 @@
 
 import AppKit
 import Foundation
+import Sparkle
+
+@MainActor
+enum AppUpdates {
+    private static let controller = SPUStandardUpdaterController(
+        startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil
+    )
+
+    static func checkAtLaunch() {
+        guard Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil else { return }
+        controller.updater.checkForUpdatesInBackground()
+    }
+
+    static func checkManually() {
+        controller.checkForUpdates(nil)
+    }
+}
 
 @MainActor
 protocol AppUpdateCoordinating: AnyObject {
@@ -156,7 +173,7 @@ final class UpdateCoordinator: AppUpdateCoordinating {
         case manual
     }
 
-    static let releasesPageURL = URL(string: "https://github.com/u7k/tiny-vm/releases")!
+    static let releasesPageURL = URL(string: "https://github.com/u7k/tinyvm/releases")!
 
     private let settings: SettingsStore
     private let runtimeState: RuntimeStateStore
@@ -246,7 +263,7 @@ final class UpdateCoordinator: AppUpdateCoordinating {
             if source == .manual {
                 infoAlertPresenter(
                     String(localized: "Could Not Check for Updates"),
-                    String(localized: "OmniWM could not determine its current version.")
+                    String(localized: "tinyvm could not determine its current version.")
                 )
             }
             return
@@ -285,7 +302,7 @@ final class UpdateCoordinator: AppUpdateCoordinating {
                 infoAlertPresenter(
                     String(localized: "You're Up to Date"),
                     String(
-                        localized: "OmniWM \(currentVersion) is already the latest available release."
+                        localized: "tinyvm \(currentVersion) is already the latest available release."
                     )
                 )
             }
@@ -429,7 +446,7 @@ final class UpdateCoordinator: AppUpdateCoordinating {
         let url = release.releasePageURL
         guard let host = url.host,
               host.caseInsensitiveCompare("github.com") == .orderedSame,
-              url.path.hasPrefix("/u7k/tiny-vm/releases")
+              url.path.hasPrefix("/u7k/tinyvm/releases")
         else {
             return Self.releasesPageURL
         }
@@ -452,7 +469,7 @@ enum UpdateCoordinatorError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidTag:
-            return String(localized: "GitHub returned an update tag OmniWM could not parse.")
+            return String(localized: "GitHub returned an update tag tinyvm could not parse.")
         case .invalidResponse:
             return String(localized: "GitHub returned an invalid response.")
         case let .badStatus(statusCode):

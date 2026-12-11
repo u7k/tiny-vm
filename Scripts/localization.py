@@ -377,7 +377,13 @@ def validate_locale_completeness(catalog_dir, languages):
 
 
 def swiftly_bin():
-    return Path(os.environ.get("SWIFTLY_HOME_DIR") or Path.home() / ".swiftly") / "bin"
+    home = Path(os.environ.get("SWIFTLY_HOME_DIR") or Path.home() / ".swiftly")
+    return home / "bin"
+
+
+def swift_executable():
+    swift = swiftly_bin() / "swift"
+    return str(swift) if os.environ.get("SWIFTLY_HOME_DIR") or swift.is_file() else "swift"
 
 
 def decode_task_store(data):
@@ -437,7 +443,8 @@ def driver_arguments(scratch, module):
     if not stores:
         raise ValueError(f"no Swift Build task store in {scratch}")
     matches = []
-    _, _, tasks = decode_task_store(stores[-1].read_bytes())
+    store = decode_task_store(stores[-1].read_bytes())
+    tasks = store[2] if len(store) == 3 else store
     for task in tasks:
         if len(task) != 25 or not isinstance(task[4], list) or task[4][:1] != ["SwiftDriver Compilation"]:
             continue
@@ -644,7 +651,7 @@ def compiler_stringsdata():
     environment["LIBRARY_PATH"] = library_dir + (f":{library_path}" if library_path else "")
     scratch = ROOT / ".build/localization"
     subprocess.run([
-        str(swiftly_bin() / "swift"), "build",
+        swift_executable(), "build",
         "--build-system", "swiftbuild", "--arch", "arm64",
         "--configuration", "debug", "--product", "tinyvm",
         "--scratch-path", str(scratch),
@@ -724,7 +731,12 @@ def package(bundle, app):
         raise ValueError(f"SwiftPM resource bundle has no Contents/Resources: {bundle}")
     english = source / "en.lproj"
     if english.is_dir():
-        shutil.copytree(english, target / english.name, dirs_exist_ok=True)
+        # Keep the module tables in SwiftPM's bundle and move app-owned tables to the main bundle.
+        destination = target / english.name
+        destination.mkdir(exist_ok=True)
+        for table in english.iterdir():
+            if table.stem in {"InfoPlist", "Localizable"}:
+                table.replace(destination / table.name)
 
 
 def main():

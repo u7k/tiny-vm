@@ -257,12 +257,6 @@ struct StatusMenuFooterView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if model.isMenuItemVisible(.sponsors) {
-                MenuActionRow(icon: "sparkles", label: String(localized: "Omni Sponsors")) {
-                    model.openSponsors()
-                }
-                MenuDivider()
-            }
             MenuActionRow(icon: "power", label: String(localized: "Quit"), isDestructive: true) {
                 model.quit()
             }
@@ -395,17 +389,11 @@ struct StatusMenuHelpLinksView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            MenuActionRow(icon: "sparkles", label: String(localized: "Welcome to OmniWM")) {
+            MenuActionRow(icon: "sparkles", label: String(localized: "Welcome to tinyvm")) {
                 model.openWelcome()
             }
             MenuActionRow(icon: "link", label: String(localized: "GitHub"), isExternal: true) {
                 open("https://github.com/OmniNull/OmniWM")
-            }
-            MenuActionRow(icon: "heart", label: String(localized: "Sponsor on GitHub"), isExternal: true) {
-                open("https://github.com/sponsors/BarutSRB")
-            }
-            MenuActionRow(icon: "heart", label: String(localized: "Sponsor on PayPal"), isExternal: true) {
-                open("https://paypal.me/beacon2024")
             }
         }
     }

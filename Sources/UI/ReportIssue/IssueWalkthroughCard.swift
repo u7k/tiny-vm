@@ -19,7 +19,7 @@ struct IssueWalkthroughCard: View {
             icon: "record.circle",
             title: String(localized: "Record a trace"),
             detail: String(
-                localized: "Click \"Record a Trace\" below, then reproduce the bug so OmniWM captures what happened."
+                localized: "Click \"Record a Trace\" below, then reproduce the bug so tinyvm captures what happened."
             )
         ),
         Step(
@@ -41,7 +41,7 @@ struct IssueWalkthroughCard: View {
             icon: "paperplane",
             title: String(localized: "Submit"),
             detail: String(
-                localized: "OmniWM creates one fresh diagnostic log with any evidence you selected, then opens GitHub."
+                localized: "tinyvm creates one fresh diagnostic log with any evidence you selected, then opens GitHub."
             )
         )
     ]

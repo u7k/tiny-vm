@@ -10,12 +10,12 @@ local function metrics(style: BarStyle, size: number)
     end
     local label, help
     if mode == "paused" then
-        label, help = omniwm.l10n("Paused"), omniwm.l10n("OmniWM shortcuts are paused.")
+        label, help = omniwm.l10n("Paused"), omniwm.l10n("tinyvm shortcuts are paused.")
     elseif mode == "prefix" then
-        label, help = omniwm.l10n("Prefix"), omniwm.l10n("Prefix: the next key runs an OmniWM command. Escape cancels.")
+        label, help = omniwm.l10n("Prefix"), omniwm.l10n("Prefix: the next key runs a tinyvm command. Escape cancels.")
     else
         label = omniwm.l10n("Window Mode")
-        help = omniwm.l10n("Window mode: keys run OmniWM commands until you press Escape.")
+        help = omniwm.l10n("Window mode: keys run tinyvm commands until you press Escape.")
     end
     return {
         tint = if mode == "paused" then "warning" else "success",

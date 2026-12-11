@@ -12,12 +12,7 @@ struct ShellIslandEditorForm: View {
             ShellDesktopEditorMessages(editor: editor)
             switch editor.islandKind {
             case .composed:
-                ShellIslandComponentList(editor: editor)
-                if let id = editor.selectedComponent, editor.component(id) != nil {
-                    ShellIslandComponentInspectorView(editor: editor, id: id)
-                } else {
-                    ShellIslandInspector(editor: editor)
-                }
+                ShellIslandInspector(editor: editor)
             case .focusRibbon:
                 Section("Automatic Content") {
                     Label("Focus Ribbon", systemImage: "rectangle.3.group")
@@ -35,7 +30,6 @@ struct ShellIslandEditorForm: View {
             case .styleDefined:
                 Section("Content") {
                     Text("This island’s content is defined by its style.")
-                    SettingsCaption(localized: "This style does not declare visual widget options.")
                 }
                 styleAppearance
                 ShellIslandPlacementInspector(editor: editor)

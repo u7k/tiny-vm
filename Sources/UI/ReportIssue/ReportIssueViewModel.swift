@@ -229,7 +229,7 @@ final class ReportIssueViewModel {
         else { return }
         title = "Crash: \(report.reason)"
         category = .crash
-        actual = "OmniWM recovered from a crash (log: \(report.url.lastPathComponent)).\n\nReason: \(report.reason)"
+        actual = "tinyvm recovered from a crash (log: \(report.url.lastPathComponent)).\n\nReason: \(report.reason)"
         selectEvidence(evidence)
     }
 

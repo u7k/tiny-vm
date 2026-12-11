@@ -62,13 +62,13 @@ final class ShellWidgetMenuTests: XCTestCase {
             .separator,
             .action(String(localized: "Remove from Bar"), .editShellWidget("omniwm", .remove)),
             .separator,
-            .action(String(localized: "Bar Widgets…"), .openBarWidgetSettings),
+            .action(String(localized: "Workspace Bar Settings…"), .openBarWidgetSettings),
             .action(String(localized: "Network & Permissions…"), .openNetworkPermissions("omniwm"))
         ])
         let vertical = WorkspaceBarManager.widgetMenuItems(
             for: "clock", layout: layout, vertical: true, permissions: false
         )
-        XCTAssertEqual(vertical.last, .action(String(localized: "Bar Widgets…"), .openBarWidgetSettings))
+        XCTAssertEqual(vertical.last, .action(String(localized: "Workspace Bar Settings…"), .openBarWidgetSettings))
         XCTAssertEqual(
             vertical[1],
             .action(String(localized: "Move Up"), .editShellWidget("clock", .earlier), isEnabled: false)

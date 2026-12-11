@@ -13,7 +13,7 @@ struct MonitorSetupMouseWarpStep: View {
             MonitorSetupExplanation(
                 title: String(localized: "Let the pointer follow your real desk"),
                 text: String(
-                    localized: "The macOS staircase leaves only corner contact between displays. Mouse Warp uses your OmniWM arrangement to move the pointer across the matching display edge."
+                    localized: "The macOS staircase leaves only corner contact between displays. Mouse Warp uses your tinyvm arrangement to move the pointer across the matching display edge."
                 )
             )
 
@@ -30,7 +30,7 @@ struct MonitorSetupMouseWarpStep: View {
                 }
 
                 Text(
-                    "When the pointer reaches a display edge, OmniWM moves it to the matching edge of the neighboring display."
+                    "When the pointer reaches a display edge, tinyvm moves it to the matching edge of the neighboring display."
                 )
                 .font(.callout)
                 .foregroundStyle(.secondary)

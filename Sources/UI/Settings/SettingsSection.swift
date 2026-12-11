@@ -5,7 +5,7 @@ import SwiftUI
 
 enum SettingsSection: String, CaseIterable, Identifiable {
     case general, appearance, styles, menuBar, network
-    case workspaces, layouts, monitors, appRules, overview, windowSwitcher
+    case workspaces, layouts, monitors, appRules, overview
     case hotkeys, mouseTrackpad, launcher, quakeTerminal, diagnostics, reportIssue, advanced
 
     var id: String {
@@ -48,11 +48,11 @@ enum SettingsSection: String, CaseIterable, Identifiable {
             Presentation(
                 String(localized: "Appearance"),
                 "paintpalette",
-                String(localized: "Choose how OmniWM looks and moves.")
+                String(localized: "Choose how tinyvm looks and moves.")
             )
         case .styles:
             Presentation(
-                String(localized: "Styles & Widgets"),
+                String(localized: "Styles"),
                 "square.grid.2x2",
                 String(localized: "Choose a style and customize its bar and island.")
             )
@@ -60,13 +60,13 @@ enum SettingsSection: String, CaseIterable, Identifiable {
             Presentation(
                 String(localized: "Menu Bar"),
                 "menubar.arrow.up.rectangle",
-                String(localized: "Manage OmniWM’s status item and hidden menu-bar apps.")
+                String(localized: "Customize the tinyvm menu bar item.")
             )
         case .network:
             Presentation(
                 String(localized: "Network & Permissions"),
                 "network.badge.shield.half.filled",
-                String(localized: "Review what OmniShell widgets, native programs, and built-in services can reach.")
+                String(localized: "Manage network access and program permissions.")
             )
         case .workspaces:
             Presentation(
@@ -97,12 +97,6 @@ enum SettingsSection: String, CaseIterable, Identifiable {
                 String(localized: "Overview"),
                 "rectangle.grid.2x2",
                 String(localized: "Customize the workspace overview and its controls.")
-            )
-        case .windowSwitcher:
-            Presentation(
-                String(localized: "Window Switcher"),
-                "rectangle.stack",
-                String(localized: "Hold a shortcut to cycle through window previews.")
             )
         case .hotkeys:
             Presentation(
@@ -172,7 +166,7 @@ enum SettingsSectionGroup: String, CaseIterable, Identifiable {
         case .desktop: [.styles, .menuBar, .network]
         case .windows: [.workspaces, .layouts, .monitors, .appRules, .overview]
         case .input: [.hotkeys, .mouseTrackpad]
-        case .tools: [.launcher, .quakeTerminal]
+        case .tools: [.quakeTerminal]
         case .support: [.diagnostics, .reportIssue, .advanced]
         }
     }

@@ -215,12 +215,12 @@ extension OverviewLayout {
         let count = searchResultCount
         if query.isEmpty {
             return String(localized: LocalizedStringResource(
-                "\(count) windows", bundle: .omniWM
+                "\(count) windows", bundle: .main
             ))
         }
         if count == 0 { return String(localized: "No matching windows") }
         return String(localized: LocalizedStringResource(
-            "\(count) results", bundle: .omniWM
+            "\(count) results", bundle: .main
         ))
     }
 }

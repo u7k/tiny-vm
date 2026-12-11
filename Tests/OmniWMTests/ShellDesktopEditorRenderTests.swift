@@ -27,16 +27,13 @@ import XCTest
                 (CGSize(width: 539, height: 480), true), (CGSize(width: 819, height: 680), false)
             ]
             for (size, dark) in classes {
-                for state in ["active", "previewing", "widget", "display", "dirty-draft"] {
+                for state in ["active", "previewing", "display", "dirty-draft"] {
                     let fixture = try await fixture(style: state == "active" ? "default" : "lake")
                     let editor = fixture.editor
                     var labels = [String(localized: "All Displays (sample preview)")]
                     switch state {
                     case "active": labels.append(String(localized: "Active"))
                     case "previewing": labels.append(String(localized: "Use Style"))
-                    case "widget":
-                        _ = await editor.selectWidget("scratchpads")
-                        labels.append(String(localized: "Bar Settings"))
                     case "display":
                         let monitor = try XCTUnwrap(editor.monitors.first, "A native display is required")
                         editor.selectMonitor(monitor.id)
@@ -49,7 +46,7 @@ import XCTest
                         }
                         weather.city = "London"
                         editor.updateDraft(.weather, .weather(weather))
-                        labels.append(String(localized: "Bar Settings"))
+                        labels.append(String(localized: "Position & Level"))
                     }
                     let suffix = "\(Int(size.width))x\(Int(size.height))-\(dark ? "dark" : "light")"
                     try await renderDesktopEditor(
@@ -195,7 +192,7 @@ import XCTest
                 .transaction { $0.animation = nil })
             let window = NSWindow(contentViewController: host)
             window.styleMask = [.titled, .closable, .resizable]
-            window.title = "Styles & Widgets"
+            window.title = "Styles"
             window.animationBehavior = .none
             window.hasShadow = false
             window.isReleasedWhenClosed = false

@@ -95,13 +95,6 @@ struct ShellDesktopEditorPage: View {
                     Button("Use Style") { Task { await editor.useStyle() } }
                         .buttonStyle(.borderedProminent)
                 }
-                if editor.surface == .bar, editor.selectedWidget != nil {
-                    Spacer(minLength: 4)
-                    Button("Bar Settings") { Task { await editor.selectWidget(nil) } }
-                } else if editor.surface == .island, editor.selectedComponent != nil {
-                    Spacer(minLength: 4)
-                    Button("Island Settings") { Task { await editor.selectComponent(nil) } }
-                }
             }
             if let snapshot = editor.snapshot {
                 HStack {

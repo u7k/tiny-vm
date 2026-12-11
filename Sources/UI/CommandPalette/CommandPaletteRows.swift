@@ -193,7 +193,7 @@ struct CommandPaletteCommandRow: View {
         .accessibilityLabel(item.spec.localizedTitle)
         .accessibilityValue(accessibilityValue)
         .accessibilityHint(item.isLayoutCompatible
-            ? String(localized: "Runs this OmniWM command")
+            ? String(localized: "Runs this tinyvm command")
             : String(localized: "Unavailable in the current layout"))
         .accessibilityAddTraits(.isButton)
         .accessibilityAddTraits(isSelected && item.isLayoutCompatible ? .isSelected : [])

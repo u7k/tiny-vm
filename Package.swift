@@ -30,6 +30,7 @@ let package = Package(
         )
     ],
     dependencies: [
+        .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.10.1"),
         .package(url: "https://github.com/mattt/swift-toml.git", from: "2.0.0")
     ],
     targets: [
@@ -132,6 +133,7 @@ let package = Package(
                 "OmniWMMaterialColor",
                 "OmniWMScriptHost",
                 "OmniWMShellCore",
+                .product(name: "Sparkle", package: "Sparkle"),
                 .product(name: "TOML", package: "swift-toml")
             ],
             path: "Sources",
@@ -157,6 +159,7 @@ let package = Package(
                 ])
             ],
             linkerSettings: [
+                .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"]),
                 .linkedFramework("AppKit"),
                 .linkedFramework("ApplicationServices"),
                 .linkedFramework("Carbon"),

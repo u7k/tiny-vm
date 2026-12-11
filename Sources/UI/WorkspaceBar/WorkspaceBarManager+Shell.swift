@@ -225,7 +225,7 @@ extension WorkspaceBarManager {
         Log.shell.notice("Replaced edited default shell files; kept \(backups.map(\.lastPathComponent))")
         Task { @MainActor in
             let alert = NSAlert()
-            alert.messageText = String(localized: "OmniWM updated its default shell files")
+            alert.messageText = String(localized: "tinyvm updated its default shell files")
             alert.informativeText = String(localized:
                 "Files you had edited in the shell’s default folder were replaced. Your versions are kept next to them with “.edited” in their names."
             )

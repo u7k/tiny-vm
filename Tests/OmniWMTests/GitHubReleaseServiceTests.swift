@@ -63,7 +63,7 @@ final class GitHubReleaseServiceTests: XCTestCase, @unchecked Sendable {
     func testReleaseArchiveComesOnlyFromItsOwnDigestedAppAsset() async throws {
         let service = service()
         defer { service.session.invalidateAndCancel() }
-        let download = "https://github.com/u7k/tiny-vm/releases/download/v0.7.7/"
+        let download = "https://github.com/u7k/tinyvm/releases/download/v0.7.7/"
         var json = payload("v0.7.7")
         json["assets"] = [
             [
@@ -196,7 +196,7 @@ final class GitHubReleaseServiceTests: XCTestCase, @unchecked Sendable {
     private func payload(_ tag: String, prerelease: Bool? = nil) -> [String: Any] {
         [
             "tag_name": tag, "name": tag, "body": "Release notes",
-            "html_url": "https://github.com/u7k/tiny-vm/releases/tag/\(tag)",
+            "html_url": "https://github.com/u7k/tinyvm/releases/tag/\(tag)",
             "published_at": "2026-10-25T04:37:16Z", "draft": false,
             "prerelease": prerelease ?? tag.hasPrefix("canary-")
         ]

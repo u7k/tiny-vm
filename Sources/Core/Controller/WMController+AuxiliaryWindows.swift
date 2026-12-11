@@ -127,10 +127,6 @@ extension WMController {
         _ = workspaceBarManager.toggleShellSystemStats(preferring: [pointer, main].compactMap(\.self) + monitors)
     }
 
-    func openSponsorsWindow() {
-        sponsorsWindowController.show()
-    }
-
     func openMenuAnywhere() {
         windowActionHandler.openMenuAnywhere()
     }

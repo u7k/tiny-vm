@@ -263,10 +263,6 @@ final class StatusMenuModel {
         openWelcomeAction?(settings, controller)
     }
 
-    func openSponsors() {
-        controller?.openSponsorsWindow()
-    }
-
     func quit(terminate: @escaping @MainActor () -> Void = { NSApplication.shared.terminate(nil) }) {
         scheduleOnMainRunLoop(terminate)
     }
@@ -316,7 +312,7 @@ extension StatusMenuModel {
         let directoryURL = linkURL.deletingLastPathComponent()
         var message =
             String(
-                localized: "OmniWM will create a symlink at \(linkURL.path) pointing to its bundled omniwmctl binary."
+                localized: "tinyvm will create a symlink at \(linkURL.path) pointing to its bundled omniwmctl binary."
             )
         if !directoryOnPath {
             message +=
@@ -347,7 +343,7 @@ extension StatusMenuModel {
         guard let cliManager else { return }
         guard confirmationAlertPresenter(
             String(localized: "Remove CLI from PATH?"),
-            String(localized: "OmniWM will remove the symlink it created for `omniwmctl`."),
+            String(localized: "tinyvm will remove the symlink it created for `omniwmctl`."),
             String(localized: "Remove"),
             String(localized: "Cancel")
         ) else {
@@ -377,9 +373,9 @@ extension StatusMenuModel {
         case let .homebrewManaged(linkURL):
             return String(localized: "Homebrew already manages `omniwmctl` at \(linkURL.path).")
         case let .notInstalled(linkURL):
-            return String(localized: "No OmniWM-managed CLI symlink was found at \(linkURL.path).")
+            return String(localized: "No tinyvm-managed CLI symlink was found at \(linkURL.path).")
         case let .removed(linkURL):
-            return String(localized: "Removed OmniWM's CLI symlink at \(linkURL.path).")
+            return String(localized: "Removed tinyvm's CLI symlink at \(linkURL.path).")
         }
     }
 }

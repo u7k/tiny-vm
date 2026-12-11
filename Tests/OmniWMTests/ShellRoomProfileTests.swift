@@ -56,7 +56,7 @@ final class ShellRoomProfileTests: XCTestCase {
             let (config, problems) = try load(settings: "layout='\(layout)'\nbarSize=\(size)")
             XCTAssertEqual(problems, [])
             let room = try XCTUnwrap(config.barOverride?.room)
-            XCTAssertEqual(room.edges[edge]?.value, expected)
+            XCTAssertEqual(room.edges[edge]?.value, CGFloat(expected))
             XCTAssertEqual(room.edges[edge]?.mode, layout == "island" ? .add : .total)
             if layout == "left" || layout == "seg" {
                 for other in WorkspaceBarRoom.Edge.allCases where other != edge {

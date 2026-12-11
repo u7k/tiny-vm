@@ -148,7 +148,7 @@ final class WelcomeWindowController {
         }
         let styleMask: NSWindow.StyleMask = [.titled, .closable, .resizable]
         presenter.present(
-            title: String(localized: "Welcome to OmniWM"),
+            title: String(localized: "Welcome to tinyvm"),
             styleMask: styleMask,
             contentSize: WelcomeView.minimumSize,
             minSize: NSWindow.frameRect(
@@ -202,10 +202,10 @@ struct WelcomeView: View {
                     .renderingMode(.template)
                     .foregroundStyle(Self.brandColor)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Welcome to OmniWM")
+                    Text("Welcome to tinyvm")
                         .font(.title2.bold())
                     Text(
-                        "OmniWM arranges your windows. OmniShell draws the bar, its menus and widgets, and you can restyle all of it."
+                        "tinyvm arranges your windows. OmniShell draws the bar, its menus and widgets, and you can restyle all of it."
                     )
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -228,7 +228,7 @@ struct WelcomeView: View {
                             onOpenSettings: onOpenSettings
                         )
                     }
-                    Text("Open this window again from the OmniWM menu: Help & Links > Welcome to OmniWM.")
+                    Text("Open this window again from the tinyvm menu: Help & Links > Welcome to tinyvm.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)

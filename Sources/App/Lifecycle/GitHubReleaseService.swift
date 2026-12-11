@@ -6,8 +6,8 @@ import Foundation
 
 struct GitHubReleaseService: GitHubReleaseFetching, Sendable {
     var session: URLSession = .shared
-    var repositoryURL = URL(string: "https://api.github.com/repos/u7k/tiny-vm")!
-    var userAgent = "OmniWM"
+    var repositoryURL = URL(string: "https://api.github.com/repos/u7k/tinyvm")!
+    var userAgent = "tinyvm"
 
     func fetchLatestRelease(forCanary: Bool) async throws -> GitHubRelease? {
         if !forCanary {

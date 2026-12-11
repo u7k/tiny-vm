@@ -19,15 +19,9 @@ struct SettingsSearchEntry: Identifiable {
 
 enum SettingsSearchIndex {
     private static let settings: [SettingsSearchEntry] = [
-        setting("Saved Entries", section: .launcher),
-        setting("App Folders", section: .launcher, anchor: "launcher-discovery"),
-        setting("Extra CLI Folders", section: .launcher, anchor: "launcher-discovery"),
-        setting("Custom Shell Executable", section: .launcher, anchor: "launcher-discovery"),
-        setting("Execution Defaults", section: .launcher, anchor: "launcher-execution"),
-        setting("Shell", section: .launcher, anchor: "launcher-execution"),
-        setting("Terminal", section: .launcher, anchor: "launcher-execution"),
         setting("Quick Settings", section: .general, anchor: "Quick Settings"),
         setting("Startup", section: .general, anchor: "Startup"),
+        setting("Check for Updates...", section: .general, anchor: "Check for Updates"),
         setting("Start at Login", section: .general, anchor: "Start at Login"),
         setting("Open Login Items Settings...", section: .general, anchor: "Open Login Items Settings..."),
         setting("Appearance", section: .appearance, tab: "app", anchor: "Appearance"),
@@ -57,9 +51,9 @@ enum SettingsSearchIndex {
         setting("Status Menu", section: .menuBar, tab: "statusMenu", anchor: "Show Controls"),
         setting("Show Controls", section: .menuBar, tab: "statusMenu", anchor: "Show Controls"),
         setting("Show Control Help", section: .menuBar, tab: "statusMenu", anchor: "Show Control Help"),
-        setting("Show OmniWM Items", section: .menuBar, tab: "statusMenu", anchor: "Show OmniWM Items"),
+        setting("Show tinyvm Items", section: .menuBar, tab: "statusMenu", anchor: "Show tinyvm Items"),
         setting("Controls Grid", section: .menuBar, tab: "statusMenu", anchor: "Show Controls"),
-        setting("Status Menu Items", section: .menuBar, tab: "statusMenu", anchor: "Show OmniWM Items"),
+        setting("Status Menu Items", section: .menuBar, tab: "statusMenu", anchor: "Show tinyvm Items"),
         setting("Layout", section: .layouts, tab: "spacing", anchor: "Layout"),
         setting("Inner Gaps", section: .layouts, tab: "spacing", anchor: "Inner Gaps"),
         setting("Outer Margins", section: .layouts, tab: "spacing", anchor: "Outer Margins"),
@@ -117,7 +111,7 @@ enum SettingsSearchIndex {
         setting("Layout", section: .workspaces, anchor: "Layout"),
         setting("Home Monitor", section: .workspaces, anchor: "Home Monitor"),
         setting("macOS Arrangement", section: .monitors, anchor: "macOS Arrangement"),
-        setting("OmniWM Routing Arrangement", section: .monitors, anchor: "OmniWM Routing Arrangement"),
+        setting("tinyvm Routing Arrangement", section: .monitors, anchor: "tinyvm Routing Arrangement"),
         setting("Arrangement", section: .monitors, anchor: "Arrangement"),
         setting(
             "Reset Custom Arrangement to macOS Layout",
@@ -261,8 +255,6 @@ enum SettingsSearchIndex {
         setting("Diagnostics recording", section: .reportIssue, anchor: "Diagnostics recording"),
         setting("Stop, Save & Include Recording", section: .reportIssue, anchor: "Stop, Save & Include Recording"),
         setting("Additional evidence", section: .reportIssue, anchor: "Additional evidence"),
-        setting("Custom Bar", section: .styles, tab: "lanes"),
-        setting("Bar Widgets", section: .styles, tab: "lanes"),
         setting("Position", section: .styles, tab: "placement"),
         setting("Notch Mode", section: .styles, tab: "placement"),
         setting("Bar Thickness", section: .styles, tab: "appearance"),
@@ -272,19 +264,16 @@ enum SettingsSearchIndex {
         setting("Excluded Apps", section: .styles, tab: "apps"),
         setting("Icon Overrides", section: .styles, tab: "apps"),
         setting("Show Dynamic Island", section: .styles, tab: "island", anchor: "placement"),
-        setting("Island Widgets", section: .styles, tab: "island"),
-        setting("Component Regions", section: .styles, tab: "island"),
         setting("Island Appearance", section: .styles, tab: "island", anchor: "appearance"),
         setting("Island Interaction", section: .styles, tab: "island", anchor: "interaction"),
         setting("Island Motion", section: .styles, tab: "island", anchor: "interaction"),
         setting("Style Profile", section: .styles),
         setting("Color Palette", section: .styles),
         setting("Wallpaper Colors", section: .styles),
-        setting("Clock", section: .styles, itemID: "clock"),
-        setting("Weather", section: .styles, itemID: "weather"),
-        setting("World Clock", section: .styles, itemID: "world-clock"),
-        setting("Volume", section: .styles, itemID: "volume"),
-        setting("Settings File", section: .advanced, anchor: "Configuration Files"),
+        setting("Open Config File", section: .advanced, anchor: "Configuration Files"),
+        setting("Open Style File", section: .advanced, anchor: "Configuration Files"),
+        setting("Open Theme File", section: .advanced, anchor: "Configuration Files"),
+        setting("Reveal Settings File", section: .advanced, anchor: "Configuration Files"),
         setting("Shell Folder", section: .advanced, anchor: "Shell Development"),
         setting("IPC", section: .advanced, anchor: "Automation"),
         setting("Command-Line Tools", section: .advanced, anchor: "Command-Line Tools")
@@ -301,7 +290,7 @@ extension SettingsSearchIndex {
         }
     }
 
-    static let entries: [SettingsSearchEntry] = SettingsSection.allCases.map { section in
+    static let entries: [SettingsSearchEntry] = SettingsSectionGroup.allCases.flatMap(\.sections).map { section in
         SettingsSearchEntry(
             title: section.displayName,
             route: SettingsRoute(section: section),
@@ -320,25 +309,21 @@ extension SettingsSearchIndex {
         _ title: LocalizedStringResource,
         section: SettingsSection,
         tab: String? = nil,
-        anchor: String? = nil,
-        itemID: String? = nil
+        anchor: String? = nil
     ) -> SettingsSearchEntry {
         SettingsSearchEntry(
             title: String(localized: title),
-            route: SettingsRoute(section: section, tab: tab, anchor: anchor, itemID: itemID)
+            route: SettingsRoute(section: section, tab: tab, anchor: anchor)
         )
     }
 
     private static let networkSettings: [SettingsSearchEntry] = [
-        setting("Widget Network Access", section: .network, anchor: NetworkPermissionsPage.widgetsAnchor),
-        setting("Programs", section: .network, anchor: NetworkPermissionsPage.programsAnchor),
         setting("Built-in Services", section: .network, anchor: NetworkPermissionsPage.servicesAnchor),
         setting("Lyrics", section: .network, anchor: NetworkPermissionsPage.servicesAnchor)
     ]
 
     static func tabTitle(_ tab: String) -> String {
         switch tab {
-        case "lanes": String(localized: "Bar Widgets")
         case "island": String(localized: "Dynamic Island")
         case "placement": String(localized: "Placement")
         case "appearance": String(localized: "Appearance")
@@ -346,7 +331,6 @@ extension SettingsSearchIndex {
         case "apps": String(localized: "Apps")
         case "status": String(localized: "macOS Status Item")
         case "statusMenu": String(localized: "Status Menu")
-        case "hidden": String(localized: "Hidden Bar")
         default: tab.capitalized
         }
     }
@@ -362,20 +346,11 @@ extension SettingsSearchIndex {
                 "palette",
                 "theme",
                 "wallpaper",
-                "custom bar",
                 "workspace bar",
-                "widgets",
-                "widget",
-                "clock",
-                "calendar",
-                "weather",
-                "media",
-                "volume",
                 "dynamic island",
-                "focus ribbon",
-                "components"
+                "focus ribbon"
             ]
-        case .menuBar: ["status bar", "hidden bar", "menu bar", "icons", "status menu", "controls"]
+        case .menuBar: ["status bar", "menu bar", "icons", "status menu", "controls"]
         case .network: [
                 "permissions",
                 "network",
@@ -395,7 +370,6 @@ extension SettingsSearchIndex {
         case .layouts: ["spacing", "gaps", "margins", "niri", "dwindle", "columns", "tiling"]
         case .monitors: ["monitors", "displays", "screens", "routing"]
         case .appRules: ["app rules", "float", "tile", "bundle", "match"]
-        case .windowSwitcher: ["alt-tab", "command-tab", "option-tab", "app switcher", "previews"]
         case .hotkeys: ["hotkeys", "keyboard", "shortcuts", "hyper", "commands", "pause", "prefix", "mode key"]
         case .advanced: ["config", "toml", "luau", "ipc", "cli", "terminal"]
         default: [section.rawValue]

@@ -156,7 +156,7 @@ import XCTest
             do {
                 let originalConfiguration = fixture.controller.workspaceBarManager.shellConfiguration.config
                 for windowClass in windowClasses {
-                    for section in SettingsSection.allCases {
+                    for section in SettingsSectionGroup.allCases.flatMap(\.sections) {
                         let navigation = SettingsNavigationModel()
                         navigation.section = section
                         let root = SettingsView(
@@ -203,7 +203,7 @@ import XCTest
                         root, fixture: fixture, windowClass: windowClass, section: .network,
                         name: "settings-network-permissions-\(windowClass.suffix)",
                         requiredText: [SettingsSection.network.subtitle, "CI status", "api.github.com"],
-                        requiredObservations: [String(localized: "Widgets"), String(localized: "Not asked")]
+                        requiredObservations: [String(localized: "Not asked")]
                     )
                     XCTAssertNil(fixture.controller.workspaceBarManager.shellHost)
                 }
@@ -310,7 +310,7 @@ import XCTest
                     try await render(
                         root, fixture: fixture, windowClass: windowClass,
                         name: "settings-search-island-\(windowClass.suffix)",
-                        requiredText: [String(localized: "Island Widgets"), String(localized: "Island Appearance")]
+                        requiredText: [String(localized: "Show Dynamic Island"), String(localized: "Island Appearance")]
                     )
                     XCTAssertEqual(configuration.config, original)
                     XCTAssertEqual(navigation.section, .general)
@@ -352,7 +352,7 @@ import XCTest
                     requiredText: [String(localized: "Cancel")],
                     beforeCapture: { _ in
                         let window = try XCTUnwrap(NSApp.windows
-                            .first { $0.isVisible && $0.title == "OmniWM Settings" })
+                            .first { $0.isVisible && $0.title == "tinyvm Settings" })
                         navigation.selectTab("mouse")
                         await self.display(window, appearance: window.effectiveAppearance)
                         gestures.adoptNativeResize.toggle()
@@ -388,7 +388,7 @@ import XCTest
                             ((view as? NSScrollView).map { [$0] } ?? []) + view.subviews.flatMap { scrollViews(in: $0) }
                         }
                         let window = try XCTUnwrap(NSApp.windows
-                            .first { $0.isVisible && $0.title == "OmniWM Settings" })
+                            .first { $0.isVisible && $0.title == "tinyvm Settings" })
                         let content = try XCTUnwrap(window.contentView)
                         let scroll = try XCTUnwrap(scrollViews(in: content).first { view in
                             view.convert(view.bounds, to: content).minX >= 220
@@ -426,7 +426,7 @@ import XCTest
                     ("gap", searchResult.route, ["Spacing", "Niri", "Dwindle"]),
                     ("", SettingsRoute(section: .appearance), ["App & Motion", "Window Borders"]),
                     ("", SettingsRoute(section: .styles), ["Bar", "Island"]),
-                    ("", SettingsRoute(section: .menuBar), ["macOS Status Item", "Hidden Bar"]),
+                    ("", SettingsRoute(section: .menuBar), ["macOS Status Item", "Status Menu"]),
                     ("", SettingsRoute(section: .monitors), ["Arrangement", "Behavior"]),
                     ("", SettingsRoute(section: .mouseTrackpad), ["Trackpad", "Mouse & Focus"])
                 ]
@@ -478,7 +478,7 @@ import XCTest
                 .transaction { $0.animation = nil })
             let window = NSWindow(contentViewController: hostingController)
             window.styleMask = [.titled, .closable, .resizable]
-            window.title = String(localized: "OmniWM Settings")
+            window.title = String(localized: "tinyvm Settings")
             window.animationBehavior = .none
             window.hasShadow = false
             window.setContentSize(windowClass.size)
@@ -687,7 +687,7 @@ import XCTest
             switch section {
             case .general: String(localized: "Start at Login")
             case .appearance: String(localized: "App Appearance")
-            case .styles: String(localized: "Bar Widgets")
+            case .styles: String(localized: "Position & Level")
             case .menuBar: String(localized: "Show Workspace")
             case .network: String(localized: "Built-in Services")
             case .workspaces: String(localized: "Layout Algorithm")
@@ -695,7 +695,6 @@ import XCTest
             case .monitors: String(localized: "Arrangement")
             case .appRules: String(localized: "Add Rule")
             case .overview: String(localized: "Enable Overview")
-            case .windowSwitcher: String(localized: "Enable Window Switcher")
             case .hotkeys: String(localized: "System Hyper Trigger")
             case .mouseTrackpad: String(localized: "Trackpad")
             case .launcher: String(localized: "Saved Entries")

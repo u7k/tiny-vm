@@ -18,7 +18,7 @@ enum StatusMenuPage: CaseIterable, Hashable, Sendable {
 
     var title: String {
         switch self {
-        case .root: String(localized: "OmniWM")
+        case .root: String(localized: "tinyvm")
         case .advanced: String(localized: "Advanced")
         case .diagnostics: String(localized: "Diagnostics")
         case .help: String(localized: "Help & Links")

@@ -166,12 +166,6 @@ final class WMController {
         return switcher
     }
 
-    @ObservationIgnored
-    private(set) lazy var sponsorsWindowController: SponsorsWindowController = .init(
-        motionPolicy: motionPolicy,
-        ownedWindowRegistry: ownedWindowRegistry
-    )
-
     var isTransferringWindow: Bool = false
 
     @ObservationIgnored

@@ -11,7 +11,6 @@ enum StatusMenuItem: String, CaseIterable, Identifiable {
     case advanced
     case diagnostics
     case helpLinks
-    case sponsors
 
     var id: String {
         rawValue

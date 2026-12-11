@@ -235,11 +235,11 @@ final class StatusBarController: NSObject {
             let config = NSImage.SymbolConfiguration(paletteColors: [.systemRed])
             button.image = NSImage(
                 systemSymbolName: "record.circle.fill",
-                accessibilityDescription: String(localized: "OmniWM, recording diagnostics")
+                accessibilityDescription: String(localized: "tinyvm, recording diagnostics")
             )?.withSymbolConfiguration(config)
             button.image?.isTemplate = false
             button.contentTintColor = nil
-            button.toolTip = String(localized: "OmniWM — recording diagnostics (auto-stops in 10 min)")
+            button.toolTip = String(localized: "tinyvm — recording diagnostics (auto-stops in 10 min)")
             applyRecordingPulse(to: button)
         } else if controller?.traceCaptureStatus.profile == .performance {
             button.layer?.removeAnimation(forKey: recordingPulseKey)
@@ -247,16 +247,16 @@ final class StatusBarController: NSObject {
             let config = NSImage.SymbolConfiguration(paletteColors: [.systemBlue])
             button.image = NSImage(
                 systemSymbolName: "gauge.with.dots.needle.67percent",
-                accessibilityDescription: String(localized: "OmniWM, measuring performance")
+                accessibilityDescription: String(localized: "tinyvm, measuring performance")
             )?.withSymbolConfiguration(config)
             button.image?.isTemplate = false
             button.contentTintColor = nil
-            button.toolTip = String(localized: "OmniWM — measuring performance (auto-stops in 10 min)")
+            button.toolTip = String(localized: "tinyvm — measuring performance (auto-stops in 10 min)")
         } else if controller?.isSecureInputIndicated == true {
             button.layer?.removeAnimation(forKey: recordingPulseKey)
             button.layer?.opacity = 1
             button.image = OmniWMBrandMark.secureInputStatusImage(pointSize: 18, tint: .labelColor)
-            button.image?.accessibilityDescription = String(localized: "OmniWM, Secure Input is on")
+            button.image?.accessibilityDescription = String(localized: "tinyvm, Secure Input is on")
             button.contentTintColor = nil
             button.toolTip = String(localized: "Secure Input is on: Option shortcuts are paused")
         } else if let kind = controller?.keyboardModeKind, kind != .normal {
